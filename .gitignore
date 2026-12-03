@@ -1,0 +1,44 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/screenshots/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+npm-debug.log*
+
+# local env files (secrets never go in the repo)
+.env*.local
+.env.production
+
+# android signing keys (Phase 8): keep these backed up outside the repo
+*.jks
+*.keystore
+android/app/build/
+
+# supabase CLI local cache
+supabase/.temp/
+
+# claude code local state
+.claude/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

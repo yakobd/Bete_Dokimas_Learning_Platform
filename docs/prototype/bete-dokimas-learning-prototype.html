@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20283B">
+<title>ቤተ ዶኪማስ የትምህርት መድረክ · Bete Dokimas Learning (Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#20283B;--navy2:#2c3652;--gold:#C3B59B;--gold2:#9c8a62;--goldbg:#f3eee3;--ivory:#FBF8F2;--cream:#fff8f3;--char:#4a3b35;--blush:#f7e7e4;--lav:#ece8f6;--line:#e8e0d1;--muted:#77706a;--ok:#2f7d5b;--okbg:#e2f1ea;--warn:#a5691a;--warnbg:#fbf0dc;--bad:#b23b3b;--badbg:#f8e3e3;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Poppins','Noto Sans Ethiopic',system-ui,sans-serif;background:var(--ivory);color:var(--char);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:15.5px}
+html[lang=am] body{font-family:'Noto Sans Ethiopic','Poppins',system-ui,sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{color:var(--navy);line-height:1.3;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(1.6rem,4.5vw,2.5rem)}
+h2{font-size:clamp(1.25rem,3vw,1.6rem)}
+h3{font-size:1.08rem}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.narrow{max-width:640px}
+.muted{color:var(--muted)}
+.sm{font-size:.86rem}
+.center{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+code{font-size:.8rem;background:var(--goldbg);padding:1px 6px;border-radius:6px;color:var(--navy)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff;transition:transform .12s,box-shadow .12s,background .12s;font-size:.95rem;line-height:1.2}
+.btn:hover{box-shadow:0 4px 14px rgba(32,40,59,.18)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn.outw{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn.danger{background:#fff;border:1.5px solid #e9c9c9;color:var(--bad)}
+.btn.sm{padding:7px 14px;font-size:.85rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--gold2);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;color:var(--navy)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+.hdr-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:10px}
+.brand b{display:block;color:var(--navy);font-size:1rem;line-height:1.15}
+.brand small{display:block;color:var(--gold2);font-size:.74rem;font-weight:600;letter-spacing:.02em}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:7px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;color:var(--navy)}
+.nav a.on{background:var(--navy);color:#fff}
+.hdr-r{display:flex;gap:8px;align-items:center}
+.who{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.88rem;color:var(--navy);line-height:1.2}
+.who small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+@media (max-width:760px){.nav{order:3;width:100%}.who>span{display:none}.hdr-in{gap:8px}}
+
+/* ornaments */
+.kaba{height:14px;background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M7 3.2v7.6M3.2 7h7.6' stroke='%23C3B59B' stroke-width='1.6'/%3E%3Cpath d='M21 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='none' stroke='%23C3B59B' stroke-width='1.2'/%3E%3C/svg%3E");border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.vine{width:200px;height:22px;display:block;margin:6px auto 0}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-head p{color:var(--muted);margin:0}
+
+/* sections */
+.sec{padding:46px 0}
+.sec.tight{padding:22px 0 46px}
+.sec.alt{background:var(--cream)}
+.hero{background:radial-gradient(1200px 500px at 85% 10%,#2f3a5a 0,var(--navy) 60%);color:#e9e4da;padding:46px 0 40px;overflow:hidden}
+.hero-in{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.hero-in{grid-template-columns:1.25fr .75fr}}
+.hero h1{color:#fff;font-size:clamp(1.9rem,5.4vw,3rem)}
+.eyebrow{display:inline-block;color:var(--gold);font-weight:600;font-size:.85rem;letter-spacing:.04em;margin-bottom:10px;border:1px solid rgba(195,181,155,.45);padding:3px 12px;border-radius:999px}
+.lead{font-size:1.07rem;opacity:.95}
+.hero-meta{margin-top:18px;font-size:.86rem;color:var(--gold);display:flex;gap:8px;align-items:center}
+.hero-logo{justify-self:center;max-width:300px;width:70%}
+.hero-logo img{border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid rgba(195,181,155,.35)}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.step p{color:var(--muted);margin:0;font-size:.93rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.tcard{text-decoration:none;display:block;transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(32,40,59,.08)}
+.tc-icon{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:12px}
+.tc-icon .ic{width:26px;height:26px}
+.tcard p{color:var(--muted);font-size:.93rem}
+.feat{text-align:center;padding:10px}
+.feat .ic{width:34px;height:34px;color:var(--gold2);margin:0 auto 8px;display:block}
+.feat p{color:var(--muted);font-size:.93rem}
+.verse{background:var(--navy);color:#efe9dd;padding:38px 0;text-align:center}
+.verse blockquote{margin:12px auto;max-width:720px;font-size:1.15rem;font-weight:500}
+.verse cite{display:block;margin-top:8px;color:var(--gold);font-style:normal;font-size:.9rem}
+.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.faq p{margin:10px 0 0;color:var(--muted)}
+.ftr{background:var(--navy);color:#cfc8ba;padding:30px 0 90px;font-size:.9rem}
+.ftr-in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.ftr b{color:#fff}
+
+/* course pages */
+.phero{background:var(--navy);color:#e9e4da;padding:30px 0}
+.phero h1{color:#fff}
+.crumb{color:var(--gold);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-block;margin-bottom:10px}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--gold)}
+.pmeta span{display:flex;gap:6px;align-items:center}
+.cgrid{display:grid;gap:26px}
+@media(min-width:900px){.cgrid{grid-template-columns:minmax(0,1fr) 340px}}
+.sticky{position:sticky;top:86px}
+.checks{list-style:none;padding:0;margin:0 0 10px}
+.checks li{padding-left:28px;position:relative;margin-bottom:6px}
+.checks li:before{content:"✓";position:absolute;left:4px;color:var(--gold2);font-weight:700}
+.ph{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.ph-h{padding:12px 16px;background:var(--cream);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ph-n{font-size:.75rem;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.05em}
+.lsn{list-style:none;margin:0;padding:4px 0}
+.lsn li{display:flex;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid #f3eee5}
+.lsn li:first-child{border-top:0}
+.lsn li>span:nth-child(2){flex:1}
+.lsn a{text-decoration:none;display:flex;gap:10px;align-items:center;flex:1}
+.lsn .ic{color:var(--gold2)}
+.lsn li.done .ic{color:var(--ok)}
+.lsn li.lock{color:#a39d94}
+.lsn li.lock .ic{color:#bdb6ab}
+.lsn li.cur{background:#fbf7ee}
+.icard{display:flex;flex-direction:column;gap:6px}
+.icard .meta{font-size:.84rem;color:var(--muted)}
+.icard .btn{margin-top:auto;align-self:flex-start}
+.ins{display:flex;gap:12px;align-items:center}
+.ins-n{font-weight:700;color:var(--navy);line-height:1.25}
+.cta h3{margin-bottom:6px}
+.cta p{color:var(--muted);font-size:.93rem}
+.cta .btn{margin-top:4px}
+.mobile-cta{display:none}
+@media(max-width:899px){.mobile-cta{display:block;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px;z-index:20}}
+
+/* avatar & badges */
+.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:.9rem;color:#fff;flex:none}
+.av.sm{width:28px;height:28px;font-size:.78rem}
+.av.lg{width:64px;height:64px;font-size:1.4rem}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-warn{background:var(--warnbg);color:var(--warn)}
+.b-bad{background:var(--badbg);color:var(--bad)}
+.b-mute{background:#efece6;color:var(--muted)}
+.b-gold{background:var(--goldbg);color:#776641}
+
+/* forms */
+form label{display:block;font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:14px}
+input[type=text],input[type=email],input[type=password],input:not([type]),select,textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-weight:400;background:#fff;color:var(--char)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(195,181,155,.25)}
+label small{display:block;font-weight:400;color:var(--muted);margin-top:5px}
+.two{display:grid;gap:0 14px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.form-card{padding:28px}
+.filepick{display:inline-flex!important;gap:8px;align-items:center;border:1.5px dashed var(--gold);border-radius:12px;padding:9px 14px;cursor:pointer;color:var(--gold2)!important;margin:10px 0!important}
+.filepick input{display:none}
+
+/* dashboard */
+.dash-hero{background:linear-gradient(135deg,var(--cream),var(--lav));padding:30px 0;border-bottom:1px solid var(--line)}
+.dgrid{display:grid;gap:26px}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,1fr) 320px}}
+.cp{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.cp-b{flex:1;min-width:0}
+.cp-b h3{margin-bottom:2px}
+.ring{flex:none}
+.tl{list-style:none;padding:0;margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.tl li{font-size:.78rem;padding:4px 10px;border-radius:999px;background:#f2efe9;color:var(--muted);display:flex;gap:5px;align-items:center}
+.tl li.ok{background:var(--okbg);color:var(--ok)}
+.tl li.now{background:var(--warnbg);color:var(--warn)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin-bottom:14px}
+.bar{height:7px;border-radius:9px;background:#eee7da;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.mini{display:flex;gap:10px;align-items:center;margin:8px 0}
+.mini .bar{flex:1}
+.code{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.08em;font-size:1.1rem;color:var(--navy);background:var(--goldbg);padding:6px 12px;border-radius:10px;display:inline-block}
+
+/* lesson */
+.crumbs{font-size:.86rem;color:var(--muted);margin-bottom:10px}
+.crumbs a{color:var(--gold2);font-weight:600;text-decoration:none}
+.lesson-grid{display:grid;gap:24px}
+@media(min-width:960px){.lesson-grid{grid-template-columns:minmax(0,1fr) 310px}}
+.player{aspect-ratio:16/9;border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 30%,#36426a,#141a29);color:#fff;user-select:none}
+.pl-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:.5;text-align:center;padding:20px}
+.pl-poster img{width:64px;border-radius:12px}
+.pl-poster span{font-weight:600;font-size:.95rem}
+.pl-big{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pl-big .ic{width:30px;height:30px}
+.player.playing .pl-big{opacity:.0}
+.player.playing:hover .pl-big{opacity:.9}
+.pl-ctrl{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.pl-bar{height:8px;border-radius:9px;background:rgba(255,255,255,.22);position:relative;cursor:pointer}
+.pl-bar>div{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.pl-watched{background:rgba(195,181,155,.45)}
+.pl-fill{background:var(--gold)}
+.pl-row{display:flex;justify-content:space-between;font-size:.78rem;margin-top:7px;opacity:.9}
+.reqs{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.reqs.done{background:var(--okbg);border-color:#cfe6da}
+.rq-list{display:flex;gap:6px 14px;flex-wrap:wrap}
+.rq{font-size:.84rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.rq.ok{color:var(--ok);font-weight:600}
+.rq-done{display:flex;gap:10px;align-items:center;color:var(--ok);font-weight:600;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tab{padding:11px 14px;border:0;background:none;font:inherit;cursor:pointer;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;font-weight:500;display:flex;gap:6px;align-items:center}
+.tab.on{color:var(--navy);border-color:var(--gold);font-weight:700}
+.tab .cnt{font-size:.7rem;background:var(--goldbg);color:var(--navy);border-radius:999px;padding:0 7px}
+.pane{padding:18px 2px}
+.prose{font-size:1.02rem;line-height:1.85}
+.files{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.file{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:.88rem;text-decoration:none}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.opt{display:flex!important;gap:10px;align-items:center;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0!important;font-weight:500!important;cursor:pointer;color:var(--char)!important}
+.opt input{accent-color:var(--navy)}
+.opt.right{border-color:#9fd0b8;background:var(--okbg)}
+.opt.wrong{border-color:#e8b9b9;background:var(--badbg)}
+.score{font-weight:700;color:var(--navy)}
+.prompt{background:var(--cream);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0;font-weight:500}
+.sub{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.sub-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.fb{background:var(--lav);border-radius:12px;padding:10px 14px;margin-top:10px}
+.fb p{margin:4px 0 0}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.qh{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.qh b{color:var(--navy);font-size:.92rem}
+.rep{margin:10px 0 0 18px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--cream);border-radius:0 10px 10px 0}
+.rep p{margin:4px 0 0}
+.oside h3{font-size:1rem}
+.oside .ph{margin-bottom:10px}
+.oside .lsn li{font-size:.88rem;padding:8px 12px}
+
+/* admin */
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.page-h p{margin:0;color:var(--muted)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:22px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+.tile b{display:block;font-size:1.8rem;color:var(--navy);line-height:1.1}
+.tile span{font-size:.84rem;color:var(--muted)}
+.tile.hot{border-color:var(--gold);background:#fffdf8}
+.req{display:flex;flex-direction:column;gap:10px}
+.req-h{display:flex;gap:12px;align-items:center}
+.avs{display:flex}
+.avs .av{border:2px solid #fff;margin-left:-8px}
+.avs .av:first-child{margin-left:0}
+.req-c{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--navy);flex-wrap:wrap}
+.tscroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
+.tbl th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);background:#fcfaf6}
+.tbl td{padding:11px 14px;border-bottom:1px solid #f2ede4;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl select{margin:0;padding:6px 10px;width:auto}
+.ucell{display:flex;gap:10px;align-items:center}
+.ucell b{color:var(--navy);display:block;line-height:1.2}
+.tree .tc{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.tc-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--cream)}
+.tc-h b{color:var(--navy)}
+.tp{padding:10px 14px;border-top:1px solid #f2ede4}
+.tp-h{font-weight:600;color:var(--navy);font-size:.9rem;margin-bottom:6px}
+.tl2{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:6px 0 6px 10px;border-left:2px solid var(--goldbg);font-size:.9rem}
+.tl2>span:first-child{display:flex;gap:6px;align-items:center}
+.addf{background:var(--ivory);border:1px dashed var(--gold);border-radius:12px;padding:14px;margin-top:8px}
+.switch{margin-left:auto;display:flex!important;gap:6px;align-items:center;font-size:.82rem!important;margin-bottom:0!important;cursor:pointer}
+.switch input{accent-color:var(--ok);width:16px;height:16px}
+.teach-chips{display:flex;gap:6px;flex-wrap:wrap}
+.teach-chips label{display:flex;gap:5px;align-items:center;font-weight:500;font-size:.8rem;margin:0;background:#f6f3ec;padding:3px 9px;border-radius:999px;cursor:pointer}
+.scope{display:flex;gap:8px;align-items:center;background:var(--lav);color:var(--navy);padding:10px 14px;border-radius:12px;font-size:.88rem;margin-bottom:16px}
+
+/* notes, deny, toasts */
+.pnote{border:1.5px dashed #b9aee0;background:#f6f3ff;color:#4b437a;border-radius:12px;padding:10px 14px;font-size:.83rem;margin:16px 0}
+.pnote b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.hide-notes .pnote{display:none}
+.deny{text-align:center;padding:60px 18px}
+.deny .ic{width:54px;height:54px;color:var(--gold2);margin:0 auto 12px;display:block}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,440px);pointer-events:none}
+.toast{background:var(--navy);color:#fff;padding:11px 16px;border-radius:12px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);border-left:4px solid var(--gold);animation:tin .25s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* prototype panel */
+.proto-fab{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;gap:8px;align-items:center;background:#5b4fa3;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(60,40,120,.35);font-size:.88rem}
+.proto-pane{position:fixed;right:16px;bottom:70px;z-index:80;width:min(360px,calc(100vw - 32px));max-height:min(78vh,680px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(20,20,40,.3);padding:16px;border:1px solid #e3def5}
+.pp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pp-h b{color:#5b4fa3}
+.x{border:0;background:#f2f0f8;border-radius:50%;width:30px;height:30px;font-size:1.1rem;cursor:pointer}
+.proto-pane h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 6px}
+.flow{margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{counter-increment:f}
+.flow button{width:100%;text-align:left;border:0;background:#f7f5fc;border-radius:10px;padding:8px 10px;margin-bottom:5px;font:inherit;font-size:.86rem;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--navy)}
+.flow button:before{content:counter(f);width:22px;height:22px;border-radius:50%;background:#5b4fa3;color:#fff;font-size:.74rem;display:grid;place-items:center;flex:none}
+.flow button:hover{background:#ece8fa}
+.personas{display:grid;gap:5px}
+.pers{display:flex;gap:9px;align-items:center;border:1.5px solid transparent;background:#faf9fd;border-radius:10px;padding:6px 8px;font:inherit;text-align:left;cursor:pointer;font-size:.86rem;color:var(--navy);line-height:1.2}
+.pers small{display:block;color:var(--muted);font-size:.74rem}
+.pers.on{border-color:#5b4fa3;background:#f1eefb}
+.tgl{display:flex;gap:8px;align-items:center;font-size:.85rem;margin:12px 0 6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="proto"></div>
+<div id="toasts"></div>
+<script>
+const LOGO = 'data:image/jpeg;base64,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';
+
+/* =========================================================
+   i18n  (each entry: [Amharic, English])
+   ========================================================= */
+const I18N = {
+brand:['ቤተ ዶኪማስ','Bete Dokimas'], brandSub:['የትምህርት መድረክ','Learning Platform'],
+home:['ዋና ገጽ','Home'], courses:['ኮርሶች','Courses'], myCourses:['የእኔ ኮርሶች','My courses'], login:['ይግቡ','Log in'], logout:['ይውጡ','Log out'], register:['ይመዝገቡ','Register'],
+overview:['አጠቃላይ','Overview'], requests:['የፈቃድ ጥያቄዎች','Requests'], content:['ይዘት','Content'], students:['ተማሪዎች','Students'], staff:['ሠራተኞች','Staff'], audit:['መዝገብ','Audit log'], teacherHome:['የመምህር ገጽ','Teacher'],
+role_student:['ተማሪ (ጥንዶች)','Couple'], role_teacher:['መምህር','Teacher'], role_admin:['አስተዳዳሪ','Admin'], role_super_admin:['ዋና አስተዳዳሪ','Super Admin'],
+heroEyebrow:['የቤተ ዶኪማስ የትምህርት መድረክ','Bete Dokimas Learning Platform'],
+heroTitle:['ለትዳር ሕይወት በእምነት ይዘጋጁ','Prepare for marriage in faith'],
+heroSub:['የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን የጋብቻ ትምህርት ለታጩ ጥንዶች፣ አሁን በስልክዎ እና በኮምፒውተርዎ።',"The Ethiopian Orthodox Tewahedo Church's marriage teaching for engaged couples, now on your phone and computer."],
+heroMeta:['በቤተ ክርስቲያን መምህራን የተዘጋጀ · አማርኛ እና እንግሊዝኛ','Prepared by church teachers · Amharic and English'],
+browse:['ኮርሶችን ይመልከቱ','Browse courses'],
+howTitle:['እንዴት ይሠራል?','How it works'], howSub:['ከምዝገባ እስከ ትምህርት በአራት ደረጃዎች','From registration to learning in four steps'],
+how1:['ኮርስ ይምረጡ','Choose a course'], how1d:['የኮርሱን ቅድመ እይታ ከፍተው ምን እንደሚማሩ እና መምህሩን ይወቁ።','Open a course preview to see what you will learn and who teaches it.'],
+how2:['ይመዝገቡ','Register'], how2d:['እያንዳንዳችሁ የራሳችሁን አካውንት ትከፍታላችሁ፤ በግብዣ ኮድ ትገናኛላችሁ።','Each partner creates an account, and you link them with an invite code.'],
+how3:['ፈቃድ ይጠብቁ','Wait for approval'], how3d:['ቤተ ዶኪማስ ጥያቄዎን አይቶ ለኮርሱ ፈቃድ ይሰጣል።','Bete Dokimas reviews your request and opens the course for you.'],
+how4:['በራስዎ ጊዜ ይማሩ','Learn at your own pace'], how4d:['ቪዲዮ ይመልከቱ፣ መልመጃ ይሥሩ፣ የቤት ሥራ ያስገቡ፣ ጥያቄ ይጠይቁ።','Watch, do the exercises, submit assignments and ask questions.'],
+typesTitle:['የኮርስ ዓይነቶች','Course types'], typesSub:['በእያንዳንዱ ዓይነት ውስጥ የተለያዩ መምህራን ያስተምራሉ','Each type is taught by different teachers'],
+teacher1:['መምህር','teacher'], teachersN:['መምህራን','teachers'],
+whyTitle:['በመድረኩ ውስጥ የሚያገኙት','What you get'],
+f_teach:['በቤተ ክርስቲያን መምህራን','Taught by church teachers'], f_teachd:['ትምህርቶቹ በካህናት እና በመምህራን ይሰጣሉ።','Lessons are given by priests and church teachers.'],
+f_media:['ቪዲዮ፣ ማስታወሻ፣ መልመጃ','Video, notes and exercises'], f_mediad:['እያንዳንዱ ትምህርት ቪዲዮ፣ የጽሑፍ ማስታወሻ እና መልመጃ አለው።','Every lesson has a video, written notes and exercises.'],
+f_ask:['ጥያቄዎን ይጠይቁ','Ask your questions'], f_askd:['ጥርጣሬዎን ይጻፉ፤ መምህሩ ይመልስልዎታል።','Write your doubts and the teacher answers them.'],
+f_track:['እድገትዎን ይከታተሉ','Track your progress'], f_trackd:['እርስዎ እና እጮኛዎ ምን ያህል እንደተማራችሁ ታያላችሁ።','You and your partner can see how far you have come.'],
+verse:['"ስለዚህ ሰው አባቱንና እናቱን ይተዋል፤ ከሚስቱም ጋር ይጣበቃል፤ ሁለቱም አንድ ሥጋ ይሆናሉ።"','"Therefore a man shall leave his father and mother and be joined to his wife, and they shall become one flesh."'],
+verseRef:['ኦሪት ዘፍጥረት 2:24','Genesis 2:24'],
+faqTitle:['ተደጋግመው የሚጠየቁ ጥያቄዎች','Frequently asked questions'],
+faq1:['ማን መመዝገብ ይችላል?','Who can register?'], faq1a:['ለጋብቻ የሚዘጋጁ ጥንዶች ሁሉ መመዝገብ ይችላሉ። ወደ ኮርስ ለመግባት ግን የቤተ ዶኪማስ ፈቃድ ያስፈልጋል።','Any couple preparing for marriage can register. Entering a course needs approval from Bete Dokimas.'],
+faq2:['አብረን መማር እንችላለን?','Can we study together?'], faq2a:['አዎ። እያንዳንዳችሁ የራሳችሁ አካውንት ይኖራችኋል፤ በግብዣ ኮድ ስትገናኙ የእርስ በርሳችሁን እድገት ታያላችሁ።',"Yes. Each of you has your own account, and once linked with an invite code you can see each other's progress."],
+faq3:['ፈቃድ ለማግኘት ምን ያህል ይቆያል?','How long does approval take?'], faq3a:['ቤተ ዶኪማስ እያንዳንዱን ጥያቄ ይመለከታል። ሲፈቀድ በኢሜይል እናሳውቅዎታለን።','Bete Dokimas reviews every request. We email you as soon as you are approved.'],
+faq4:['በስልክ መጠቀም ይቻላል?','Can I use it on my phone?'], faq4a:['አዎ። መድረኩን በስልክዎ ላይ እንደ መተግበሪያ መጫን ይችላሉ።','Yes. You can install the platform on your phone like an app.'],
+footerAbout:['ቤተ ዶኪማስ ኦርቶዶክሳዊ ሰርግ አጋፋሪ፣ አዲስ አበባ','Bete Dokimas EOTC Wedding Planners, Addis Ababa'],
+preview:['ቅድመ እይታ','Preview'], phasesN:['ምዕራፎች','phases'], lessonsN:['ትምህርቶች','lessons'], phase:['ምዕራፍ','Phase'], langBoth:['አማርኛ እና እንግሊዝኛ','Amharic and English'],
+about:['ስለ ኮርሱ','About this course'], youLearn:['የሚማሩት','What you will learn'], outline:['የኮርሱ ይዘት','Course outline'], instructor:['መምህር','Instructor'],
+ctaGuestT:['ይህን ኮርስ መማር ይፈልጋሉ?','Want to take this course?'], ctaGuestD:['ይመዝገቡ እና ፈቃድ ይጠይቁ። ቤተ ዶኪማስ ሲፈቅድ ትምህርቱ ይከፈትልዎታል።','Register and request access. The lessons open once Bete Dokimas approves you.'],
+regRequest:['ይመዝገቡ እና ፈቃድ ይጠይቁ','Register and request access'], haveAccount:['ቀድሞ ተመዝግበዋል?','Already registered?'],
+requestAccess:['ፈቃድ ይጠይቁ','Request access'], ctaNoneD:['ለዚህ ኮርስ እስካሁን ፈቃድ አልጠየቁም።','You have not requested this course yet.'],
+st_pending:['ፈቃድ በመጠባበቅ ላይ','Awaiting approval'], st_approved:['ተፈቅዷል','Approved'], st_rejected:['አልተፈቀደም','Not approved'], st_revoked:['ፈቃዱ ተነስቷል','Access removed'],
+ctaPendingD:['ጥያቄዎ ደርሶናል። ሲፈቀድ በኢሜይል እናሳውቅዎታለን።','We have your request. We will email you when it is approved.'],
+ctaApprovedD:['ይህ ኮርስ ለእርስዎ ተከፍቷል።','This course is open to you.'],
+ctaRejectedD:['ለበለጠ መረጃ ቤተ ዶኪማስን ያነጋግሩ፦ +251961008600','Please contact Bete Dokimas: +251961008600'],
+continue:['ትምህርቱን ይቀጥሉ','Continue learning'], start:['ይጀምሩ','Start'],
+ctaStaff:['በሠራተኛ አካውንት ገብተዋል። ሙሉ ይዘቱን ማየት ይችላሉ።','You are signed in as staff and can open the full content.'], openLessons:['ትምህርቶቹን ይክፈቱ','Open lessons'],
+regTitle:['ይመዝገቡ','Create your account'], regSub:['እያንዳንዱ እጮኛ የራሱን አካውንት ይከፍታል።','Each partner creates their own account.'],
+fullName:['ሙሉ ስም','Full name'], phName:['ለምሳሌ፦ ሳሙኤል ተሾመ','e.g. Samuel Teshome'], email:['ኢሜይል','Email'], phone:['ስልክ ቁጥር','Phone number'], password:['የይለፍ ቃል','Password'],
+courseReq:['የሚጠይቁት ኮርስ','Course you are requesting'], chooseLater:['በኋላ እመርጣለሁ','I will choose later'],
+partnerCode:['የእጮኛዎ ግብዣ ኮድ (ካለ)',"Partner's invite code (optional)"], partnerCodeHint:['እጮኛዎ ቀድሞ ከተመዘገበ ኮዱን በዳሽቦርዱ ላይ ያገኘዋል። በዚህ ፕሮቶታይፕ MR-7302 ይሞክሩ።','If your partner registered first, they will find the code on their dashboard. Try MR-7302 in this prototype.'],
+regBtn:['አካውንት ይክፈቱ','Create account'],
+loginTitle:['ይግቡ','Log in'], demoAccounts:['የሙከራ አካውንቶች (ለፕሮቶታይፕ)','Demo accounts (prototype)'], forgot:['የይለፍ ቃል ረሱ?','Forgot password?'], noAccount:['አካውንት የለዎትም?','No account yet?'], loginErr:['ይህ ኢሜይል አልተገኘም። ከታች ካሉት አካውንቶች አንዱን ይምረጡ።','Email not found. Pick one of the demo accounts below.'],
+welcome:['እንኳን ደህና መጡ','Welcome'], dashSub:['የተፈቀዱልዎት ኮርሶች እና እድገትዎ','Your approved courses and your progress'],
+pendingTitle:['ፈቃድ የሚጠበቅባቸው','Waiting for approval'], moreCourses:['ሌሎች ኮርሶች','Other courses'], noApproved:['እስካሁን የተፈቀደልዎ ኮርስ የለም። ፈቃድ ሲሰጥ እዚህ ይታያል።','No approved courses yet. They will appear here once approved.'],
+nextUp:['ቀጣይ','Next'], allDone:['ኮርሱን አጠናቀዋል!','Course completed!'],
+tl1:['ተመዝግበዋል','Registered'], tl2:['ጥያቄ ተልኳል','Request sent'], tl3:['የቤተ ዶኪማስ ፈቃድ','Bete Dokimas approval'], tl4:['ትምህርት ይጀምራል','Learning begins'],
+coupleTitle:['ጥንዶች','Your couple'], inviteCode:['የግብዣ ኮድ','Invite code'], inviteHint:['ይህን ኮድ ለእጮኛዎ ያጋሩ፤ በኮዱ ሲመዘገብ አካውንቶቻችሁ ይገናኛሉ።','Share this code with your partner. When they register with it, your accounts link.'],
+weddingDate:['የሰርግ ቀን','Wedding date'], partnerProgress:['የሁለታችሁ እድገት','Progress for both of you'], you:['እርስዎ','You'], partnerNone:['እጮኛዎ ገና አልተቀላቀለም','Your partner has not joined yet'],
+completed:['ተጠናቋል','Completed'], locked:['ተቆልፏል','Locked'],
+plNote:['ናሙና ማጫወቻ። በእውነተኛው መድረክ ያልተዘረዘረ (Unlisted) የYouTube ቪዲዮ ይጫወታል። ወደ ፊት መዝለል እንደታየ አይቆጠርም።','Sample player. The real platform plays the unlisted YouTube video. Skipping ahead does not count as watched.'],
+rqVideo:['ቪዲዮውን 90% ይመልከቱ','Watch 90% of the video'], rqEx:['መልመጃውን ይሥሩ','Do the exercises'], rqExNone:['መልመጃ የለም','No exercises'], rqAssign:['የቤት ሥራውን ያስገቡ','Submit the assignment'], rqAssignNone:['የቤት ሥራ የለም','No assignment'],
+completeLesson:['ትምህርቱን ያጠናቅቁ','Complete lesson'], lessonDone:['ይህ ትምህርት ተጠናቋል','Lesson completed'], nextLesson:['ቀጣይ ትምህርት','Next lesson'],
+tab_notes:['ማስታወሻ','Notes'], tab_ex:['መልመጃ','Exercises'], tab_assign:['የቤት ሥራ','Assignment'], tab_q:['ጥያቄዎች','Questions'], tab_my:['የግል ማስታወሻ','My notes'],
+attachments:['ተጨማሪ ፋይሎች','Attachments'],
+checkAnswers:['መልሶቼን አረጋግጥ','Check answers'], score:['ውጤት','Score'], retry:['እንደገና ይሞክሩ','Try again'], answerAll:['እባክዎ ሁሉንም ጥያቄዎች ይመልሱ።','Please answer every question.'], noEx:['ይህ ትምህርት መልመጃ የለውም።','This lesson has no exercises.'],
+assignPh:['መልስዎን እዚህ ይጻፉ…','Write your answer here…'], attachFile:['ፋይል ያያይዙ (አማራጭ)','Attach a file (optional)'], submit:['ያስገቡ','Submit'], resubmit:['አስተካክለው ያስገቡ','Resubmit'], noAssign:['ይህ ትምህርት የቤት ሥራ የለውም።','This lesson has no assignment.'], feedbackFrom:['አስተያየት፦','Feedback from'],
+sub_submitted:['ተልኳል፣ ግምገማ ይጠብቃል','Submitted, awaiting review'], sub_accepted:['ተቀባይነት አግኝቷል','Accepted'], sub_needs_revision:['ማስተካከያ ያስፈልጋል','Needs revision'],
+askPh:['ጥያቄዎን ወይም ጥርጣሬዎን ይጻፉ…','Write your question or doubt…'], ask:['ይጠይቁ','Ask'], qVis:['ጥያቄዎ የሚታየው ለእርስዎ፣ ለእጮኛዎ እና ለመምህሩ ብቻ ነው።','Your question is visible only to you, your partner and the teacher.'], noQ:['እስካሁን ጥያቄ የለም።','No questions yet.'],
+q_open:['መልስ ይጠብቃል','Awaiting answer'], q_answered:['ተመልሷል','Answered'],
+myNotesPh:['ለራስዎ ማስታወሻ ይያዙ…','Keep your own notes…'], myNotesHint:['በራሱ ይቀመጣል። ከእርስዎ በቀር ማንም አያየውም።','Saved automatically. Only you can see it.'],
+denyLogin:['እባክዎ ይግቡ','Please log in'], denyLoginD:['ይህን ገጽ ለማየት መግባት ያስፈልጋል።','You need to log in to see this page.'],
+denyAccess:['ይህ ኮርስ ገና አልተፈቀደልዎትም','This course is not open to you yet'], denyAccessD:['ትምህርቶቹ የሚከፈቱት ቤተ ዶኪማስ ሲፈቅድ ብቻ ነው።','Lessons open only after Bete Dokimas approves your access.'],
+denyLocked:['ይህ ትምህርት ተቆልፏል','This lesson is locked'], denyLockedD:['መጀመሪያ የቀደመውን ትምህርት ያጠናቅቁ።','Complete the previous lesson first.'],
+denyRole:['ይህ ገጽ ለእርስዎ ሚና አይገኝም','This page is not available for your role'], denyRoleD:['በእውነተኛው መድረክ ይህ በዳታቤዙ ውስጥ (Row Level Security) ይጠበቃል፤ ገጹን መደበቅ ብቻ አይደለም።','In the real platform the database enforces this with Row Level Security, so hiding the page is only the visible part.'],
+backHome:['ወደ ዋና ገጽ','Back to home'], viewCourse:['ኮርሱን ይመልከቱ','View course'], notFound:['ገጹ አልተገኘም','Page not found'],
+adminTitle:['የአስተዳዳሪ ገጽ','Admin overview'], tStudents:['ተማሪዎች','Students'], tPending:['የሚጠበቁ ፈቃዶች','Pending requests'], tCourses:['የታተሙ ኮርሶች','Published courses'], tReview:['ግምገማ የሚጠብቁ የቤት ሥራዎች','Assignments awaiting review'], tOpenQ:['መልስ የሚጠብቁ ጥያቄዎች','Unanswered questions'], recent:['የቅርብ ጊዜ እንቅስቃሴ','Recent activity'], viewAll:['ሁሉንም ይመልከቱ','View all'],
+reqTitle:['የፈቃድ ጥያቄዎች','Access requests'], reqSub:['ጥንዶች በአንድ ላይ ይታያሉ። ፈቃዱ ለእያንዳንዱ ኮርስ ይሰጣል።','Couples are grouped together. Access is granted per course.'], noPending:['የሚጠበቅ ጥያቄ የለም።','No pending requests.'],
+approve:['ፍቀድ','Approve'], approveBoth:['ለሁለቱም ፍቀድ','Approve both'], reject:['አትፍቀድ','Reject'], revoke:['ፈቃድ አንሳ','Revoke'], reapprove:['እንደገና ፍቀድ','Re-approve'], requested:['የተጠየቀው','Requested'],
+history:['የተወሰነባቸው','Decided'], decidedBy:['የወሰነው','Decided by'], status:['ሁኔታ','Status'], course:['ኮርስ','Course'], student:['ተማሪ','Student'], date:['ቀን','Date'], action:['ተግባር','Action'],
+toastApproved:['ተፈቅዷል። የማሳወቂያ ኢሜይል ተልኳል (ናሙና)።','Approved. Notification email sent (simulated).'], toastRejected:['ጥያቄው አልተፈቀደም።','Request rejected.'], toastRevoked:['ፈቃዱ ተነስቷል። ትምህርቶቹ ወዲያውኑ ተዘግተዋል።','Access revoked. The lessons close immediately.'],
+toastRequested:['ጥያቄዎ ተልኳል።','Your request has been sent.'], toastRegistered:['አካውንትዎ ተከፍቷል።','Your account is ready.'], toastLinked:['ከእጮኛዎ ጋር ተገናኝተዋል።','Linked with your partner.'], toastLessonDone:['በርቱ! ትምህርቱ ተጠናቋል።','Well done! Lesson completed.'], toastCourseDone:['እንኳን ደስ አለዎ! ኮርሱን አጠናቀዋል።','Congratulations! You finished the course.'],
+toastSubmitted:['የቤት ሥራዎ ተልኳል።','Assignment submitted.'], toastAsked:['ጥያቄዎ ለመምህሩ ተልኳል።','Your question was sent to the teacher.'], toastReplied:['መልስዎ ተልኳል።','Reply sent.'], toastReviewed:['ግምገማው ተቀምጧል።','Review saved.'], toastRole:['ሚናው ተቀይሯል።','Role updated.'], toastLessonAdded:['ትምህርቱ ታክሏል።','Lesson added.'], toastStaffAdded:['ሠራተኛ ታክሏል። የግብዣ ኢሜይል ተልኳል (ናሙና)።','Staff member added. Invite email sent (simulated).'],
+contentTitle:['ይዘት','Content'], contentSub:['የኮርስ ዓይነት → መምህር (ኮርስ) → ምዕራፍ → ትምህርት','Course type → instructor (course) → phase → lesson'], published:['ታትሟል','Published'], draft:['ረቂቅ','Draft'], exN:['መልመጃ','exercises'], hasAssign:['የቤት ሥራ','assignment'],
+addLesson:['ትምህርት ጨምር','Add lesson'], titleAm:['ርዕስ (አማርኛ)','Title (Amharic)'], titleEn:['ርዕስ (እንግሊዝኛ)','Title (English)'], ytUrl:['የYouTube ሊንክ ወይም መለያ','YouTube link or ID'], durationL:['ርዝመት (ደቂቃ:ሰከንድ)','Duration (mm:ss)'], notesAm:['ማስታወሻ (አማርኛ)','Notes (Amharic)'], notesEn:['ማስታወሻ (እንግሊዝኛ)','Notes (English)'], save:['አስቀምጥ','Save'], cancel:['ተወው','Cancel'], badYt:['ትክክለኛ የYouTube ሊንክ ያስገቡ።','Enter a valid YouTube link.'],
+stuTitle:['የተማሪዎች እድገት','Student progress'], allCourses:['ሁሉም ኮርሶች','All courses'], progress:['እድገት','Progress'], currentLesson:['የአሁኑ ትምህርት','Current lesson'], assignments:['የቤት ሥራዎች','Assignments'], lastActive:['መጨረሻ የታዩት','Last active'], couple:['ጥንዶች','Couple'], noStudents:['እስካሁን የተፈቀደለት ተማሪ የለም።','No approved students yet.'],
+teacherTitle:['የመምህር ገጽ','Teacher dashboard'], teacherScope:['የሚያዩት የእርስዎን ኮርሶች ብቻ ነው፦','You only see your own courses:'], tt_progress:['የተማሪዎች እድገት','Student progress'], tt_review:['የቤት ሥራ ግምገማ','Review assignments'], tt_q:['ጥያቄዎች','Questions'],
+feedbackPh:['ለተማሪው አስተያየት ይጻፉ…','Write feedback for the student…'], accept:['ተቀበል','Accept'], needsRev:['ማስተካከያ ጠይቅ','Ask for revision'], nothingReview:['የሚገመገም የቤት ሥራ የለም።','Nothing to review.'], replyPh:['መልስዎን ይጻፉ…','Write your reply…'], reply:['መልስ ስጥ','Reply'], noTeachCourses:['ገና ኮርስ አልተመደበልዎትም።','No courses assigned yet.'],
+staffTitle:['ሠራተኞች እና ሚናዎች','Staff and roles'], staffSub:['ሚና መቀየር የሚችለው ዋና አስተዳዳሪ ብቻ ነው።','Only the Super Admin can change roles.'], name:['ስም','Name'], role:['ሚና','Role'], teachesCol:['የሚያስተምሯቸው ኮርሶች','Teaches'], addStaff:['ሠራተኛ ጨምር','Add staff member'], add:['ጨምር','Add'], selfRole:['የራስዎን ሚና መቀየር አይችሉም','You cannot change your own role'],
+auditTitle:['የእንቅስቃሴ መዝገብ','Audit log'], auditSub:['ፈቃዶች፣ የሚና ለውጦች እና የይዘት ለውጦች በሙሉ እዚህ ይመዘገባሉ።','Every approval, role change and content change is recorded here.'], actor:['ፈጻሚ','Actor'], detail:['ዝርዝር','Detail'], noAudit:['እስካሁን ምንም የለም።','Nothing yet.'],
+prototype:['ፕሮቶታይፕ','Prototype'], protoIntro:['ናሙና መረጃ ብቻ ነው። ለውጦችዎ ገጹን እስኪያድሱ ድረስ ይቆያሉ።','Sample data only. Your changes stay until you reload the page.'], guidedFlow:['የጉዞው ቅደም ተከተል','Guided flow'], viewAs:['እንደ ማን ይመልከቱ','View as'], showNotes:['የፕሮቶታይፕ ማስታወሻዎችን አሳይ','Show prototype notes'], resetData:['ናሙና መረጃውን እንደገና ጀምር','Reset sample data'], guest:['እንግዳ ጎብኚ','Guest visitor'], notLogged:['ያልገባ','Not logged in'],
+f1:['የመግቢያ ገጽ (እንግዳ)','Landing page (visitor)'], f2:['የኮርስ ቅድመ እይታ','Course preview'], f3:['ምዝገባ እና ፈቃድ መጠየቅ','Register and request access'], f4:['ፈቃድ መጠበቅ (አዲስ ጥንዶች)','Waiting for approval (new couple)'], f5:['አስተዳዳሪ ይፈቅዳል','Admin approves'], f6:['ጥንዶች ትምህርት ይማራሉ','Couple studies a lesson'], f7:['መምህር ይገመግማል እና ይመልሳል','Teacher reviews and answers'], f8:['ዋና አስተዳዳሪ ሠራተኞችን ያስተዳድራል','Super Admin manages staff'],
+note:['የፕሮቶታይፕ ማስታወሻ','Prototype note'], staffPreview:['የሠራተኛ ቅድመ እይታ','Staff preview'],
+nRegister:['በእውነተኛው መድረክ፦ Supabase Auth (ኢሜይል እና የይለፍ ቃል)፣ የማረጋገጫ ኢሜይል በResend። ተማሪ የፈቃድ ጥያቄን በ"pending" ሁኔታ ብቻ መፍጠር ይችላል።','Real platform: Supabase Auth with email and password, confirmation email through Resend. A student can only create an access request with status "pending".'],
+nPreview:['ቅድመ እይታው የትምህርቶቹን ርዕሶች ብቻ ያሳያል። ቪዲዮው እና ማስታወሻው በተለየ ሰንጠረዥ (lesson_content) ስለሚቀመጡ ፈቃድ ለሌለው ሰው አይደርሱም።','The preview shows lesson titles only. Videos and notes live in a separate table (lesson_content), so they never reach anyone without access.'],
+nTeacher:['ወደ ቀሲስ ዮናስ ቀይረው ይመልከቱ፤ የዳዊትን እና የሩትን የቤት ሥራ አያገኙም።',"Switch to Kesis Yonas: Dawit's and Ruth's work is not there."],
+nAdmin:['አስተዳዳሪ ሚና መቀየር አይችልም፤ ይህ የዋና አስተዳዳሪ ብቻ ነው።','Admins cannot change roles. Only the Super Admin can.'],
+nProgress:['እድገት በየ10 ሰከንዱ በYouTube IFrame API ይመዘገባል (እዚህ በፍጥነት ይመሰላል)። መልመጃዎቹ በአገልጋይ (RPC) ይታረማሉ፤ ትክክለኛው መልስ ወደ ስልኩ አይላክም።','Progress is recorded every 10 seconds from the YouTube IFrame API (sped up here). Exercises are graded on the server (RPC), so correct answers never reach the phone.'],
+nPending:['ዳዊት እና ሩት ለ"ሥርዓተ ተክሊል" ኮርስም ጠይቀዋል። አስተዳዳሪው በአንድ ቁልፍ ለሁለቱም ሊፈቅድ ይችላል።','Dawit and Ruth have also requested the Teklil course. The admin can approve both partners with one click.'],
+};
+const ETH_AM=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
+const ETH_EN=['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miyazya','Ginbot','Sene','Hamle','Nehase','Pagume'];
+
+/* =========================================================
+   Sample data (stands in for the Supabase tables)
+   ========================================================= */
+function seed(){
+ const GEN_NOTE=['ይህ ትምህርት በኋላ በቤተ ዶኪማስ ይጫናል። (የናሙና ይዘት)','This lesson will be uploaded by Bete Dokimas. (Sample content)'];
+ const L=(id,phaseId,courseId,title,dur,extra={})=>Object.assign({id,phaseId,courseId,title,dur,vid:'dQw'+id.toUpperCase()+'xYz',notes:GEN_NOTE,ex:[],assign:null,files:[]},extra);
+ return {
+ types:[
+  {id:'t1',icon:'rings',title:['ቅድመ ጋብቻ ትምህርት','Pre-marriage Teaching'],desc:['ለታጩ ጥንዶች ስለ ክርስቲያናዊ ጋብቻ መሠረታዊ ትምህርት።','Foundational teaching on Christian marriage for engaged couples.']},
+  {id:'t2',icon:'crown',title:['ምሥጢረ ተክሊል','The Sacrament of Teklil'],desc:['የተክሊል ሥርዓት ትርጉም እና ዝግጅቱ።','The meaning of the crowning rite and how to prepare for it.']},
+  {id:'t3',icon:'home',title:['የትዳር ሕይወት','Married Life'],desc:['ከሰርግ በኋላ ያለው ሕይወት፣ ቤተሰብ እና በቤት ውስጥ ያለ መንፈሳዊ ሕይወት።','Life after the wedding: family, and spiritual life at home.']},
+ ],
+ instructors:[
+  {id:'i1',userId:'t1',name:['መምህር ኤፍሬም ተስፋዬ','Memhir Efrem Tesfaye'],role:['የመጽሐፍ ቅዱስ መምህር','Bible teacher'],bio:['ለብዙ ዓመታት ለወጣቶች እና ለታጩ ጥንዶች መጽሐፍ ቅዱስን ያስተማሩ መምህር። (የናሙና መረጃ)','Has taught Scripture to young people and engaged couples for many years. (Sample profile)']},
+  {id:'i2',userId:'t2',name:['ቀሲስ ዮናስ በቀለ','Kesis Yonas Bekele'],role:['ካህን እና የንስሐ አባት','Priest and father confessor'],bio:['ጥንዶችን በንስሐ እና በተክሊል ዝግጅት የሚያገለግሉ ካህን። (የናሙና መረጃ)','A priest who guides couples through confession and Teklil preparation. (Sample profile)']},
+  {id:'i3',userId:'t3',name:['ዲያቆን ሳሙኤል ግርማ','Deacon Samuel Girma'],role:['የቤተሰብ ሕይወት መምህር','Family life teacher'],bio:['በቤተሰብ እና በትዳር ሕይወት ላይ የሚያስተምሩ ዲያቆን። (የናሙና መረጃ)','A deacon who teaches on family and married life. (Sample profile)']},
+ ],
+ courses:[
+  {id:'c1',typeId:'t1',instructorId:'i1',published:true,sequential:true,phases:['p1','p2','p3'],
+   title:['ጋብቻ በቅዱሳት መጻሕፍት','Marriage in the Holy Scriptures'],
+   summary:['ጋብቻ ከዘፍጥረት እስከ ቃና ዘገሊላ፣ በቅዱሳት መጻሕፍት ብርሃን።','Marriage from Genesis to Cana of Galilee, in the light of Scripture.'],
+   about:['ይህ ኮርስ ጋብቻን በቅዱሳት መጻሕፍት እና በቤተ ክርስቲያን አስተምህሮ ብርሃን ያስተምራል። በሦስት ምዕራፎች ከፍጥረት ጀምሮ እስከ ተክሊሉ ቀን ድረስ ይጓዛል።','This course teaches marriage in the light of the Holy Scriptures and the teaching of the Church. In three phases it moves from creation to the day of the crowning.'],
+   learn:[['ጋብቻ በእግዚአብሔር የተመሠረተ ምሥጢር መሆኑን','That marriage is a mystery instituted by God'],['የክርስቲያናዊ ፍቅር እና የመከባበር መሠረቶችን','The foundations of Christian love and respect'],['ለንስሐ፣ ለቅዱስ ቁርባን እና ለተክሊል እንዴት እንደሚዘጋጁ','How to prepare for confession, Holy Communion and the Teklil']]},
+  {id:'c2',typeId:'t1',instructorId:'i2',published:true,sequential:true,phases:['p4','p5'],
+   title:['ለጋብቻ መንፈሳዊ ዝግጅት','Spiritual Preparation for Marriage'],summary:['በጸሎት፣ በጾም እና በንስሐ ለትዳር መዘጋጀት።','Preparing for marriage through prayer, fasting and repentance.']},
+  {id:'c3',typeId:'t2',instructorId:'i2',published:true,sequential:true,phases:['p6','p7'],
+   title:['ሥርዓተ ተክሊል እና ትርጉሙ','The Teklil Rite and Its Meaning'],summary:['የተክሊል ሥርዓት ትውፊት፣ ምሳሌነት እና የዕለቱ ሥርዓት።','The tradition and symbolism of the Teklil, and the order of the day.']},
+  {id:'c4',typeId:'t3',instructorId:'i3',published:true,sequential:false,phases:['p8','p9'],
+   title:['ክርስቲያናዊ ቤተሰብ','The Christian Family'],summary:['ቤትን እንደ ትንሽ ቤተ ክርስቲያን መገንባት።','Building your home as a little church.']},
+ ],
+ phases:[
+  {id:'p1',courseId:'c1',title:['የጋብቻ መሠረት','The Foundation of Marriage'],lessons:['l1','l2']},
+  {id:'p2',courseId:'c1',title:['ፍቅር እና አንድነት','Love and Unity'],lessons:['l3','l4']},
+  {id:'p3',courseId:'c1',title:['ወደ ተክሊል','Towards the Teklil'],lessons:['l5','l6']},
+  {id:'p4',courseId:'c2',title:['ጸሎት እና ጾም','Prayer and Fasting'],lessons:['l7','l8']},
+  {id:'p5',courseId:'c2',title:['ንስሐ','Repentance'],lessons:['l9','l10']},
+  {id:'p6',courseId:'c3',title:['የተክሊል ትውፊት','The Tradition of the Teklil'],lessons:['l11','l12']},
+  {id:'p7',courseId:'c3',title:['ዝግጅት','Preparation'],lessons:['l13','l14']},
+  {id:'p8',courseId:'c4',title:['ቤት እንደ ትንሽ ቤተ ክርስቲያን','The Home as a Little Church'],lessons:['l15','l16']},
+  {id:'p9',courseId:'c4',title:['አብሮ መኖር','Living Together'],lessons:['l17','l18']},
+ ],
+ lessons:[
+  L('l1','p1','c1',['ጋብቻ በኦሪት ዘፍጥረት','Marriage in Genesis'],860,{
+   notes:['እግዚአብሔር ሰውን ሲፈጥር "ሰው ብቻውን ይሆን ዘንድ መልካም አይደለም" አለ (ዘፍ. 2:18)። ጋብቻ ከሰው ምርጫ በፊት የእግዚአብሔር ስጦታ ነው። "ሰው አባቱንና እናቱን ይተዋል፤ ከሚስቱም ጋር ይጣበቃል፤ ሁለቱም አንድ ሥጋ ይሆናሉ" (ዘፍ. 2:24)።','When God created man He said, "It is not good that man should be alone" (Gen. 2:18). Marriage is a gift from God before it is a human choice. "A man shall leave his father and mother and be joined to his wife, and they shall become one flesh" (Gen. 2:24).'],
+   ex:[{q:['ጋብቻን የመሠረተው ማን ነው?','Who instituted marriage?'],o:[['ሕዝቡ','Society'],['እግዚአብሔር','God'],['ነገሥታት','Kings']],a:1},
+       {q:['በዘፍ. 2:24 መሠረት ሁለቱ ምን ይሆናሉ?','According to Gen. 2:24, the two become…'],o:[['አንድ ሥጋ','One flesh'],['ጎረቤቶች','Neighbours'],['ወዳጆች ብቻ','Only friends']],a:0}],
+   assign:['ዘፍ. 2:18-24ን ያንብቡ። ስለ ጋብቻ ምን እንደተማሩ በአጭሩ ይጻፉ።','Read Gen. 2:18-24 and write briefly what you learned about marriage.'],
+   files:['ዘፍጥረት_2_ማስታወሻ.pdf']}),
+  L('l2','p1','c1',['ጋብቻ በጌታችን ትምህርት','Marriage in the Teaching of Our Lord'],965,{
+   notes:['ጌታችን በቃና ዘገሊላ ሰርግ ተገኝቶ የመጀመሪያውን ተአምር አደረገ (ዮሐ. 2)። ይህም ጋብቻን እንደባረከ ያሳያል። "እግዚአብሔር ያጣመረውን ሰው አይለየው" (ማቴ. 19:6)።','Our Lord attended the wedding at Cana of Galilee and performed His first miracle there (John 2), showing that He blessed marriage. "What God has joined together, let not man separate" (Matt. 19:6).'],
+   ex:[{q:['ጌታችን የመጀመሪያውን ተአምር ያደረገው የት ነው?','Where did our Lord perform His first miracle?'],o:[['ኢየሩሳሌም','Jerusalem'],['ናዝሬት','Nazareth'],['ቃና ዘገሊላ','Cana of Galilee']],a:2}],
+   assign:['የቃና ዘገሊላ ታሪክ ለትዳራችሁ ምን ያስተምራል? አብራችሁ ተወያይታችሁ ይጻፉ።','What does the wedding at Cana teach your marriage? Discuss it together and write.']}),
+  L('l3','p2','c1',['ፍቅር በቅዱስ ጳውሎስ ትምህርት','Love in the Teaching of St. Paul'],1120,{
+   notes:['"ፍቅር ይታገሣል፤ ቸርነትንም ያደርጋል" (1ኛ ቆሮ. 13:4)። ቅዱስ ጳውሎስ ባሎች ክርስቶስ ቤተ ክርስቲያንን እንደ ወደደ ሚስቶቻቸውን እንዲወድዱ ያስተምራል (ኤፌ. 5:25)። ፍቅር ስሜት ብቻ ሳይሆን በየዕለቱ የሚደረግ ምርጫ እና አገልግሎት ነው።','"Love suffers long and is kind" (1 Cor. 13:4). St. Paul teaches husbands to love their wives as Christ loved the Church (Eph. 5:25). Love is a daily choice and a daily service as well as a feeling.'],
+   ex:[{q:['በኤፌ. 5:25 ባሎች ሚስቶቻቸውን እንዴት እንዲወድዱ ታዘዙ?','In Eph. 5:25, husbands are told to love their wives…'],o:[['ክርስቶስ ቤተ ክርስቲያንን እንደ ወደደ','As Christ loved the Church'],['በሚመቻቸው ጊዜ ብቻ','Only when it suits them'],['እንደ ንብረታቸው','As their property']],a:0},
+       {q:['"ፍቅር ይታገሣል" የሚለው በየትኛው መጽሐፍ ነው?','Which book says "Love suffers long"?'],o:[['ኦሪት ዘፍጥረት','Genesis'],['1ኛ ቆሮንቶስ','1 Corinthians'],['የዮሐንስ ወንጌል','John']],a:1}],
+   assign:['1ኛ ቆሮ. 13ን አብራችሁ አንብቡ። እርስ በርሳችሁ ልትለማመዱት የምትፈልጉትን አንድ የፍቅር ጠባይ ይጻፉ።','Read 1 Cor. 13 together. Write one quality of love you want to practise towards each other.'],
+   files:['1ኛ_ቆሮንቶስ_13.pdf','የውይይት_ጥያቄዎች.pdf']}),
+  L('l4','p2','c1',['መከባበር እና መግባባት','Respect and Communication'],910,{
+   notes:['በትዳር ውስጥ መከባበር፣ በትዕግሥት መደማመጥ እና ይቅር መባባል የአንድነት መሠረቶች ናቸው። ችግሮችን በጸሎት እና በግልጽ ውይይት መፍታትን ይማሩ።','Mutual respect, patient listening and forgiveness are the foundations of unity in marriage. Learn to work through difficulties with prayer and honest conversation.'],
+   ex:[{q:['ከአንድነት መሠረቶች አንዱ የቱ ነው?','Which of these is a foundation of unity?'],o:[['ቁጣ','Anger'],['ዝምታ','Silence'],['ይቅር መባባል','Forgiveness']],a:2}],
+   assign:['በቅርቡ የተግባባችሁበትን ወይም ያልተግባባችሁበትን አንድ ሁኔታ አስቡ። በሚቀጥለው ጊዜ እንዴት ትፈቱታላችሁ?',"Think of a recent moment when you did or did not understand each other. How would you handle it next time?"]}),
+  L('l5','p3','c1',['ንስሐ እና ቅዱስ ቁርባን','Confession and Holy Communion'],1230,{
+   notes:['ከተክሊል በፊት ጥንዶች ከንስሐ አባታቸው ጋር ይመካከራሉ፣ ንስሐ ይገባሉ። በተክሊሉ ዕለት አብረው ቅዱስ ቁርባን ይቀበላሉ።','Before the Teklil, the couple meet with their father confessor and make their confession. On the day of the crowning they receive Holy Communion together.'],
+   ex:[{q:['ከተክሊል በፊት ጥንዶች ከማን ጋር ይመካከራሉ?','Before the Teklil, couples meet with…'],o:[['ከንስሐ አባታቸው','Their father confessor'],['ከሰርግ ፎቶግራፈሩ','The photographer'],['ከጎረቤት','A neighbour']],a:0}],
+   assign:['ከንስሐ አባትዎ ጋር ለመገናኘት ያሰቡበትን ቀን ይጻፉ።','Write down when you plan to meet your father confessor.']}),
+  L('l6','p3','c1',['የተክሊሉ ዕለት','The Day of the Crowning'],765,{
+   notes:['በሥርዓተ ተክሊል ካህኑ በጥንዶቹ ራስ ላይ አክሊል ይደፋል። ይህ ጋብቻቸው በእግዚአብሔር ፊት የታተመ የዕድሜ ልክ ኪዳን መሆኑን ያሳያል።','In the Teklil rite the priest places crowns on the heads of the couple, a sign that their marriage is a lifelong covenant sealed before God.'],
+   ex:[{q:['በተክሊል ካህኑ በጥንዶቹ ራስ ላይ ምን ይደፋል?','In the Teklil, what does the priest place on the heads of the couple?'],o:[['መጋረጃ','A veil'],['አክሊል','Crowns'],['አበባ','Flowers']],a:1}]}),
+  L('l7','p4','c2',['የጋራ ጸሎት','Praying Together'],840), L('l8','p4','c2',['ጾም እንደ ዝግጅት','Fasting as Preparation'],900),
+  L('l9','p5','c2',['የንስሐ አባት ሚና','The Role of the Father Confessor'],780), L('l10','p5','c2',['ራስን መመርመር','Self-examination'],690),
+  L('l11','p6','c3',['ተክሊል በቤተ ክርስቲያን ትውፊት','Teklil in Church Tradition'],1010), L('l12','p6','c3',['የአክሊሉ ምሳሌነት','The Symbolism of the Crown'],870),
+  L('l13','p7','c3',['ከሰርጉ በፊት ያሉት ሳምንታት','The Weeks Before the Wedding'],930), L('l14','p7','c3',['የዕለቱ ሥርዓት','The Order of the Day'],1080),
+  L('l15','p8','c4',['የቤተሰብ ጸሎት','Family Prayer'],720), L('l16','p8','c4',['ልጆችን በእምነት ማሳደግ','Raising Children in the Faith'],960),
+  L('l17','p9','c4',['የቤት ውሳኔዎችን በጋራ መወሰን','Making Household Decisions Together'],810), L('l18','p9','c4',['ከቤተሰብ ጋር ያለ ግንኙነት','Relationships with the Wider Family'],750),
+ ],
+ users:[
+  {id:'u1',role:'student',name:['ዳዊት አበበ','Dawit Abebe'],email:'dawit@example.com',phone:'+251 911 234 567',coupleId:'k1',joined:'2026-11-09T10:00:00'},
+  {id:'u2',role:'student',name:['ሩት ገብሩ','Ruth Gebru'],email:'ruth@example.com',phone:'+251 922 345 678',coupleId:'k1',joined:'2026-11-09T18:30:00'},
+  {id:'u3',role:'student',name:['አቤል ታደሰ','Abel Tadesse'],email:'abel@example.com',phone:'+251 933 111 222',coupleId:'k2',joined:'2026-12-02T08:00:00'},
+  {id:'u4',role:'student',name:['ሐና መኮንን','Hanna Mekonnen'],email:'hanna@example.com',phone:'+251 944 555 666',coupleId:'k2',joined:'2026-12-02T08:40:00'},
+  {id:'u5',role:'student',name:['ሜሮን ዓለሙ','Meron Alemu'],email:'meron@example.com',phone:'+251 955 777 888',coupleId:'k3',joined:'2026-12-02T14:30:00'},
+  {id:'t1',role:'teacher',courses:['c1'],name:['መምህር ኤፍሬም ተስፋዬ','Memhir Efrem Tesfaye'],email:'efrem@betedokimas.com',joined:'2026-11-01T09:00:00'},
+  {id:'t2',role:'teacher',courses:['c2','c3'],name:['ቀሲስ ዮናስ በቀለ','Kesis Yonas Bekele'],email:'yonas@betedokimas.com',joined:'2026-11-01T09:00:00'},
+  {id:'t3',role:'teacher',courses:['c4'],name:['ዲያቆን ሳሙኤል ግርማ','Deacon Samuel Girma'],email:'samuel@betedokimas.com',joined:'2026-11-01T09:00:00'},
+  {id:'a1',role:'admin',name:['ሰላም ወልዴ','Selam Wolde'],email:'selam@betedokimas.com',joined:'2026-10-20T09:00:00'},
+  {id:'s1',role:'super_admin',name:['ያዕቆብ ደረጀ','Yakob Dereje'],email:'yakob@betedokimas.com',joined:'2026-10-15T09:00:00'},
+ ],
+ couples:[
+  {id:'k1',name:['ዳዊት እና ሩት','Dawit & Ruth'],code:'DR-1184',wedding:'2027-01-24T12:00:00'},
+  {id:'k2',name:['አቤል እና ሐና','Abel & Hanna'],code:'AH-5520',wedding:'2027-02-07T12:00:00'},
+  {id:'k3',name:['ሜሮን','Meron'],code:'MR-7302',wedding:null},
+ ],
+ access:[
+  {id:'x1',userId:'u1',courseId:'c1',status:'approved',at:'2026-11-10T10:00:00',by:'a1',decidedAt:'2026-11-11T09:00:00'},
+  {id:'x2',userId:'u2',courseId:'c1',status:'approved',at:'2026-11-10T10:05:00',by:'a1',decidedAt:'2026-11-11T09:00:00'},
+  {id:'x3',userId:'u1',courseId:'c3',status:'pending',at:'2026-12-01T18:20:00'},
+  {id:'x4',userId:'u2',courseId:'c3',status:'pending',at:'2026-12-01T18:22:00'},
+  {id:'x5',userId:'u3',courseId:'c1',status:'pending',at:'2026-12-02T08:15:00'},
+  {id:'x6',userId:'u4',courseId:'c1',status:'pending',at:'2026-12-02T08:45:00'},
+  {id:'x7',userId:'u5',courseId:'c3',status:'pending',at:'2026-12-02T14:40:00'},
+ ],
+ progress:{
+  u1:{
+   l1:{maxPos:860,pos:860,ex:{answers:[1,0],score:2},assign:{body:'ጋብቻ የሰው ፈጠራ ሳይሆን የእግዚአብሔር ስጦታ መሆኑን ተማርኩ። ሁለት ሰዎች አንድ የሚሆኑበት ምሥጢር ነው።',status:'accepted',at:'2026-11-14T20:10:00',feedback:'በጣም ጥሩ መልስ። ዘፍ. 2:18ንም አብራችሁ አንብቡት።',by:'t1'},done:true,last:'2026-11-14T20:12:00'},
+   l2:{maxPos:965,pos:965,ex:{answers:[2],score:1},assign:{body:'ጌታ በሰርጋችን እንዲገኝ በጸሎት እና በቅዱስ ቁርባን እንጋብዘዋለን።',status:'submitted',at:'2026-11-29T20:10:00',file:'ቃና_ውይይት.pdf'},done:true,last:'2026-11-29T20:15:00'},
+   l3:{maxPos:450,pos:450,last:'2026-12-02T21:05:00',notes:'ኤፌሶን 5ን እሑድ አብረን እናንብብ።'},
+  },
+  u2:{
+   l1:{maxPos:860,pos:860,ex:{answers:[1,0],score:2},assign:{body:'ሁለት ሰዎች አንድ ሥጋ የሚሆኑበት ምሥጢር መሆኑን ተረዳሁ።',status:'submitted',at:'2026-11-30T19:00:00'},done:true,last:'2026-11-30T19:02:00'},
+   l2:{maxPos:290,pos:290,last:'2026-12-02T20:30:00'},
+  },
+ },
+ questions:[
+  {id:'q1',lessonId:'l2',courseId:'c1',userId:'u1',body:'ጌታችን በቃና ሰርግ ላይ መገኘቱ ለእኛ ሰርግ ምን ትርጉም አለው?',at:'2026-11-28T21:00:00',replies:[{by:'t1',body:'በጸሎት እና በቅዱስ ቁርባን ጌታን ወደ ሰርጋችሁ ትጋብዛላችሁ። ይህ የሰርጉ እውነተኛ በረከት ነው።',at:'2026-11-29T08:30:00'}]},
+  {id:'q2',lessonId:'l2',courseId:'c1',userId:'u2',body:'ይህንን ትምህርት አብረን መማር አለብን ወይስ ለየብቻ?',at:'2026-12-02T20:45:00',replies:[]},
+ ],
+ audit:[
+  {at:'2026-11-11T09:00:00',actor:'a1',action:'access.approve',detail:'Dawit Abebe, Ruth Gebru → c1'},
+  {at:'2026-11-05T11:20:00',actor:'a1',action:'course.publish',detail:'c1 Marriage in the Holy Scriptures'},
+  {at:'2026-11-01T09:00:00',actor:'s1',action:'role.set',detail:'Memhir Efrem Tesfaye → teacher (c1)'},
+ ],
+ };
+}
+let DB = seed();
+
+/* =========================================================
+   App state & helpers
+   ========================================================= */
+const S = {lang:'am', uid:null, tab:'notes', ttab:'progress', stuFilter:'', addTo:null, protoOpen:window.innerWidth>=900, notes:true, player:{lid:null,pos:0,playing:false}, timer:null, newUid:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AM=()=>S.lang==='am';
+const L=x=>Array.isArray(x)?(AM()?x[0]:x[1]):(x??'');
+const t=k=>I18N[k]?(AM()?I18N[k][0]:I18N[k][1]):k;
+const nowIso=()=>new Date().toISOString();
+const me=()=>DB.users.find(u=>u.id===S.uid)||null;
+const userById=id=>DB.users.find(u=>u.id===id);
+const courseById=id=>DB.courses.find(c=>c.id===id);
+const typeById=id=>DB.types.find(x=>x.id===id);
+const insById=id=>DB.instructors.find(x=>x.id===id);
+const phaseById=id=>DB.phases.find(x=>x.id===id);
+const lessonById=id=>DB.lessons.find(x=>x.id===id);
+const insOf=c=>insById(c.instructorId);
+const coupleOf=u=>u&&DB.couples.find(k=>k.id===u.coupleId);
+const coupleMembers=k=>DB.users.filter(u=>u.coupleId===k.id);
+const courseLessons=cid=>courseById(cid).phases.flatMap(pid=>phaseById(pid).lessons.map(lessonById));
+const accessOf=(uid,cid)=>DB.access.find(a=>a.userId===uid&&a.courseId===cid);
+const hasAccess=(uid,cid)=>accessOf(uid,cid)?.status==='approved';
+const teaches=(uid,cid)=>(userById(uid)?.courses||[]).includes(cid);
+const isAdmin=u=>!!u&&(u.role==='admin'||u.role==='super_admin');
+const isStaff=u=>!!u&&u.role!=='student';
+function P(uid,lid){DB.progress[uid]??={};return DB.progress[uid][lid]??={maxPos:0,pos:0,ex:null,assign:null,done:false,notes:''};}
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const fmtMS=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const fmtHM=s=>{const m=Math.round(s/60);const h=Math.floor(m/60),mm=m%60;return AM()?(h?`${h} ሰዓት ${mm} ደቂቃ`:`${mm} ደቂቃ`):(h?`${h} h ${mm} min`:`${mm} min`);};
+function toEth(d){const y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;const jdn=day+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;const r=(jdn-1723856)%1461;const n=(r%365)+365*Math.floor(r/1460);return{y:4*Math.floor((jdn-1723856)/1461)+Math.floor(r/365)-Math.floor(r/1460),m:Math.floor(n/30)+1,d:(n%30)+1};}
+function fmtDate(iso){if(!iso)return '';const d=new Date(iso),e=toEth(d);return AM()?`${ETH_AM[e.m-1]} ${e.d}፣ ${e.y} ዓ.ም.`:`${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${ETH_EN[e.m-1]} ${e.d}, ${e.y} E.C.`;}
+function doneOf(d,n){return AM()?`ከ${n} ትምህርቶች ${d} ተጠናቀዋል`:`${d} of ${n} lessons done`;}
+function reqs(uid,l){const p=P(uid,l.id);return{video:p.maxPos>=0.9*l.dur,ex:!l.ex.length||!!p.ex,assign:!l.assign||!!p.assign};}
+function lessonLocked(uid,l){const c=courseById(l.courseId);if(!c.sequential)return false;const ls=courseLessons(c.id);const i=ls.indexOf(l);return i>0&&!P(uid,ls[i-1].id).done;}
+function coursePct(uid,cid){const ls=courseLessons(cid);return pct(ls.filter(l=>P(uid,l.id).done).length,ls.length);}
+function nextLesson(uid,cid){return courseLessons(cid).find(l=>!P(uid,l.id).done)||null;}
+function lastActive(uid,cid){const ls=courseLessons(cid).map(l=>P(uid,l.id).last).filter(Boolean).sort();return ls[ls.length-1];}
+function audit(action,detail){DB.audit.unshift({at:nowIso(),actor:S.uid,action,detail});}
+function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3600);}
+function nameEn(u){return Array.isArray(u.name)?u.name[1]:u.name;}
+
+/* icons */
+const IC={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',circle:'<circle cx="12" cy="12" r="8"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',playfill:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="3.2"/>',book:'<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',chart:'<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><circle cx="12" cy="12" r="2"/>',cross:'<path d="M12 3v18M6.5 8.5h11"/><circle cx="12" cy="3" r="1"/><circle cx="6" cy="8.5" r="1"/><circle cx="18" cy="8.5" r="1"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5 5 0 0121.5 19"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',crown:'<path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"/><path d="M4 20h16"/>',rings:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 6l2-3 2 3"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',hour:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+function vine(){return `<svg class="vine" viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="#C3B59B" stroke-width="1.4" stroke-linecap="round"><path d="M10 12c25-10 45 10 70 0s35-8 30 0"/><path d="M230 12c-25-10-45 10-70 0s-35-8-30 0"/><path d="M120 3v18M113 9h14"/></g><g fill="#C3B59B"><ellipse cx="45" cy="8" rx="5" ry="2.2" transform="rotate(-25 45 8)"/><ellipse cx="62" cy="15.5" rx="5" ry="2.2" transform="rotate(20 62 15.5)"/><ellipse cx="195" cy="8" rx="5" ry="2.2" transform="rotate(25 195 8)"/><ellipse cx="178" cy="15.5" rx="5" ry="2.2" transform="rotate(-20 178 15.5)"/></g></svg>`;}
+const AVC={student:'#b0788a',teacher:'#5b6f9e',admin:'#8a7a52',super_admin:'#20283B'};
+function avatar(u,cls=''){const n=L(u.name);const parts=n.replace(/^(መምህር|ቀሲስ|ዲያቆን|Memhir|Kesis|Deacon)\s+/,'').split(/\s+/);const ini=AM()?parts[0][0]:(parts[0][0]+(parts[1]?parts[1][0]:''));return `<span class="av ${cls}" style="background:${AVC[u.role]||'#999'}">${esc(ini)}</span>`;}
+function ring(p,size=64){const r=(size-8)/2,c=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#eee6d8" stroke-width="6" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#C3B59B" stroke-width="6" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-size="${size/4.6}" font-weight="700" fill="#20283B" font-family="Poppins">${p}%</text></svg>`;}
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const note=txt=>`<div class="pnote"><b>${t('note')}</b>${txt}</div>`;
+const stBadge=s=>`<span class="badge ${({approved:'b-ok',pending:'b-warn',rejected:'b-bad',revoked:'b-mute'})[s]}">${s==='pending'?icon('hour'):''}${t('st_'+s)}</span>`;
+const subBadge=s=>`<span class="badge ${({submitted:'b-warn',accepted:'b-ok',needs_revision:'b-bad'})[s]}">${t('sub_'+s)}</span>`;
+function secHead(k,sk){return `<div class="sec-head"><h2>${t(k)}</h2>${sk?`<p>${t(sk)}</p>`:''}${vine()}</div>`;}
+
+/* =========================================================
+   Router
+   ========================================================= */
+function parse(){const h=location.hash.slice(1)||'/';const [path,qs]=h.split('?');return{parts:path.split('/').filter(Boolean),q:new URLSearchParams(qs||'')};}
+function go(h){if(location.hash===h)render();else location.hash=h;}
+function homeFor(u){if(!u)return '#/';return {student:'#/me',teacher:'#/teacher',admin:'#/admin',super_admin:'#/admin'}[u.role];}
+function route(){
+ const {parts:[a,b,c],q}=parse(); const u=me();
+ if(!a)return vLanding();
+ if(a==='courses')return vCourses();
+ if(a==='type')return vType(b);
+ if(a==='course')return vCourse(b);
+ if(a==='register')return vRegister(q);
+ if(a==='login')return vLogin(q);
+ if(a==='me')return (u&&u.role==='student')?vMe():deny(u?'role':'login');
+ if(a==='learn')return vLearn(b);
+ if(a==='lesson')return vLesson(b);
+ if(a==='teacher')return u&&(u.role==='teacher')?vTeacher():deny(u?'role':'login');
+ if(a==='admin'){if(!isAdmin(u))return deny(u?'role':'login');if(!b)return vAdmin();if(b==='requests')return vRequests();if(b==='content')return vContent();if(b==='students')return vStudents();}
+ if(a==='super'){if(!u||u.role!=='super_admin')return deny(u?'role':'login');if(b==='staff')return vStaff();if(b==='audit')return vAudit();}
+ return `<div class="deny wrap">${icon('cross')}<h2>${t('notFound')}</h2><a class="btn" href="#/">${t('backHome')}</a></div>`;
+}
+function deny(kind,c){
+ const m={login:['denyLogin','denyLoginD','lock'],access:['denyAccess','denyAccessD','hour'],locked:['denyLocked','denyLockedD','lock'],role:['denyRole','denyRoleD','shield']}[kind];
+ let btns='';
+ if(kind==='login')btns=`<a class="btn" href="#/login">${t('login')}</a><a class="btn ghost" href="#/register">${t('register')}</a>`;
+ else if(kind==='access'&&c)btns=`<a class="btn" href="#/course/${c.id}">${t('viewCourse')}</a>`;
+ else if(kind==='locked'&&c)btns=`<a class="btn" href="#/learn/${c.id}">${t('outline')}</a>`;
+ else btns=`<a class="btn" href="${homeFor(me())}">${t('backHome')}</a>`;
+ return `<div class="deny wrap narrow">${icon(m[2])}<h2>${t(m[0])}</h2><p class="muted">${t(m[1])}</p><div class="row" style="justify-content:center">${btns}</div></div>`;
+}
+
+/* =========================================================
+   Layout
+   ========================================================= */
+function navLinks(u){
+ if(!u)return[['#/','home'],['#/courses','courses']];
+ if(u.role==='student')return[['#/me','myCourses'],['#/courses','courses']];
+ if(u.role==='teacher')return[['#/teacher','teacherHome'],['#/courses','courses']];
+ const l=[['#/admin','overview'],['#/admin/requests','requests'],['#/admin/content','content'],['#/admin/students','students']];
+ if(u.role==='super_admin')l.push(['#/super/staff','staff'],['#/super/audit','audit']);
+ return l;
+}
+function header(){
+ const u=me(),cur=location.hash||'#/';
+ const pend=DB.access.filter(a=>a.status==='pending').length;
+ return `<header class="hdr"><div class="wrap hdr-in">
+  <a href="${u?homeFor(u):'#/'}" class="brand"><img src="${LOGO}" alt=""><span><b>${t('brand')}</b><small>${t('brandSub')}</small></span></a>
+  <nav class="nav">${navLinks(u).map(([h,k])=>`<a href="${h}" class="${(cur===h||(h!=='#/'&&h!=='#/admin'&&cur.startsWith(h)))?'on':''}">${t(k)}${k==='requests'&&pend?` <span class="badge b-warn">${pend}</span>`:''}</a>`).join('')}</nav>
+  <div class="hdr-r"><button class="chip" data-a="lang" title="Language">${AM()?'EN':'አማ'}</button>
+  ${u?`<span class="who">${avatar(u,'sm')}<span>${esc(L(u.name))}<small>${t('role_'+u.role)}</small></span></span><button class="btn ghost sm" data-a="logout">${t('logout')}</button>`
+     :`<a class="btn ghost sm" href="#/login">${t('login')}</a><a class="btn gold sm" href="#/register">${t('register')}</a>`}
+  </div></div><div class="kaba"></div></header>`;
+}
+function footer(){return `<div class="kaba"></div><footer class="ftr"><div class="wrap ftr-in"><div class="row"><img src="${LOGO}" alt="" style="width:46px;border-radius:10px"><div><b>${t('brand')} · ${t('brandSub')}</b><div>${t('footerAbout')}</div></div></div><div><div class="row">${icon('phone')} +251961008600</div><div class="row">${icon('globe')} betedokimas.com</div></div></div></footer>`;}
+
+/* =========================================================
+   Public pages
+   ========================================================= */
+function typeCard(ty){const n=DB.courses.filter(c=>c.typeId===ty.id&&c.published).length;return `<a class="card tcard" href="#/type/${ty.id}"><div class="tc-icon">${icon(ty.icon)}</div><h3>${L(ty.title)}</h3><p>${L(ty.desc)}</p><span class="badge b-gold">${n} ${n===1?t('teacher1'):t('teachersN')}</span></a>`;}
+function vLanding(){
+ return `<section class="hero"><div class="wrap hero-in">
+  <div><span class="eyebrow">${t('heroEyebrow')}</span><h1>${t('heroTitle')}</h1><p class="lead">${t('heroSub')}</p>
+   <div class="row" style="margin-top:18px"><a class="btn gold" href="#/courses">${t('browse')}</a><a class="btn outw" href="#/register">${t('register')}</a></div>
+   <p class="hero-meta">${icon('cross')} ${t('heroMeta')}</p></div>
+  <div class="hero-logo"><img src="${LOGO}" alt="Bete Dokimas"></div></div></section>
+ <div class="kaba"></div>
+ <section class="sec"><div class="wrap">${secHead('howTitle','howSub')}
+  <div class="steps">${[1,2,3,4].map(i=>`<div class="step"><span class="num">${i}</span><h3>${t('how'+i)}</h3><p>${t('how'+i+'d')}</p></div>`).join('')}</div></div></section>
+ <section class="sec alt"><div class="wrap">${secHead('typesTitle','typesSub')}<div class="grid">${DB.types.map(typeCard).join('')}</div></div></section>
+ <section class="sec"><div class="wrap">${secHead('whyTitle')}
+  <div class="grid">${[['f_teach','book'],['f_media','play'],['f_ask','chat'],['f_track','chart']].map(([k,i])=>`<div class="feat">${icon(i)}<h3>${t(k)}</h3><p>${t(k+'d')}</p></div>`).join('')}</div></div></section>
+ <section class="verse"><div class="wrap">${vine()}<blockquote>${t('verse')}<cite>${t('verseRef')}</cite></blockquote>${vine()}</div></section>
+ <section class="sec"><div class="wrap narrow">${secHead('faqTitle')}${[1,2,3,4].map(i=>`<details class="faq"><summary>${t('faq'+i)}</summary><p>${t('faq'+i+'a')}</p></details>`).join('')}</div></section>`;
+}
+function vCourses(){return `<section class="phero"><div class="wrap"><h1>${t('typesTitle')}</h1><p class="lead" style="margin:0">${t('typesSub')}</p></div></section><div class="kaba"></div><section class="sec"><div class="wrap"><div class="grid">${DB.types.map(typeCard).join('')}</div></div></section>`;}
+function accessChip(c){const u=me();if(!u||u.role!=='student')return '';const a=accessOf(u.id,c.id);return a?stBadge(a.status):'';}
+function vType(id){
+ const ty=typeById(id);if(!ty)return deny('role');
+ const cs=DB.courses.filter(c=>c.typeId===id&&(c.published||isAdmin(me())));
+ return `<section class="phero"><div class="wrap"><a class="crumb" href="#/courses">← ${t('typesTitle')}</a><h1>${L(ty.title)}</h1><p class="lead" style="margin:0">${L(ty.desc)}</p></div></section><div class="kaba"></div>
+ <section class="sec"><div class="wrap"><div class="grid">${cs.map(c=>{const i=insOf(c),ls=courseLessons(c.id);return `<div class="card icard">${avatar(userById(i.userId),'lg')}<h3 style="margin:6px 0 0">${L(i.name)}</h3><span class="muted sm">${L(i.role)}</span><h4 style="margin:10px 0 0">${L(c.title)}</h4><p class="muted sm" style="margin:0">${L(c.summary)}</p><div class="meta">${c.phases.length} ${t('phasesN')} · ${ls.length} ${t('lessonsN')} · ${fmtHM(ls.reduce((s,l)=>s+l.dur,0))}</div>${accessChip(c)}<a class="btn sm" href="#/course/${c.id}" style="margin-top:10px">${t('preview')}</a></div>`;}).join('')}</div></div></section>`;
+}
+function courseCTA(c){
+ const u=me();
+ if(!u)return `<h3>${t('ctaGuestT')}</h3><p>${t('ctaGuestD')}</p><a class="btn gold block" href="#/register?c=${c.id}">${t('regRequest')}</a><p class="center sm" style="margin:10px 0 0">${t('haveAccount')} <a href="#/login?c=${c.id}">${t('login')}</a></p>`;
+ if(isStaff(u))return `<p>${t('ctaStaff')}</p><a class="btn block" href="#/learn/${c.id}">${t('openLessons')}</a>`;
+ const a=accessOf(u.id,c.id);
+ if(!a)return `<h3>${t('ctaGuestT')}</h3><p>${t('ctaNoneD')}</p><button class="btn gold block" data-a="request" data-id="${c.id}">${t('requestAccess')}</button>`;
+ if(a.status==='pending')return `${stBadge('pending')}<p style="margin-top:10px">${t('ctaPendingD')}</p><p class="sm muted">${t('requested')}: ${fmtDate(a.at)}</p>`;
+ if(a.status==='approved'){const n=nextLesson(u.id,c.id);return `${stBadge('approved')}<p style="margin-top:10px">${t('ctaApprovedD')}</p>${bar(coursePct(u.id,c.id))}<p class="sm muted" style="margin-top:6px">${coursePct(u.id,c.id)}%</p><a class="btn gold block" href="${n?'#/lesson/'+n.id:'#/learn/'+c.id}">${t('continue')}</a>`;}
+ return `${stBadge(a.status)}<p style="margin-top:10px">${t('ctaRejectedD')}</p>`;
+}
+function vCourse(id){
+ const c=courseById(id);if(!c)return deny('role');
+ const ty=typeById(c.typeId),i=insOf(c),ls=courseLessons(c.id),u=me();
+ const open=u&&(isStaff(u)||hasAccess(u.id,c.id));
+ return `<section class="phero"><div class="wrap"><a class="crumb" href="#/type/${ty.id}">← ${L(ty.title)}</a><h1>${L(c.title)}</h1><p class="lead">${L(c.summary)}</p>
+  <div class="pmeta"><span>${icon('layers')} ${c.phases.length} ${t('phasesN')}</span><span>${icon('play')} ${ls.length} ${t('lessonsN')}</span><span>${icon('clock')} ${fmtHM(ls.reduce((s,l)=>s+l.dur,0))}</span><span>${icon('globe')} ${t('langBoth')}</span></div></div></section><div class="kaba"></div>
+ <section class="sec"><div class="wrap cgrid"><div>
+  <h2>${t('about')}</h2><p>${L(c.about||c.summary)}</p>
+  ${c.learn?`<h3>${t('youLearn')}</h3><ul class="checks">${c.learn.map(x=>`<li>${L(x)}</li>`).join('')}</ul>`:''}
+  <h2 style="margin-top:28px">${t('outline')}</h2>
+  ${c.phases.map((pid,n)=>{const p=phaseById(pid);return `<div class="ph"><div class="ph-h"><span class="ph-n">${t('phase')} ${n+1}</span><b>${L(p.title)}</b></div><ul class="lsn">${p.lessons.map(lid=>{const l=lessonById(lid);return `<li>${icon(open?'play':'lock')}<span>${L(l.title)}</span><span class="muted sm">${fmtMS(l.dur)}</span></li>`;}).join('')}</ul></div>`;}).join('')}
+  ${note(t('nPreview'))}
+ </div><aside>
+  <div class="card cta sticky" style="margin-bottom:16px">${courseCTA(c)}</div>
+  <div class="card"><h3>${t('instructor')}</h3><div class="ins">${avatar(userById(i.userId),'lg')}<div><div class="ins-n">${L(i.name)}</div><div class="muted sm">${L(i.role)}</div></div></div><p class="muted sm" style="margin-top:12px">${L(i.bio)}</p></div>
+ </aside></div></section>`;
+}
+function vRegister(q){
+ if(me())return deny('role');
+ const cid=q.get('c')||'';
+ return `<section class="sec"><div class="wrap narrow"><div class="card form-card">
+  <h1>${t('regTitle')}</h1><p class="muted">${t('regSub')}</p>
+  <form data-form="register">
+   <label>${t('fullName')}<input name="name" required placeholder="${t('phName')}"></label>
+   <div class="two"><label>${t('email')}<input name="email" type="email" required placeholder="name@example.com"></label><label>${t('phone')}<input name="phone" required placeholder="+251 9__ ___ ___"></label></div>
+   <label>${t('password')}<input name="pw" type="password" required minlength="6" placeholder="••••••"></label>
+   <label>${t('courseReq')}<select name="course"><option value="">${t('chooseLater')}</option>${DB.courses.filter(c=>c.published).map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(L(c.title))} · ${esc(L(insOf(c).name))}</option>`).join('')}</select></label>
+   <label>${t('partnerCode')}<input name="code" placeholder="XX-0000" style="text-transform:uppercase"><small>${t('partnerCodeHint')}</small></label>
+   <button class="btn gold block">${t('regBtn')}</button>
+  </form>
+  <p class="center sm" style="margin:14px 0 0">${t('haveAccount')} <a href="#/login">${t('login')}</a></p>
+ </div>${note(t('nRegister'))}</div></section>`;
+}
+function vLogin(q){
+ return `<section class="sec"><div class="wrap narrow"><div class="card form-card">
+  <h1>${t('loginTitle')}</h1>
+  <form data-form="login" data-c="${esc(q.get('c')||'')}"><label>${t('email')}<input name="email" type="email" required placeholder="dawit@example.com"></label><label>${t('password')}<input name="pw" type="password" placeholder="••••••"></label><button class="btn block">${t('loginTitle')}</button></form>
+  <p class="center sm" style="margin:12px 0 0"><a href="#/login">${t('forgot')}</a> · ${t('noAccount')} <a href="#/register">${t('register')}</a></p>
+  <h4 style="margin-top:22px">${t('demoAccounts')}</h4>
+  <div class="personas">${DB.users.map(u=>personaBtn(u)).join('')}</div>
+ </div></div></section>`;
+}
+
+/* =========================================================
+   Student pages
+   ========================================================= */
+function vMe(){
+ const u=me(),acc=DB.access.filter(a=>a.userId===u.id);
+ const appr=acc.filter(a=>a.status==='approved').map(a=>courseById(a.courseId));
+ const pend=acc.filter(a=>a.status==='pending');
+ const other=acc.filter(a=>a.status==='rejected'||a.status==='revoked');
+ const rest=DB.courses.filter(c=>c.published&&!accessOf(u.id,c.id));
+ const first=L(u.name).split(' ')[0];
+ return `<section class="dash-hero"><div class="wrap"><h1>${t('welcome')}, ${esc(first)}</h1><p class="muted" style="margin:0">${t('dashSub')}</p></div></section>
+ <section class="sec tight" style="padding-top:26px"><div class="wrap dgrid"><div>
+  <h2>${t('myCourses')}</h2>
+  ${appr.length?appr.map(c=>{const p=coursePct(u.id,c.id),n=nextLesson(u.id,c.id),ls=courseLessons(c.id);return `<div class="card" style="margin-bottom:14px"><div class="cp">${ring(p,72)}<div class="cp-b"><h3>${L(c.title)}</h3><div class="muted sm">${L(insOf(c).name)} · ${doneOf(ls.filter(l=>P(u.id,l.id).done).length,ls.length)}</div>${n?`<div class="sm" style="margin-top:6px"><b>${t('nextUp')}:</b> ${L(n.title)}</div>`:`<div class="badge b-ok" style="margin-top:6px">${t('allDone')}</div>`}</div></div><div class="row"><a class="btn gold sm" href="${n?'#/lesson/'+n.id:'#/learn/'+c.id}">${n&&P(u.id,n.id).maxPos?t('continue'):(n?t('start'):t('outline'))}</a><a class="btn ghost sm" href="#/learn/${c.id}">${t('outline')}</a></div></div>`;}).join(''):`<div class="empty">${icon('hour')}<p style="margin:6px 0 0">${t('noApproved')}</p></div>`}
+  ${pend.length?`<h2 style="margin-top:26px">${t('pendingTitle')}</h2>`+pend.map(a=>{const c=courseById(a.courseId);return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${L(c.title)}</h3>${stBadge('pending')}</div><div class="muted sm">${L(insOf(c).name)} · ${t('requested')}: ${fmtDate(a.at)}</div><ul class="tl"><li class="ok">${icon('check')} ${t('tl1')}</li><li class="ok">${icon('check')} ${t('tl2')}</li><li class="now">${icon('hour')} ${t('tl3')}</li><li>${t('tl4')}</li></ul></div>`;}).join(''):''}
+  ${other.map(a=>{const c=courseById(a.courseId);return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${L(c.title)}</h3>${stBadge(a.status)}</div><p class="muted sm" style="margin:6px 0 0">${t('ctaRejectedD')}</p></div>`;}).join('')}
+  ${rest.length?`<h2 style="margin-top:26px">${t('moreCourses')}</h2><div class="grid">${rest.map(c=>`<div class="card"><span class="badge b-gold">${L(typeById(c.typeId).title)}</span><h3 style="margin-top:8px">${L(c.title)}</h3><p class="muted sm">${L(insOf(c).name)}</p><div class="row"><a class="btn ghost sm" href="#/course/${c.id}">${t('preview')}</a><button class="btn sm" data-a="request" data-id="${c.id}">${t('requestAccess')}</button></div></div>`).join('')}</div>`:''}
+  ${u.id==='u1'?note(t('nPending')):''}
+ </div><aside>${coupleCard(u)}</aside></div></section>`;
+}
+function coupleCard(u){
+ const k=coupleOf(u);if(!k)return '';
+ const mem=coupleMembers(k),partner=mem.find(m=>m.id!==u.id);
+ const courses=DB.access.filter(a=>a.userId===u.id&&a.status==='approved').map(a=>courseById(a.courseId));
+ return `<div class="card" style="background:linear-gradient(160deg,#fff,var(--blush))"><h3>${icon('rings')} ${t('coupleTitle')}</h3>
+  <div class="row" style="margin-bottom:10px"><div class="avs">${mem.map(m=>avatar(m)).join('')}</div><b style="color:var(--navy)">${esc(L(k.name))}</b></div>
+  ${k.wedding?`<p class="sm"><b>${t('weddingDate')}:</b> ${fmtDate(k.wedding)}</p>`:''}
+  ${partner?(courses.length?`<h4 class="sm" style="margin:14px 0 4px">${t('partnerProgress')}</h4>`+courses.map(c=>`<div class="sm muted" style="margin-top:8px">${L(c.title)}</div>${mem.map(m=>`<div class="mini"><span class="sm" style="width:70px">${m.id===u.id?t('you'):esc(L(m.name).split(' ')[0])}</span>${bar(coursePct(m.id,c.id))}<span class="sm">${coursePct(m.id,c.id)}%</span></div>`).join('')}`).join(''):'')
+   :`<p class="sm muted">${t('partnerNone')}</p><div class="sm"><b>${t('inviteCode')}</b></div><div class="code">${k.code}</div><p class="sm muted" style="margin-top:8px">${t('inviteHint')}</p>`}
+ </div>`;
+}
+function outlineList(u,c,cur){
+ return c.phases.map((pid,n)=>{const p=phaseById(pid);return `<div class="ph"><div class="ph-h"><span class="ph-n">${t('phase')} ${n+1}</span><b>${L(p.title)}</b></div><ul class="lsn">${p.lessons.map(lid=>{const l=lessonById(lid);const pr=P(u.id,l.id);const lk=u.role==='student'&&lessonLocked(u.id,l);const st=pr.done?'done':lk?'lock':'';
+  const inner=`${icon(pr.done?'check':lk?'lock':'play')}<span>${L(l.title)}</span><span class="muted sm">${fmtMS(l.dur)}</span>`;
+  return `<li class="${st} ${cur&&cur.id===l.id?'cur':''}">${lk?inner:`<a href="#/lesson/${l.id}">${inner}</a>`}</li>`;}).join('')}</ul></div>`;}).join('');
+}
+function vLearn(cid){
+ const u=me(),c=courseById(cid);if(!u)return deny('login');if(!c)return deny('role');
+ if(u.role==='student'&&!hasAccess(u.id,c.id))return deny('access',c);
+ if(isStaff(u)&&!isAdmin(u)&&!teaches(u.id,c.id))return deny('role');
+ const ls=courseLessons(c.id),p=coursePct(u.id,c.id),n=nextLesson(u.id,c.id);
+ return `<section class="phero"><div class="wrap"><a class="crumb" href="${homeFor(u)}">← ${t(u.role==='student'?'myCourses':'overview')}</a><h1>${L(c.title)}</h1><div class="pmeta"><span>${L(insOf(c).name)}</span><span>${doneOf(ls.filter(l=>P(u.id,l.id).done).length,ls.length)}</span></div><div style="max-width:420px;margin-top:12px">${bar(p)}</div></div></section><div class="kaba"></div>
+ <section class="sec tight" style="padding-top:26px"><div class="wrap narrow">${isStaff(u)?`<span class="badge b-gold">${t('staffPreview')}</span>`:''}${n?`<a class="btn gold" style="margin:4px 0 18px" href="#/lesson/${n.id}">${P(u.id,n.id).maxPos?t('continue'):t('start')}: ${L(n.title)}</a>`:`<div class="badge b-ok" style="margin-bottom:16px">${t('allDone')}</div>`}${outlineList(u,c,n)}</div></section>`;
+}
+function vLesson(lid){
+ const u=me(),l=lessonById(lid);if(!u)return deny('login');if(!l)return deny('role');
+ const c=courseById(l.courseId);
+ if(u.role==='student'){if(!hasAccess(u.id,c.id))return deny('access',c);if(lessonLocked(u.id,l))return deny('locked',c);}
+ else if(!(isAdmin(u)||teaches(u.id,c.id)))return deny('role');
+ const p=P(u.id,l.id);
+ if(S.player.lid!==l.id){stopPlayer();S.player={lid:l.id,pos:(p.pos>=l.dur?0:p.pos)||0,playing:false};}
+ const ph=phaseById(l.phaseId),phIdx=c.phases.indexOf(ph.id);
+ const myQ=DB.questions.filter(q=>q.lessonId===l.id&&visibleQ(u,q));
+ const tabs=[['notes','tab_notes'],['ex','tab_ex',l.ex.length],['assign','tab_assign',l.assign?1:0],['q','tab_q',myQ.length],['my','tab_my']];
+ return `<section class="sec tight"><div class="wrap">
+  <div class="crumbs"><a href="#/learn/${c.id}">${L(c.title)}</a> / ${t('phase')} ${phIdx+1}: ${L(ph.title)} ${isStaff(u)?`<span class="badge b-gold">${t('staffPreview')}</span>`:''}</div>
+  <div class="lesson-grid"><div>
+   <h1 style="font-size:clamp(1.3rem,3.6vw,1.9rem)">${L(l.title)}</h1>
+   ${playerHTML(l)}
+   <div id="reqs">${reqsHTML(u,l)}</div>
+   <div class="tabs">${tabs.map(([k,lab,n])=>`<button class="tab ${S.tab===k?'on':''}" data-a="tab" data-id="${k}">${t(lab)}${n?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div>
+   <div class="pane">${pane(u,l,myQ)}</div>
+   ${note(t('nProgress'))}
+  </div><aside class="oside"><h3>${t('outline')}</h3><div style="margin-bottom:10px">${bar(coursePct(u.id,c.id))}</div>${outlineList(u,c,l)}</aside></div>
+ </div></section>`;
+}
+function visibleQ(u,q){if(isAdmin(u)||teaches(u.id,q.courseId))return true;if(q.userId===u.id)return true;const a=userById(q.userId);return !!(u.coupleId&&a&&a.coupleId===u.coupleId);}
+function playerHTML(l){
+ const pl=S.player,p=P(me().id,l.id);
+ return `<div class="player ${pl.playing?'playing':''}" id="player">
+  <div class="pl-poster"><img src="${LOGO}" alt=""><span>${L(l.title)}</span></div>
+  <button class="pl-big" data-a="play" id="pl-big" aria-label="Play">${icon(pl.playing?'pause':'playfill')}</button>
+  <div class="pl-ctrl"><div class="pl-bar" data-a="seek" id="pl-bar"><div class="pl-watched" id="pl-watched" style="width:${pct(p.maxPos,l.dur)}%"></div><div class="pl-fill" id="pl-fill" style="width:${pct(pl.pos,l.dur)}%"></div></div>
+  <div class="pl-row"><span id="pl-time">${fmtMS(pl.pos)} / ${fmtMS(l.dur)}</span><span>YouTube · ${esc(l.vid)}</span></div></div>
+ </div><p class="sm muted" style="margin-top:8px">${t('plNote')}</p>`;
+}
+function reqsHTML(u,l){
+ const r=reqs(u.id,l),p=P(u.id,l.id),ls=courseLessons(l.courseId),nx=ls[ls.indexOf(l)+1];
+ const all=r.video&&r.ex&&r.assign;
+ const items=[[r.video,`${t('rqVideo')} (${pct(p.maxPos,l.dur)}%)`],[r.ex,l.ex.length?t('rqEx'):t('rqExNone')],[r.assign,l.assign?t('rqAssign'):t('rqAssignNone')]];
+ return `<div class="reqs ${p.done?'done':''}"><div class="rq-list">${items.map(([ok,txt])=>`<span class="rq ${ok?'ok':''}">${icon(ok?'check':'circle')} ${txt}</span>`).join('')}</div>
+ ${p.done?`<div class="rq-done">${icon('check')} ${t('lessonDone')} ${nx?`<a class="btn sm gold" href="#/lesson/${nx.id}">${t('nextLesson')} →</a>`:''}</div>`
+  :`<button class="btn sm ${all?'gold':''}" data-a="complete" data-id="${l.id}" ${all?'':'disabled'}>${t('completeLesson')}</button>`}</div>`;
+}
+function pane(u,l,myQ){
+ const p=P(u.id,l.id);
+ if(S.tab==='notes')return `<div class="prose">${esc(L(l.notes))}</div>${l.files.length?`<h4 style="margin-top:18px">${t('attachments')}</h4><div class="files">${l.files.map(f=>`<a class="file" href="javascript:void 0">${icon('file')} ${esc(f)}</a>`).join('')}</div>`:''}`;
+ if(S.tab==='ex'){
+  if(!l.ex.length)return `<p class="muted">${t('noEx')}</p>`;
+  const res=p.ex;
+  return l.ex.map((q,qi)=>`<div class="q"><p><b>${qi+1}.</b> ${L(q.q)}</p>${q.o.map((o,oi)=>{let cls='';if(res){if(oi===q.a)cls='right';else if(res.answers[qi]===oi)cls='wrong';}return `<label class="opt ${cls}"><input type="radio" name="q${qi}" value="${oi}" ${res&&res.answers[qi]===oi?'checked':''} ${res?'disabled':''}> ${L(o)}</label>`;}).join('')}</div>`).join('')
+   +(res?`<div class="row"><span class="score">${t('score')}: ${res.score}/${l.ex.length}</span><button class="btn ghost sm" data-a="retry-ex" data-id="${l.id}">${t('retry')}</button></div>`:`<button class="btn sm" data-a="check-ex" data-id="${l.id}">${t('checkAnswers')}</button>`);
+ }
+ if(S.tab==='assign'){
+  if(!l.assign)return `<p class="muted">${t('noAssign')}</p>`;
+  const a=p.assign;
+  return `<p class="prompt">${L(l.assign)}</p>
+  ${a?`<div class="sub"><div class="sub-h">${subBadge(a.status)}<span class="muted sm">${fmtDate(a.at)}</span></div><p style="margin:0">${esc(a.body)}</p>${a.file?`<div class="files"><span class="file">${icon('file')} ${esc(a.file)}</span></div>`:''}${a.feedback?`<div class="fb"><b class="sm">${t('feedbackFrom')} ${esc(L(userById(a.by).name))}</b><p>${esc(a.feedback)}</p></div>`:''}</div>`:''}
+  ${(!a||a.status==='needs_revision')&&u.role==='student'?`<form data-form="assign" data-id="${l.id}"><textarea name="body" rows="5" required placeholder="${t('assignPh')}"></textarea><label class="filepick">${icon('upload')} <span class="fname">${t('attachFile')}</span><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.docx"></label><br><button class="btn sm gold">${a?t('resubmit'):t('submit')}</button></form>`:''}`;
+ }
+ if(S.tab==='q'){
+  return `${u.role==='student'?`<form data-form="ask" data-id="${l.id}"><textarea name="body" rows="3" required placeholder="${t('askPh')}"></textarea><div class="row" style="margin-top:8px;justify-content:space-between"><span class="sm muted">${t('qVis')}</span><button class="btn sm">${t('ask')}</button></div></form><div style="height:16px"></div>`:''}
+  ${myQ.length?myQ.map(q=>qCard(q,u)).join(''):`<p class="muted">${t('noQ')}</p>`}`;
+ }
+ if(S.tab==='my')return `<textarea data-in="mynotes" data-id="${l.id}" rows="8" placeholder="${t('myNotesPh')}">${esc(p.notes||'')}</textarea><p class="sm muted" style="margin-top:6px">${t('myNotesHint')}</p>`;
+ return '';
+}
+function qCard(q,u,withReply){
+ const a=userById(q.userId),l=lessonById(q.lessonId);
+ return `<div class="qcard"><div class="qh">${avatar(a,'sm')}<b>${esc(L(a.name))}</b><span class="muted sm">${fmtDate(q.at)}</span>${q.replies.length?`<span class="badge b-ok">${t('q_answered')}</span>`:`<span class="badge b-warn">${t('q_open')}</span>`}${withReply?`<span class="muted sm">· ${L(l.title)}</span>`:''}</div><p style="margin:0">${esc(q.body)}</p>
+ ${q.replies.map(r=>{const b=userById(r.by);return `<div class="rep"><b class="sm" style="color:var(--navy)">${esc(L(b.name))}</b> <span class="muted sm">${fmtDate(r.at)}</span><p>${esc(r.body)}</p></div>`;}).join('')}
+ ${withReply?`<form data-form="reply" data-id="${q.id}" style="margin-top:10px"><textarea name="body" rows="2" required placeholder="${t('replyPh')}"></textarea><button class="btn sm" style="margin-top:8px">${t('reply')}</button></form>`:''}</div>`;
+}
+
+/* =========================================================
+   Admin pages
+   ========================================================= */
+function pendingSubs(filterCourses){
+ const out=[];for(const uid in DB.progress)for(const lid in DB.progress[uid]){const a=DB.progress[uid][lid].assign;const l=lessonById(lid);if(a&&a.status==='submitted'&&(!filterCourses||filterCourses.includes(l.courseId)))out.push({uid,lid,a,l});}
+ return out.sort((x,y)=>x.a.at<y.a.at?-1:1);
+}
+function vAdmin(){
+ const pend=DB.access.filter(a=>a.status==='pending').length,subs=pendingSubs().length,openQ=DB.questions.filter(q=>!q.replies.length).length;
+ const tiles=[[DB.users.filter(u=>u.role==='student').length,'tStudents','#/admin/students'],[pend,'tPending','#/admin/requests',pend>0],[DB.courses.filter(c=>c.published).length,'tCourses','#/admin/content'],[subs,'tReview','#/admin/students'],[openQ,'tOpenQ','#/admin/students']];
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('adminTitle')}</h1><p>${fmtDate(nowIso())}</p></div></div>
+ <div class="tiles">${tiles.map(([n,k,h,hot])=>`<a class="tile ${hot?'hot':''}" href="${h}"><b>${n}</b><span>${t(k)}</span></a>`).join('')}</div>
+ <div class="dgrid"><div><div class="row" style="justify-content:space-between"><h2 style="margin:0">${t('reqTitle')}</h2><a class="link sm" href="#/admin/requests">${t('viewAll')}</a></div><div style="height:12px"></div>${reqGroups().slice(0,3).map(reqCard).join('')||`<div class="empty">${t('noPending')}</div>`}</div>
+ <aside><div class="card"><h3>${t('recent')}</h3>${DB.audit.slice(0,6).map(e=>auditRow(e)).join('')||`<p class="muted">${t('noAudit')}</p>`}</div></aside></div>
+ ${me().role==='admin'?note(t('nAdmin')):''}</div></section>`;
+}
+function auditRow(e){const a=userById(e.actor);return `<div style="padding:8px 0;border-bottom:1px solid #f2ede4" class="sm"><code>${esc(e.action)}</code> <span class="muted">${a?esc(L(a.name)):''}</span><div>${esc(e.detail)}</div><div class="muted" style="font-size:.76rem">${fmtDate(e.at)}</div></div>`;}
+function reqGroups(){
+ const g={};
+ DB.access.filter(a=>a.status==='pending').forEach(a=>{const u=userById(a.userId);const key=(u.coupleId||u.id)+'|'+a.courseId;(g[key]??={items:[],courseId:a.courseId,coupleId:u.coupleId}).items.push(a);});
+ return Object.values(g).sort((x,y)=>x.items[0].at<y.items[0].at?-1:1);
+}
+function reqCard(g){
+ const c=courseById(g.courseId),us=g.items.map(a=>userById(a.userId)),k=DB.couples.find(x=>x.id===g.coupleId);
+ const ids=g.items.map(a=>a.id).join(',');
+ return `<div class="card req" style="margin-bottom:12px"><div class="req-h"><div class="avs">${us.map(u=>avatar(u)).join('')}</div><div><b style="color:var(--navy)">${esc(k&&coupleMembers(k).length>1?L(k.name):L(us[0].name))}</b><div class="muted sm">${us.map(u=>esc(u.email)).join(' · ')}</div></div></div>
+ <div class="req-c">${icon('book')} ${L(c.title)} <span class="muted sm" style="font-weight:500">· ${L(insOf(c).name)}</span></div>
+ <div class="muted sm">${t('requested')}: ${fmtDate(g.items[0].at)}</div>
+ <div class="row"><button class="btn sm gold" data-a="decide" data-s="approved" data-ids="${ids}">${icon('check')} ${g.items.length>1?t('approveBoth'):t('approve')}</button>${g.items.length>1?g.items.map(a=>`<button class="btn ghost sm" data-a="decide" data-s="approved" data-ids="${a.id}">${t('approve')}: ${esc(L(userById(a.userId).name).split(' ')[0])}</button>`).join(''):''}<button class="btn danger sm" data-a="decide" data-s="rejected" data-ids="${ids}">${t('reject')}</button></div></div>`;
+}
+function vRequests(){
+ const done=DB.access.filter(a=>a.status!=='pending').sort((x,y)=>(x.decidedAt||'')<(y.decidedAt||'')?1:-1);
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('reqTitle')}</h1><p>${t('reqSub')}</p></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${reqGroups().map(reqCard).join('')||`<div class="empty">${t('noPending')}</div>`}</div>
+ <h2 style="margin-top:30px">${t('history')}</h2>
+ <div class="tscroll"><table class="tbl"><thead><tr><th>${t('student')}</th><th>${t('course')}</th><th>${t('status')}</th><th>${t('decidedBy')}</th><th>${t('date')}</th><th>${t('action')}</th></tr></thead><tbody>
+ ${done.map(a=>{const u=userById(a.userId),c=courseById(a.courseId),b=userById(a.by);return `<tr><td><div class="ucell">${avatar(u,'sm')}<b>${esc(L(u.name))}</b></div></td><td>${L(c.title)}</td><td>${stBadge(a.status)}</td><td>${b?esc(L(b.name)):''}</td><td class="sm">${fmtDate(a.decidedAt)}</td><td>${a.status==='approved'?`<button class="btn danger sm" data-a="decide" data-s="revoked" data-ids="${a.id}">${t('revoke')}</button>`:`<button class="btn ghost sm" data-a="decide" data-s="approved" data-ids="${a.id}">${t('reapprove')}</button>`}</td></tr>`;}).join('')}
+ </tbody></table></div></div></section>`;
+}
+function vContent(){
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('contentTitle')}</h1><p>${t('contentSub')}</p></div></div>
+ ${DB.types.map(ty=>`<div class="card tree" style="margin-bottom:16px"><h3>${icon(ty.icon)} ${L(ty.title)}</h3>
+  ${DB.courses.filter(c=>c.typeId===ty.id).map(c=>`<div class="tc"><div class="tc-h"><b>${L(c.title)}</b><span class="muted sm">${L(insOf(c).name)}</span><label class="switch"><input type="checkbox" data-a="publish" data-id="${c.id}" ${c.published?'checked':''}> ${c.published?t('published'):t('draft')}</label></div>
+   ${c.phases.map((pid,n)=>{const p=phaseById(pid);return `<div class="tp"><div class="tp-h">${t('phase')} ${n+1}: ${L(p.title)}</div>${p.lessons.map(lid=>{const l=lessonById(lid);return `<div class="tl2"><span>${icon('play')} ${L(l.title)}</span><span class="muted sm">${fmtMS(l.dur)} · ${l.ex.length} ${t('exN')} · ${l.assign?t('hasAssign'):'–'} · <code>${esc(l.vid)}</code></span></div>`;}).join('')}
+    ${S.addTo===p.id?addLessonForm(p):`<button class="link sm" style="margin-top:6px" data-a="add-lesson" data-id="${p.id}">+ ${t('addLesson')}</button>`}</div>`;}).join('')}
+  </div>`).join('')}</div>`).join('')}
+ </div></section>`;
+}
+function addLessonForm(p){return `<form class="addf" data-form="addlesson" data-id="${p.id}"><div class="two"><label>${t('titleAm')}<input name="am" required></label><label>${t('titleEn')}<input name="en" required></label></div><div class="two"><label>${t('ytUrl')}<input name="yt" required placeholder="https://youtu.be/…"></label><label>${t('durationL')}<input name="dur" required placeholder="15:30" pattern="\\d{1,3}:\\d{2}"></label></div><div class="two"><label>${t('notesAm')}<textarea name="nam" rows="2"></textarea></label><label>${t('notesEn')}<textarea name="nen" rows="2"></textarea></label></div><div class="row"><button class="btn sm gold">${t('save')}</button><button type="button" class="btn ghost sm" data-a="add-lesson" data-id="">${t('cancel')}</button></div></form>`;}
+function progressRows(courseIds){
+ return DB.access.filter(a=>a.status==='approved'&&courseIds.includes(a.courseId)).map(a=>{
+  const u=userById(a.userId),c=courseById(a.courseId),ls=courseLessons(c.id),n=nextLesson(u.id,c.id),k=coupleOf(u);
+  const subs=ls.map(l=>P(u.id,l.id).assign).filter(Boolean);
+  return `<tr><td><div class="ucell">${avatar(u,'sm')}<div><b>${esc(L(u.name))}</b><span class="muted sm">${esc(u.phone||'')}</span></div></div></td><td class="sm">${k?esc(L(k.name)):''}</td><td class="sm">${L(c.title)}</td><td style="min-width:130px"><div class="mini">${bar(coursePct(u.id,c.id))}<span class="sm">${coursePct(u.id,c.id)}%</span></div></td><td class="sm">${n?L(n.title):`<span class="badge b-ok">${t('completed')}</span>`}</td><td class="sm">${subs.filter(s=>s.status==='accepted').length}✓ · ${subs.filter(s=>s.status==='submitted').length}⌛</td><td class="sm">${fmtDate(lastActive(u.id,c.id))}</td></tr>`;}).join('');
+}
+function progressTable(ids){const rows=progressRows(ids);return rows?`<div class="tscroll"><table class="tbl"><thead><tr><th>${t('student')}</th><th>${t('couple')}</th><th>${t('course')}</th><th>${t('progress')}</th><th>${t('currentLesson')}</th><th>${t('assignments')}</th><th>${t('lastActive')}</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">${t('noStudents')}</div>`;}
+function vStudents(){
+ const ids=S.stuFilter?[S.stuFilter]:DB.courses.map(c=>c.id);
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('stuTitle')}</h1></div><select data-ch="stufilter" style="width:auto;margin:0"><option value="">${t('allCourses')}</option>${DB.courses.map(c=>`<option value="${c.id}" ${S.stuFilter===c.id?'selected':''}>${esc(L(c.title))}</option>`).join('')}</select></div>
+ ${progressTable(ids)}
+ <h2 style="margin-top:30px">${t('tReview')}</h2>${reviewList(pendingSubs(S.stuFilter?ids:null))}
+ <h2 style="margin-top:30px">${t('tt_q')}</h2>${DB.questions.filter(q=>ids.includes(q.courseId)).sort((a,b)=>a.replies.length-b.replies.length).map(q=>qCard(q,me(),true)).join('')||`<p class="muted">${t('noQ')}</p>`}
+ </div></section>`;
+}
+function reviewList(subs){
+ return subs.length?subs.map(({uid,lid,a,l})=>{const u=userById(uid);return `<div class="card" style="margin-bottom:12px"><div class="qh">${avatar(u,'sm')}<b>${esc(L(u.name))}</b><span class="muted sm">${L(l.title)} · ${fmtDate(a.at)}</span>${subBadge(a.status)}</div><p class="prompt sm">${L(l.assign)}</p><p>${esc(a.body)}</p>${a.file?`<div class="files" style="margin-bottom:10px"><span class="file">${icon('file')} ${esc(a.file)}</span></div>`:''}<textarea id="fb-${uid}-${lid}" rows="2" placeholder="${t('feedbackPh')}"></textarea><div class="row" style="margin-top:8px"><button class="btn sm gold" data-a="review" data-s="accepted" data-uid="${uid}" data-lid="${lid}">${t('accept')}</button><button class="btn ghost sm" data-a="review" data-s="needs_revision" data-uid="${uid}" data-lid="${lid}">${t('needsRev')}</button></div></div>`;}).join(''):`<div class="empty">${t('nothingReview')}</div>`;
+}
+
+/* =========================================================
+   Teacher
+   ========================================================= */
+function vTeacher(){
+ const u=me(),ids=u.courses||[];
+ if(!ids.length)return `<section class="sec"><div class="wrap"><div class="empty">${t('noTeachCourses')}</div></div></section>`;
+ const subs=pendingSubs(ids),qs=DB.questions.filter(q=>ids.includes(q.courseId)).sort((a,b)=>a.replies.length-b.replies.length),openQ=qs.filter(q=>!q.replies.length).length;
+ const tabs=[['progress','tt_progress'],['review','tt_review',subs.length],['q','tt_q',openQ]];
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('teacherTitle')}</h1></div></div>
+ <div class="scope">${icon('shield')} <span>${t('teacherScope')} <b>${ids.map(id=>L(courseById(id).title)).join(', ')}</b></span></div>
+ <div class="tabs" style="margin-bottom:18px">${tabs.map(([k,lab,n])=>`<button class="tab ${S.ttab===k?'on':''}" data-a="ttab" data-id="${k}">${t(lab)}${n?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div>
+ ${S.ttab==='progress'?progressTable(ids)+`<div class="row" style="margin-top:14px">${ids.map(id=>`<a class="btn ghost sm" href="#/learn/${id}">${t('openLessons')}: ${L(courseById(id).title)}</a>`).join('')}</div>`:''}
+ ${S.ttab==='review'?reviewList(subs):''}
+ ${S.ttab==='q'?(qs.map(q=>qCard(q,u,true)).join('')||`<p class="muted">${t('noQ')}</p>`):''}
+ ${note(t('nTeacher'))}</div></section>`;
+}
+
+/* =========================================================
+   Super admin
+   ========================================================= */
+function vStaff(){
+ const u=me();
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('staffTitle')}</h1><p>${t('staffSub')}</p></div></div>
+ <div class="tscroll"><table class="tbl"><thead><tr><th>${t('name')}</th><th>${t('email')}</th><th>${t('role')}</th><th>${t('teachesCol')}</th></tr></thead><tbody>
+ ${DB.users.map(x=>`<tr><td><div class="ucell">${avatar(x,'sm')}<b>${esc(L(x.name))}</b></div></td><td class="sm">${esc(x.email)}</td><td>${x.id===u.id?`<span class="badge b-gold" title="${t('selfRole')}">${t('role_'+x.role)}</span>`:`<select data-ch="role" data-id="${x.id}">${['student','teacher','admin','super_admin'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${t('role_'+r)}</option>`).join('')}</select>`}</td>
+  <td>${x.role==='teacher'?`<div class="teach-chips">${DB.courses.map(c=>`<label><input type="checkbox" data-ch="tcourse" data-id="${x.id}" value="${c.id}" ${(x.courses||[]).includes(c.id)?'checked':''}> ${esc(L(c.title))}</label>`).join('')}</div>`:'<span class="muted">–</span>'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="card" style="margin-top:20px;max-width:640px"><h3>${t('addStaff')}</h3><form data-form="addstaff"><div class="two"><label>${t('fullName')}<input name="name" required></label><label>${t('email')}<input name="email" type="email" required></label></div><label>${t('role')}<select name="role"><option value="teacher">${t('role_teacher')}</option><option value="admin">${t('role_admin')}</option></select></label><button class="btn sm gold">${t('add')}</button></form></div>
+ </div></section>`;
+}
+function vAudit(){
+ return `<section class="sec tight"><div class="wrap"><div class="page-h"><div><h1>${t('auditTitle')}</h1><p>${t('auditSub')}</p></div></div>
+ <div class="tscroll"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('actor')}</th><th>${t('action')}</th><th>${t('detail')}</th></tr></thead><tbody>
+ ${DB.audit.map(e=>{const a=userById(e.actor);return `<tr><td class="sm">${fmtDate(e.at)}</td><td>${a?`<div class="ucell">${avatar(a,'sm')}<span>${esc(L(a.name))}</span></div>`:''}</td><td><code>${esc(e.action)}</code></td><td class="sm">${esc(e.detail)}</td></tr>`;}).join('')}
+ </tbody></table></div></div></section>`;
+}
+
+/* =========================================================
+   Prototype panel
+   ========================================================= */
+const FLOW=[{k:'f1',uid:null,h:'#/'},{k:'f2',uid:null,h:'#/course/c1'},{k:'f3',uid:null,h:'#/register?c=c1'},{k:'f4',uid:'NEW',h:'#/me'},{k:'f5',uid:'a1',h:'#/admin/requests'},{k:'f6',uid:'u1',h:'#/lesson/l3'},{k:'f7',uid:'t1',h:'#/teacher'},{k:'f8',uid:'s1',h:'#/super/staff'}];
+function studentStatus(u){const a=DB.access.filter(x=>x.userId===u.id);if(a.some(x=>x.status==='approved'))return t('st_approved');if(a.some(x=>x.status==='pending'))return t('st_pending');return '';}
+function personaBtn(u){return `<button class="pers ${S.uid===u.id?'on':''}" data-a="persona" data-uid="${u.id}">${avatar(u,'sm')}<span>${esc(L(u.name))}<small>${t('role_'+u.role)}${u.role==='student'&&studentStatus(u)?' · '+studentStatus(u):''}</small></span></button>`;}
+function protoPanel(){
+ return `<button class="proto-fab" data-a="proto">${icon('spark')} ${t('prototype')}</button>
+ ${S.protoOpen?`<div class="proto-pane"><div class="pp-h"><b>${t('prototype')}</b><button class="x" data-a="proto" aria-label="close">×</button></div>
+  <p class="sm muted" style="margin:0">${t('protoIntro')}</p>
+  <h4>${t('guidedFlow')}</h4><ol class="flow">${FLOW.map((f,i)=>`<li><button data-a="flow" data-i="${i}">${t(f.k)}</button></li>`).join('')}</ol>
+  <h4>${t('viewAs')}</h4><div class="personas"><button class="pers ${!S.uid?'on':''}" data-a="persona" data-uid=""><span class="av sm" style="background:#bbb">?</span><span>${t('guest')}<small>${t('notLogged')}</small></span></button>${DB.users.map(personaBtn).join('')}</div>
+  <label class="tgl"><input type="checkbox" data-a="notes" ${S.notes?'checked':''}> ${t('showNotes')}</label>
+  <div class="row" style="justify-content:space-between"><button class="chip" data-a="lang">${AM()?'English':'አማርኛ'}</button><button class="link sm" data-a="reset">${t('resetData')}</button></div>
+ </div>`:''}`;
+}
+
+/* =========================================================
+   Player simulation (stands in for YouTube IFrame API)
+   ========================================================= */
+function stopPlayer(){clearInterval(S.timer);S.timer=null;S.player.playing=false;}
+function tick(){
+ const l=lessonById(S.player.lid),u=me();if(!l||!u||!location.hash.startsWith('#/lesson/'+l.id)){stopPlayer();return;}
+ const p=P(u.id,l.id),prev=S.player.pos,np=Math.min(l.dur,prev+6);
+ if(prev<=p.maxPos+1)p.maxPos=Math.max(p.maxPos,np);
+ S.player.pos=np;p.pos=np;p.last=nowIso();
+ if(np>=l.dur)stopPlayer();
+ updPlayer(l,u);
+}
+function updPlayer(l,u){
+ const p=P(u.id,l.id),f=$('#pl-fill');if(!f)return;
+ f.style.width=pct(S.player.pos,l.dur)+'%';$('#pl-watched').style.width=pct(p.maxPos,l.dur)+'%';
+ $('#pl-time').textContent=`${fmtMS(S.player.pos)} / ${fmtMS(l.dur)}`;
+ $('#pl-big').innerHTML=icon(S.player.playing?'pause':'playfill');$('#player').classList.toggle('playing',S.player.playing);
+ $('#reqs').innerHTML=reqsHTML(u,l);
+}
+
+/* =========================================================
+   Actions
+   ========================================================= */
+const A={
+ lang(){S.lang=AM()?'en':'am';render();},
+ proto(){S.protoOpen=!S.protoOpen;renderProto();},
+ notes(el){S.notes=el.checked;document.body.classList.toggle('hide-notes',!S.notes);},
+ reset(){location.hash='#/';location.reload();},
+ logout(){stopPlayer();S.uid=null;go('#/');},
+ persona(el){stopPlayer();S.uid=el.dataset.uid||null;S.tab='notes';go(homeFor(me()));},
+ flow(el){const f=FLOW[+el.dataset.i];stopPlayer();S.uid=f.uid==='NEW'?(S.newUid||'u3'):f.uid;S.tab='notes';S.ttab=f.k==='f7'?'review':'progress';go(f.h);if(innerWidth<700){S.protoOpen=false;renderProto();}},
+ request(el){const u=me();const cid=el.dataset.id;if(!u){go('#/register?c='+cid);return;}
+  const ex=accessOf(u.id,cid);if(ex)return;DB.access.push({id:'x'+Date.now(),userId:u.id,courseId:cid,status:'pending',at:nowIso()});toast(t('toastRequested'));render();},
+ decide(el){const s=el.dataset.s,ids=el.dataset.ids.split(',');const names=[];ids.forEach(id=>{const a=DB.access.find(x=>x.id===id);a.status=s;a.by=S.uid;a.decidedAt=nowIso();names.push(nameEn(userById(a.userId)));});
+  const c=courseById(DB.access.find(x=>x.id===ids[0]).courseId);audit('access.'+({approved:'approve',rejected:'reject',revoked:'revoke'})[s],`${names.join(', ')} → ${c.id} ${c.title[1]}`);
+  toast(t({approved:'toastApproved',rejected:'toastRejected',revoked:'toastRevoked'}[s]));render();},
+ tab(el){S.tab=el.dataset.id;render();},
+ ttab(el){S.ttab=el.dataset.id;render();},
+ play(){const l=lessonById(S.player.lid);if(!l)return;if(S.player.playing){stopPlayer();}else{if(S.player.pos>=l.dur)S.player.pos=0;S.player.playing=true;S.timer=setInterval(tick,200);}updPlayer(l,me());},
+ seek(el,e){const l=lessonById(S.player.lid);const r=el.getBoundingClientRect();S.player.pos=Math.max(0,Math.min(l.dur,Math.round((e.clientX-r.left)/r.width*l.dur)));P(me().id,l.id).pos=S.player.pos;updPlayer(l,me());},
+ 'check-ex'(el){const l=lessonById(el.dataset.id);const ans=l.ex.map((q,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:null;});if(ans.includes(null)){toast(t('answerAll'));return;}
+  P(me().id,l.id).ex={answers:ans,score:ans.filter((a,i)=>a===l.ex[i].a).length};render();},
+ 'retry-ex'(el){P(me().id,el.dataset.id).ex=null;render();},
+ complete(el){const u=me(),l=lessonById(el.dataset.id),r=reqs(u.id,l);if(!(r.video&&r.ex&&r.assign))return;const p=P(u.id,l.id);p.done=true;p.last=nowIso();stopPlayer();
+  toast(coursePct(u.id,l.courseId)===100?t('toastCourseDone'):t('toastLessonDone'));render();},
+ review(el){const {uid,lid,s}=el.dataset;const a=P(uid,lid).assign;const fb=document.getElementById(`fb-${uid}-${lid}`).value.trim();a.status=s;a.feedback=fb||(s==='accepted'?(AM()?'ጥሩ ሥራ።':'Good work.'):'');a.by=S.uid;audit('assignment.'+s,`${nameEn(userById(uid))} · ${lessonById(lid).title[1]}`);toast(t('toastReviewed'));render();},
+ publish(el){const c=courseById(el.dataset.id);c.published=el.checked;audit(c.published?'course.publish':'course.unpublish',`${c.id} ${c.title[1]}`);render();},
+ 'add-lesson'(el){S.addTo=el.dataset.id||null;render();},
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;if(el.tagName!=='INPUT')e.preventDefault();fn(el,e);});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.type==='file'){const s=el.closest('label')?.querySelector('.fname');if(s&&el.files[0])s.textContent=el.files[0].name;return;}
+ const ch=el.dataset.ch;if(!ch)return;
+ if(ch==='stufilter'){S.stuFilter=el.value;render();}
+ if(ch==='role'){const u=userById(el.dataset.id);const old=u.role;u.role=el.value;if(u.role==='teacher')u.courses??=[];audit('role.set',`${nameEn(u)}: ${old} → ${u.role}`);toast(t('toastRole'));render();}
+ if(ch==='tcourse'){const u=userById(el.dataset.id);u.courses=[...document.querySelectorAll(`input[data-ch=tcourse][data-id="${u.id}"]:checked`)].map(i=>i.value);audit('teacher.courses',`${nameEn(u)} → ${u.courses.join(', ')||'none'}`);render();}
+});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.in==='mynotes'){P(me().id,el.dataset.id).notes=el.value;}});
+document.addEventListener('submit',e=>{
+ const f=e.target,kind=f.dataset.form;if(!kind)return;e.preventDefault();
+ const d=Object.fromEntries(new FormData(f));
+ if(kind==='register'){
+  const id='n'+Date.now();const code=(d.code||'').trim().toUpperCase();let k=DB.couples.find(x=>x.code===code&&code);
+  let linked=!!k;
+  if(!k){k={id:'k'+Date.now(),name:[d.name,d.name],code:(d.name.trim()[0]||'B').toUpperCase().replace(/[^A-Z]/,'B')+'X-'+String(1000+Math.floor(Math.random()*8999)),wedding:null};DB.couples.push(k);}
+  else{const other=coupleMembers(k)[0];if(other){const on=L(other.name).split(' ')[0],nn=d.name.split(' ')[0];k.name=[`${other.name[0].split(' ')[0]} እና ${nn}`,`${other.name[1].split(' ')[0]} & ${nn}`];}}
+  DB.users.push({id,role:'student',name:[d.name,d.name],email:d.email,phone:d.phone,coupleId:k.id,joined:nowIso()});
+  if(d.course)DB.access.push({id:'x'+Date.now(),userId:id,courseId:d.course,status:'pending',at:nowIso()});
+  S.uid=id;S.newUid=id;toast(t('toastRegistered'));if(linked)setTimeout(()=>toast(t('toastLinked')),400);go('#/me');return;
+ }
+ if(kind==='login'){const u=DB.users.find(x=>x.email.toLowerCase()===String(d.email).toLowerCase());if(!u){toast(t('loginErr'));return;}S.uid=u.id;const c=f.dataset.c;go(c?'#/course/'+c:homeFor(u));return;}
+ if(kind==='assign'){const file=f.querySelector('input[type=file]').files[0];P(me().id,f.dataset.id).assign={body:d.body,status:'submitted',at:nowIso(),file:file?file.name:null};toast(t('toastSubmitted'));render();return;}
+ if(kind==='ask'){const l=lessonById(f.dataset.id);DB.questions.push({id:'q'+Date.now(),lessonId:l.id,courseId:l.courseId,userId:S.uid,body:d.body,at:nowIso(),replies:[]});toast(t('toastAsked'));render();return;}
+ if(kind==='reply'){DB.questions.find(q=>q.id===f.dataset.id).replies.push({by:S.uid,body:d.body,at:nowIso()});toast(t('toastReplied'));render();return;}
+ if(kind==='addlesson'){
+  const m=String(d.yt).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||String(d.yt).match(/^([\w-]{11})$/);if(!m){toast(t('badYt'));return;}
+  const [mm,ss]=d.dur.split(':').map(Number);const p=phaseById(f.dataset.id);const id='l'+Date.now();
+  DB.lessons.push({id,phaseId:p.id,courseId:p.courseId,title:[d.am,d.en],dur:mm*60+ss,vid:m[1],notes:[d.nam||'',d.nen||''],ex:[],assign:null,files:[]});p.lessons.push(id);
+  audit('lesson.create',`${p.courseId} · ${d.en}`);S.addTo=null;toast(t('toastLessonAdded'));render();return;
+ }
+ if(kind==='addstaff'){const id='st'+Date.now();DB.users.push({id,role:d.role,courses:d.role==='teacher'?[]:undefined,name:[d.name,d.name],email:d.email,joined:nowIso()});audit('role.set',`${d.name} → ${d.role} (invited)`);toast(t('toastStaffAdded'));render();return;}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#/lesson/'))stopPlayer();if(!h.startsWith('#/lesson/'+S.player.lid))S.tab='notes';render();window.scrollTo(0,0);});
+
+/* =========================================================
+   Render
+   ========================================================= */
+function renderProto(){$('#proto').innerHTML=protoPanel();}
+function render(){
+ document.documentElement.lang=AM()?'am':'en';
+ document.body.classList.toggle('hide-notes',!S.notes);
+ $('#app').innerHTML=header()+`<main>${route()}</main>`+footer();
+ renderProto();
+}
+render();
+</script>
+</body>
+</html>
