@@ -28,10 +28,19 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
 9. **One Supabase project until launch**, used for both development and production. Test data is removed in Phase 9.
 10. **Git:** branch `main`. Commits after each step, pushed at the end of each phase after Jacob's OK. No Claude co-author or attribution lines in commits.
 
+## 2026-12-08
+
+11. **Deploy once, near the end.** This replaces decision 6's "deployed at the end of every phase".
+    - Phases 0 to 6 are built and tested locally. Jacob tests on his phone over home Wi-Fi against the dev server.
+    - Code is still pushed to GitHub at the end of every phase.
+    - Deployment is Phase 7, right before the PWA (Phase 8) and Google Play (Phase 9) phases, because both need the live HTTPS site.
+    - Launch is now Phase 10, and test data is removed then (this updates decision 9).
+    - To keep the late deploy safe: Node 20 compatibility from day one, VPS information read early, and a production build check at the end of every phase.
+
 ## Open
 
-- Google Play account type (personal or organization): Jacob has no Play account yet. Needed before Phase 8; start early.
+- Google Play account type (personal or organization): Jacob has no Play account yet. Needed by Phase 9; start early.
 - Video hosting (unlisted YouTube or a private host): before Phase 2.
 - Can admins review assignments and answer questions: Phase 5.
 - Do students see the correct options after "Check answers": Phase 4.
-- Android package name: Phase 8.
+- Android package name: Phase 9.

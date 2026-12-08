@@ -1,12 +1,15 @@
 # Bete Dokimas Learning Platform: Build Plan
 
-Version 1, 3 December 2026. Draft for Jacob's approval.
+Version 2, 8 December 2026. Version 1 (3 December) deployed at the end of every phase. This version deploys once, near the end.
 
 This plan replaces the staged plan in PROJECT_BRIEF.md section 10. It keeps the brief's product, rules and data model ideas, and changes the order of work. The main changes:
 
-- **The site goes live in Phase 0 and is redeployed at the end of every phase**, instead of one big deployment at the end. Every phase can then be tested on a real phone, over a real network, at `learn.betedokimas.com`.
+- **We build and test locally first, and deploy once, in Phase 7.**
+  - Until then you test on your phone over your home Wi-Fi, against the dev server on your computer.
+  - Code is still pushed to GitHub at the end of every phase.
+  - The deploy cannot be the very last step: the installable app (Phase 8) and the Google Play app (Phase 9) both need the live HTTPS site.
 - **Public course pages move to Phase 2**, next to the content studio that feeds them, so every course built there can be previewed straight away. Only the landing page polish and SEO stay near the end.
-- **The mobile app gets two phases of its own:** the PWA, then Android on Google Play. The Play account has long lead times, so it is started in Phase 0.
+- **The mobile app gets two phases of its own:** the PWA, then Android on Google Play. The Play account has long lead times, so it is started early.
 
 ---
 
@@ -18,7 +21,7 @@ This plan replaces the staged plan in PROJECT_BRIEF.md section 10. It keeps the 
 |---|---|
 | Writes all code, SQL, test scripts and docs | Creates accounts and settings in dashboards (Supabase, Cloudflare, Resend, Google Play) |
 | Runs local commands: install, dev server, build, lint, unit tests, phone-width screenshots | Runs SQL and SQL test scripts in the Supabase SQL editor, and pastes back the results |
-| Commits during the phase and pushes at the end of the phase, after your OK | Runs commands on the VPS (deploys), following the guide Claude gives |
+| Commits during the phase and pushes at the end of the phase, after your OK | Runs commands on the VPS in Phase 7, following the guide Claude gives |
 | Writes a step-by-step guide for every task that is yours | Tests on your phone and says what you see |
 | Stops and asks before any decision that is costly to undo | Makes those decisions |
 
@@ -29,9 +32,9 @@ Secrets (Supabase service-role key, Resend API key, database password, Android s
 1. **Start:** Claude posts the guide for your tasks in this phase, and you do the ones needed first.
 2. **Build:** Claude works through the steps, committing locally after each one.
 3. **Check:** Claude runs the build, lint, unit tests and phone-width screenshots. You run the SQL and its verify script, and paste the PASS/FAIL list.
-4. **Report:** Claude writes `docs/stage-reports/phase-N.md`: what changed, what was tested, what was not tested, and what to check on your phone.
-5. **Your OK:** Claude pushes to GitHub (`main`).
-6. **Deploy:** you run the deploy commands on the VPS and check the live site on your phone.
+4. **Phone test:** Claude starts the dev server so it is reachable on your home network. You open the address Claude gives (for example `http://192.168.1.20:3000`) on your phone, on the same Wi-Fi.
+5. **Report:** Claude writes `docs/stage-reports/phase-N.md`: what changed, what was tested, what was not tested, and what to check on your phone.
+6. **Your OK:** Claude pushes to GitHub (`main`).
 
 ### Git
 
@@ -44,6 +47,13 @@ Secrets (Supabase service-role key, Resend API key, database password, Android s
 - Numbered files in `supabase/migrations/` (`0001_accounts.sql`, `0002_content.sql`, and so on), written so they can be run twice safely, like in the couples repo.
 - Each one comes with `supabase/tests/verify_0001_accounts.sql`. It opens a transaction, impersonates each role with real JWT claims, prints a PASS/FAIL table, then rolls back. It covers anon, student, partner, unrelated student, teacher (own course and another teacher's course), admin and super admin.
 - Once you have run a migration, it is never edited. Any fix goes in a new file.
+
+### Keeping the late deploy safe
+
+Deploying once means server problems would otherwise surface late. To avoid that:
+- The app stays compatible with the VPS's Node 20 from day one: `engines` in package.json, plus a build check.
+- We read the VPS information early (Phase 0, task B, read-only).
+- From Phase 1 on, every phase ends with a production build (`next build` + `next start`), not only the dev server.
 
 ---
 
@@ -65,34 +75,32 @@ Full list in CLAUDE.md. The most important:
 
 | # | Phase | What you can see at the end | Your main tasks |
 |---|---|---|---|
-| 0 | Foundation and first deploy | Branded placeholder live at learn.betedokimas.com in Amharic and English | Supabase project, .env.local, VPS info, DNS, first deploy, logo files, start Play account |
+| 0 | Foundation | Branded placeholder in Amharic and English, on your phone over Wi-Fi | Supabase project, .env.local, VPS info (read-only), logo files, Google Play question |
 | 1 | Accounts, roles and couples | Register, confirm email, log in, reset password, link partners; you are super admin | Supabase Auth and email settings, run SQL, phone test with two accounts |
-| 2 | Course catalogue and content studio | Admin builds courses; the public sees course types, instructors and previews | Run SQL, build a test course, decide video hosting before the phase starts |
+| 2 | Course catalogue and content studio | Admin builds courses; course types, instructors and previews are browsable | Run SQL, build a test course, decide video hosting before the phase starts |
 | 3 | Enrolment and approval | Couples request courses, admin approves (both partners at once), approval email | Resend API key, run SQL, two-phone test |
 | 4 | Learning experience | Dashboard, lesson page with real YouTube progress, exercises, assignments, questions, notes, unlocking | Upload an unlisted test video, run SQL, full phone test |
 | 5 | Teaching and oversight | Teacher dashboard, admin progress, staff and roles management, audit log | Run SQL, test as a teacher on a second phone |
 | 6 | Public site, SEO and polish | Final landing page, share images, privacy policy, accessibility and speed pass | Review texts, approve the privacy policy |
-| 7 | Mobile app: PWA | Installable app on Android and iPhone home screens | Install and test on both phones |
-| 8 | Mobile app: Google Play | Android app on Google Play (TWA) | Play Console, signing key, store forms, testers |
-| 9 | Launch | Real courses, real staff, test data removed, runbook | Load content with teachers, final checks |
+| 7 | **Deployment** | The platform live at https://learn.betedokimas.com | DNS, VPS deploy, production settings |
+| 8 | Mobile app: PWA | Installable app on Android and iPhone home screens | Install and test on both phones |
+| 9 | Mobile app: Google Play | Android app on Google Play (TWA) | Play Console, signing key, store forms, testers |
+| 10 | Launch | Real courses, real staff, test data removed, runbook | Load content with teachers, final checks |
 
 ---
 
 ## 4. Phases in detail
 
-### Phase 0: Foundation and first deploy
+### Phase 0: Foundation
 
-**Goal:** a real, branded, bilingual app that is connected to Supabase and live on its own subdomain, with a deploy routine we have proven once.
+**Goal:** a real, branded, bilingual app running locally and connected to Supabase, and viewable on your phone over Wi-Fi.
 
 **Claude's steps**
-1. **Project docs.**
-   - Write `CLAUDE.md`, and `docs/decisions.md` with the five decisions already settled.
-   - Move the prototype to `docs/prototype/`.
-   - Update PROJECT_BRIEF.md so it matches this plan, for example who runs commands.
-2. **Git.** Run `git init`, add a `.gitignore` based on the couples repo, connect the GitHub remote, and make the first commit (docs only).
+1. ✅ **Project docs:** `CLAUDE.md`, `docs/decisions.md`, the prototype moved to `docs/prototype/`, and the brief updated.
+2. ✅ **Git:** repository, `.gitignore`, `.gitattributes`, the GitHub remote, and the first commit.
 3. **Scaffold.**
-   - Next.js at the current stable version that runs on the VPS's Node (checked against your VPS output), with TypeScript strict, Tailwind, ESLint, a `src/` folder and the `@/*` import alias.
-   - Exact versions pinned in package.json.
+   - Next.js at the current stable version that also runs on Node 20 (the VPS), with TypeScript strict, Tailwind, ESLint, a `src/` folder and the `@/*` import alias.
+   - Exact versions pinned in package.json, plus `engines` for Node 20.
 4. **Languages.**
    - next-intl with locales `am` (default) and `en`, `localePrefix: "always"` as in your other repos.
    - Message files started from the prototype's I18N table, plus a language switcher.
@@ -109,21 +117,19 @@ Full list in CLAUDE.md. The most important:
    - Browser, server and middleware clients in the couples-repo style: `getUser()`, `detectSessionInUrl: false`, clear errors when environment variables are missing.
    - A server-only service-role module and `.env.example`.
 8. **Logo and icons.** Favicon, Apple icon and a basic manifest, made only from the logo files you have confirmed.
-9. **Tooling.** Vitest, plus a Playwright script that screenshots pages at 360, 390 and 1280 px. npm scripts: `test`, `typecheck`, `lint`, `shots`.
-10. **Placeholder landing page.** The prototype's hero with "coming soon" in both languages, set to noindex until launch.
-11. **Deploy kit.**
-    - `docs/DEPLOY.md`, a PM2 ecosystem file and an Nginx server block for the chosen port.
-    - A `deploy.sh` that pulls, runs `npm ci`, builds and restarts PM2.
+9. **Tooling.**
+   - Vitest, plus a Playwright script that screenshots pages at 360, 390 and 1280 px.
+   - npm scripts: `test`, `typecheck`, `lint`, `shots`, and `dev:phone`, which makes the dev server reachable from your phone on the same Wi-Fi.
+10. **Placeholder landing page.** The prototype's hero with "coming soon" in both languages, set to noindex.
 
-**Your tasks** (the full guide comes at the start of the phase)
-- A. Create the Supabase project (see open question 1), and put the URL and keys into `.env.local` locally.
-- B. Send the VPS check output (commands already given). It is needed before steps 3 and 11.
-- C. In Cloudflare, add an `A` record for `learn` pointing to the VPS, proxied.
-- D. First deploy on the VPS following `docs/DEPLOY.md`: clone, create `.env.production` (or `.env.local`), build, start under PM2, add the Nginx site, run Certbot.
-- E. Add the emblem-only logo file to `brand/`.
-- F. Start the Google Play developer account now, because of the lead times (see Phase 8).
+**Your tasks** (the full guide was given on 3 December)
+- A. Create the Supabase project (new free organization), and put the URL and keys into `.env.local`.
+- B. Send the VPS check output (read-only). It lets us choose a Next.js version that will run there.
+- E. Confirm the logo, and add the emblem-only logo file to `brand/`.
+- F. Google Play: is Bete Dokimas a registered business? (This decides the account type; see Phase 9.)
+- First phone check: let Windows allow Node on private networks when asked, then open the address Claude gives you.
 
-**Done when** `https://learn.betedokimas.com` shows the branded placeholder in both languages on your phone; build, lint and unit tests pass; and you have deployed it once yourself.
+**Done when** the branded placeholder shows in both languages on your phone over Wi-Fi, and the build, lint and unit tests pass.
 
 ---
 
@@ -163,11 +169,11 @@ Full list in CLAUDE.md. The most important:
 
 **Your tasks**
 - In Supabase Auth:
-  - Set the Site URL and redirect URLs, and turn email confirmation on.
+  - Set the Site URL and redirect URLs. For now these are the local and home-network addresses; we switch them to learn.betedokimas.com in Phase 7. Turn email confirmation on.
   - Set the Resend SMTP details (sender `noreply@betedokimas.com`), paste the email templates, and set the email rate limit.
 - Run `0001` and its verify script, and paste the results.
 - Register your own account, then run the bootstrap script.
-- On two phones, register two partners, link them, and test log out and password reset.
+- On two phones on your Wi-Fi, register two partners, link them, and test log out and password reset.
 
 **Done when** the verify script is all PASS; registration, confirmation, login and reset work on your phone in both languages; and partners link. You are super admin and can create a test admin and a test teacher.
 
@@ -175,7 +181,7 @@ Full list in CLAUDE.md. The most important:
 
 ### Phase 2: Course catalogue and content studio
 
-**Goal:** admins can build complete courses, and the public can browse what exists.
+**Goal:** admins can build complete courses, and visitors can browse what exists.
 
 **Decision before this phase:** video hosting (unlisted YouTube or a private host). See open question 5.
 
@@ -207,7 +213,7 @@ Full list in CLAUDE.md. The most important:
 **Your tasks**
 - Run `0002` and its verify script.
 - Build one test course in the studio.
-- Check the public preview pages on your phone.
+- Check the preview pages on your phone.
 
 **Done when** the verify script is all PASS, you can build and publish a course without help, and the preview never shows a video or notes.
 
@@ -233,7 +239,7 @@ Full list in CLAUDE.md. The most important:
 6. **Verify script 3.** Students cannot approve themselves, cannot read gated content while pending, rejected, revoked or expired, and can read it once approved.
 
 **Your tasks**
-- Create a Resend API key and add it to the local and VPS environments (guide provided).
+- Create a Resend API key and add it to `.env.local` (guide provided; it goes on the VPS in Phase 7).
 - Run `0003` and its verify script.
 - Two-phone test: request, approve, receive the email, revoke.
 
@@ -274,7 +280,7 @@ Full list in CLAUDE.md. The most important:
 **Your tasks**
 - Upload one real unlisted test video.
 - Run `0004` and its verify script.
-- Study a lesson end to end on your phone, including on a slow connection.
+- Study a lesson end to end on your phone.
 
 **Done when** the verify script is all PASS and a full lesson can be completed on a phone, with skipping ahead not counting as watched.
 
@@ -312,21 +318,48 @@ Full list in CLAUDE.md. The most important:
 **Claude's steps**
 1. **Final landing page** from the prototype: hero, how it works, course types, what you get, the verse, FAQ and contact. Links to betedokimas.com.
 2. **SEO:**
-   - Metadata and hreflang for both languages, a sitemap and robots.txt. The noindex is removed.
+   - Metadata and hreflang for both languages, a sitemap and robots.txt. The noindex is removed only when we go live in Phase 7.
    - Share images for each course, with Amharic text rendered correctly.
 3. **Privacy policy and terms pages.** Play Store needs these because we store emails and phone numbers.
 4. **Quality pass:**
-   - Accessibility checks, and a Lighthouse mobile run.
+   - Accessibility checks, and a Lighthouse mobile run on the production build.
    - Amharic typography review, plus loading, empty and error states, and the 404 page.
 5. **`docs/REGRESSION_TEST_PLAN.md`:** a click-through checklist for every role, in the same style as the couples repo.
 
 **Your tasks** Review the texts, ideally with the teachers, and approve the privacy policy content.
 
-**Done when** the landing page is approved, Lighthouse mobile results are acceptable, and the privacy and terms pages are live.
+**Done when** the landing page is approved, Lighthouse mobile results are acceptable, and the privacy and terms pages are ready.
 
 ---
 
-### Phase 7: Mobile app, part 1: PWA
+### Phase 7: Deployment
+
+**Goal:** the platform live at https://learn.betedokimas.com, on your VPS, next to your other sites.
+
+**Claude's steps**
+1. **Re-check the VPS information** (Node version, free memory, ports in use) and choose the port and PM2 name.
+2. **Deploy kit:**
+   - `docs/DEPLOY.md`, a PM2 ecosystem file and an Nginx server block.
+   - A `deploy.sh` that pulls, runs `npm ci`, builds and restarts PM2.
+3. **Production settings checklist.**
+   - Supabase Auth Site URL and redirect URLs switch to learn.betedokimas.com.
+   - Email links, share-image URLs and the sitemap use the live domain.
+   - The noindex comes off.
+4. **Smoke test after the deploy:** every role's main path, emails, uploads and video, on a phone over mobile data.
+
+**Your tasks** (exact commands provided)
+- In Cloudflare, add an `A` record for `learn` pointing to the VPS, proxied.
+- On the VPS:
+  - Clone the repo and create the production environment file with the secrets.
+  - Build, start under PM2, add the Nginx site and run Certbot.
+- In Supabase Auth, switch the URLs as listed in step 3.
+- Test on your phone over mobile data, not Wi-Fi.
+
+**Done when** the whole platform works at https://learn.betedokimas.com on your phone, and a redeploy with `deploy.sh` works.
+
+---
+
+### Phase 8: Mobile app, part 1: PWA
 
 **Goal:** the platform installs like an app on Android and iPhone.
 
@@ -338,15 +371,15 @@ Full list in CLAUDE.md. The most important:
 3. **Install experience:**
    - An install prompt on Android.
    - An illustrated "Add to Home Screen" guide for iPhone, in both languages.
-4. **Installability checks**, and a test that an installed app still logs in and plays video.
+4. **Installability checks** on the live site, and a test that an installed app still logs in and plays video.
 
-**Your tasks** Install the app on an Android phone and an iPhone, and report what you see.
+**Your tasks** Deploy (with `deploy.sh`), then install the app on an Android phone and an iPhone and report what you see.
 
 **Done when** the app installs on both phones, opens full-screen, and shows the offline page without a connection.
 
 ---
 
-### Phase 8: Mobile app, part 2: Google Play (Android TWA)
+### Phase 9: Mobile app, part 2: Google Play (Android TWA)
 
 **Goal:** a Play Store app that wraps the PWA, so there is still one codebase.
 
@@ -357,7 +390,7 @@ Full list in CLAUDE.md. The most important:
 4. **Guides for the Play Console forms:** data safety, content rating, target audience and app access. Reviewers need a test account, which Claude prepares.
 
 **Your tasks**
-- Play Console account ($25 one-time) and identity verification. Start this in Phase 0.
+- Play Console account ($25 one-time) and identity verification. Start this early, ideally during Phases 1 to 3.
 - Create and back up the upload key (Claude gives exact commands; you keep the file and password). Turn on Play App Signing.
 - Upload the app bundle (AAB) and fill in the forms using the guides.
 - **If the account is a personal one:** Google requires a closed test with at least 12 testers for 14 days in a row before production. Recruit testers early, for example staff and couples you trust.
@@ -367,14 +400,14 @@ Full list in CLAUDE.md. The most important:
 
 ---
 
-### Phase 9: Launch
+### Phase 10: Launch
 
 **Goal:** real teachers, real courses, real couples.
 
 **Claude's steps**
 1. **Remove test data**, with a script you review before running it.
 2. **Production checklist:**
-   - Supabase backups and auth rate limits.
+   - Supabase backups (on the Free plan there are no automatic backups, so we set up a manual export routine) and auth rate limits.
    - Resend sending limits.
    - PM2 restart-on-boot, log rotation, and an uptime check.
    - Timing for the Node 22 upgrade.
@@ -395,9 +428,9 @@ Full list in CLAUDE.md. The most important:
 |---|---|---|---|
 | 1 | ~~Supabase plan~~ | | **Settled:** a new free organization. |
 | 2 | ~~One project or two~~ | | **Settled:** one project until launch. |
-| 3 | **Google Play account type:** personal or organization? There is no Play account yet. | Before Phase 8 (start early) | Organization if Bete Dokimas is a registered business and can get a D-U-N-S number (no 12-tester rule, and the business name appears as the publisher). Otherwise personal, and start recruiting testers early. |
+| 3 | **Google Play account type:** personal or organization? There is no Play account yet. | Start early; needed by Phase 9 | Organization if Bete Dokimas is a registered business and can get a D-U-N-S number (no 12-tester rule, and the business name appears as the publisher). Otherwise personal, and start recruiting testers early. |
 | 4 | ~~Git~~ | | **Settled:** commit on `main`, push at the end of each phase after your OK. |
 | 5 | **Video hosting:** unlisted YouTube, or a private host with signed links? Approved students can always copy an unlisted YouTube link and share it. | Before Phase 2 | Unlisted YouTube for launch; we can move later because only the video ID column would change. |
 | 6 | Can admins also review assignments and answer questions? (The prototype allows it.) | Phase 5 | Yes |
 | 7 | After "Check answers", should students see the correct options? | Phase 4 | Yes, after they submit an attempt. Answers come from the server only after the attempt is recorded. |
-| 8 | Android package name, for example `com.betedokimas.learn`. | Phase 8 | `com.betedokimas.learn`. It cannot be changed after publishing. |
+| 8 | Android package name, for example `com.betedokimas.learn`. | Phase 9 | `com.betedokimas.learn`. It cannot be changed after publishing. |

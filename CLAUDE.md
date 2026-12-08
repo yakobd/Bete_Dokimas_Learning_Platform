@@ -77,5 +77,7 @@
 
 ## Deployment
 - Ubuntu 24.04 VPS: PM2, Nginx, Cloudflare (proxied), Certbot. Node 20 on the VPS (upgrade to 22 planned).
-- Port and PM2 name: see docs/DEPLOY.md (set in Phase 0).
+- Deploy once, in Phase 7 (see docs/decisions.md #11). Before that, test locally; Jacob tests on his phone over home Wi-Fi (`npm run dev:phone`).
+- Keep the app compatible with Node 20 at all times, and end every phase with a production build check.
+- Port and PM2 name: see docs/DEPLOY.md (set in Phase 7).
 - Jacob runs deploys with the routine in docs/DEPLOY.md.
