@@ -47,7 +47,7 @@ None in this phase.
 - **Type check, lint and production build** pass.
 - **Production server:** `/` redirects to `/am`, both languages return 200, unknown pages return a real 404 in the right language, the dev page is hidden, and search engines are told not to index.
 - **Screenshots at 360, 390 and 1280 px:** no sideways overflow. One overflow on the dev page was found and fixed: the tab row in a grid.
-- **Wi-Fi address:** the dev server answers at `http://192.168.1.3:3030` from this computer.
+- **Wi-Fi address:** the dev server answers at `http://192.168.1.2:3030` from this computer.
 
 ## What was NOT tested
 
@@ -86,14 +86,14 @@ These four strings are new:
 ## What to check on your phone
 
 1. On your computer, in the project folder, run `npm run dev:phone`. If Windows asks whether to allow Node.js, tick **Private networks** and click **Allow**.
-2. On your phone, connected to the same Wi-Fi, open `http://192.168.1.3:3030`.
-   This is your computer's current Wi-Fi address. If it changes, run `ipconfig` and use the "IPv4 Address" under "Wireless LAN adapter Wi-Fi".
+2. On your phone, connected to the same Wi-Fi, open `http://192.168.1.2:3030`.
+   This was your computer's Wi-Fi address on 2026-12-09 (it was .3 the day before, so it changes). If the page does not open, run `ipconfig` and use the "IPv4 Address" under "Wireless LAN adapter Wi-Fi".
 3. Check that:
    - the page opens in Amharic;
    - the **EN** button switches to English and **አማ** switches back;
    - the Amharic text looks right;
    - nothing is cut off or scrolls sideways.
-4. Open `http://192.168.1.3:3030/am/dev/ui` and look at the buttons, badges, form, tabs (swipe them sideways) and dates. Tap **ያስገቡ** (Submit) and a message should appear at the bottom.
+4. Open `http://192.168.1.2:3030/am/dev/ui` and look at the buttons, badges, form, tabs (swipe them sideways) and dates. Tap **ያስገቡ** (Submit) and a message should appear at the bottom.
 5. **If the page doesn't load on the phone:**
    - Open Windows Security → Firewall & network protection → Allow an app through firewall, and tick **Private** for "Node.js JavaScript Runtime".
    - Also check that your Wi-Fi is set to a **Private** network in Windows settings.
