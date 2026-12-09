@@ -1,6 +1,6 @@
 # Phase 0 report: Foundation
 
-Status: **steps 1 to 10 built and tested locally.** Two things remain before Phase 0 is closed and pushed: your phone check, and the Supabase project with `.env.local`.
+Status: **steps 1 to 10 built and tested locally.** Two things remain before Phase 0 is closed and pushed: your check in Chrome, and the Supabase project (`.env.local` exists with empty values for you to fill in).
 
 ## What changed
 
@@ -51,7 +51,7 @@ None in this phase.
 
 ## What was NOT tested
 
-- **On a real phone.** That needs your check below; the firewall may block it.
+- **On a real phone.** Real phones are tested from Phase 7, on the live site (decision 12).
 - **Supabase:** there is no project or `.env.local` yet, so the connection and the session refresh are untested. That happens in Phase 1.
 - **A build on Node 20.** The build ran on Node 24 here. Node 20 compatibility is declared but only proven on the VPS in Phase 7.
 - **iPhone Safari and Firefox.** Only Edge (Chromium) was used for screenshots.
@@ -60,7 +60,8 @@ None in this phase.
 
 - **Tailwind 4**, not 3 as in your other repos. It is the version that matches Next 16. Colours are defined in `src/app/globals.css`, not in `tailwind.config.ts`.
 - **ESLint 9** is marked "no longer supported" by its authors. It is only a development tool and never runs on the server. I'll try ESLint 10 once Next's lint rules support it.
-- **The logo** in the header, footer, hero and icons is the one file in `brand/`, shown whole. Please confirm it. App icons will switch to the emblem-only file when you add it.
+- **The logo** in the header, footer and hero is the confirmed file in `brand/`, shown whole.
+- **The emblem** (`brand/emblem.png`) was cut from that logo by `scripts/make-emblem.mjs`: the part above the name, unchanged, centred on the logo's own navy. The favicon, Apple icon and app icons now use it, because the name is unreadable at 48 px.
 
 ## Texts to review (Amharic especially)
 
@@ -83,17 +84,17 @@ These four strings are new:
 | course.doneOf | ከ{total} ትምህርቶች {done} ተጠናቀዋል | {done} of {total} lessons done |
 | common.languageLabel | ቋንቋ | Language |
 
-## What to check on your phone
+## What to check in Chrome
 
-1. On your computer, in the project folder, run `npm run dev:phone`. If Windows asks whether to allow Node.js, tick **Private networks** and click **Allow**.
-2. On your phone, connected to the same Wi-Fi, open `http://192.168.1.2:3030`.
-   This was your computer's Wi-Fi address on 2026-12-09 (it was .3 the day before, so it changes). If the page does not open, run `ipconfig` and use the "IPv4 Address" under "Wireless LAN adapter Wi-Fi".
-3. Check that:
+Real phones are tested from Phase 7, on the live site (decision 12). Until then, use Chrome's phone view.
+
+1. Make sure the dev server is running. Claude usually starts it; to start it yourself, run `npm run dev` in the project folder.
+2. In Chrome, open `http://localhost:3030`.
+3. Press **F12** to open DevTools, then **Ctrl+Shift+M** to switch to phone view. In the bar at the top, choose a phone, or type a width of **360**, then **390**.
+4. Check that:
    - the page opens in Amharic;
    - the **EN** button switches to English and **አማ** switches back;
    - the Amharic text looks right;
    - nothing is cut off or scrolls sideways.
-4. Open `http://192.168.1.2:3030/am/dev/ui` and look at the buttons, badges, form, tabs (swipe them sideways) and dates. Tap **ያስገቡ** (Submit) and a message should appear at the bottom.
-5. **If the page doesn't load on the phone:**
-   - Open Windows Security → Firewall & network protection → Allow an app through firewall, and tick **Private** for "Node.js JavaScript Runtime".
-   - Also check that your Wi-Fi is set to a **Private** network in Windows settings.
+5. Open `http://localhost:3030/am/dev/ui` and look at the buttons, badges, form, tabs (drag them sideways) and dates. Click **ያስገቡ** (Submit); a message should appear at the bottom.
+6. Look at the browser tab: the small icon should now be the emblem (crowns under the dome). If it still shows the old icon, press Ctrl+F5.

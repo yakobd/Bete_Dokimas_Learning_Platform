@@ -37,9 +37,18 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
     - Launch is now Phase 10, and test data is removed then (this updates decision 9).
     - To keep the late deploy safe: Node 20 compatibility from day one, VPS information read early, and a production build check at the end of every phase.
 
+## 2026-12-09
+
+12. **Test in Chrome until the deploy.** This replaces the phone-over-Wi-Fi testing in decision 11.
+    - In Phases 0 to 6, Jacob tests in Chrome on his computer, in phone view (360 to 390 px), at `http://localhost:3030`. Claude keeps taking 360 and 390 px screenshots at every check.
+    - Why: phone testing over Wi-Fi needs firewall changes and an address that changes. Chrome's phone view shows the same layout, and the fonts are web fonts, so Ge'ez text looks the same.
+    - What Chrome cannot show: real touch, the on-screen keyboard covering fields, iPhone Safari, slow mobile networks, and YouTube playback on phones. These are tested on real phones after the deploy in Phase 7, before the PWA phase.
+13. **VPS information is read at the start of Phase 7**, not in Phase 0. Until then, Node 20 compatibility and the production build check at the end of each phase keep the deploy safe.
+14. **Logo.** The file in `brand/` is the confirmed official logo. There is no separate emblem file, so Claude cut the emblem (the part above the name) out of it with `scripts/make-emblem.mjs`: not redrawn, recolored or stretched, and centred on the logo's own navy. The favicon and app icons use the emblem.
+15. **Google Play: organization account.** Bete Dokimas is a registered business. The account needs a D-U-N-S number (free, but it can take weeks, so start early). Organization accounts are not subject to the 12-tester closed-test rule for personal accounts.
+
 ## Open
 
-- Google Play account type (personal or organization): Jacob has no Play account yet. Needed by Phase 9; start early.
 - Video hosting (unlisted YouTube or a private host): before Phase 2.
 - Can admins review assignments and answer questions: Phase 5.
 - Do students see the correct options after "Check answers": Phase 4.

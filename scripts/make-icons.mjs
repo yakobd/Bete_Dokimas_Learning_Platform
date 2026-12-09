@@ -3,8 +3,8 @@
 //
 //   node scripts/make-icons.mjs "brand/<file>.png"
 //
-// For now the source is the full logo. When the emblem-only file arrives,
-// rerun with it (Phase 8 also adds maskable icons with a safe zone).
+// The source is brand/emblem.png (made by make-emblem.mjs from the full logo).
+// Phase 8 adds maskable icons with a safe zone.
 import path from "node:path";
 import sharp from "sharp";
 

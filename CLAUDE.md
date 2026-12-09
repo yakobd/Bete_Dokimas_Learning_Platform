@@ -8,14 +8,14 @@
 
 ## How we work
 - Claude writes the code, SQL, tests and docs, and runs local commands (install, dev, build, lint, tests, screenshots).
-- Jacob does dashboards (Supabase, Cloudflare, Resend, Google Play), runs SQL in the Supabase SQL editor, runs commands on the VPS and tests on his phone.
+- Jacob does dashboards (Supabase, Cloudflare, Resend, Google Play), runs SQL in the Supabase SQL editor, runs commands on the VPS and tests in Chrome (real phones from Phase 7).
   For each of his tasks, give a numbered step-by-step guide with exact commands, and say what output to paste back.
 - Secrets never pass through chat or the repo: service-role key, Resend key, DB password, Android keystore. Jacob puts them in `.env.local` or on the VPS.
 - Stop and ask before anything that changes the data model, roles, access rules or hosting, or is costly to undo. Record the answer in docs/decisions.md.
 - Never say something works unless it was tested. Always list what was not tested.
 - The project path contains spaces: quote every path.
 - Never run `next build` while `next dev` runs in this folder.
-- End each phase with docs/stage-reports/phase-N.md: what changed, SQL to run (in order), commands, what was tested, what was not, what to check on a phone.
+- End each phase with docs/stage-reports/phase-N.md: what changed, SQL to run (in order), commands, what was tested, what was not, what to check in the browser.
 
 ## Git
 - Branch `main` only. Commit after each step. Push only at the end of a phase, after Jacob's OK.
@@ -77,7 +77,7 @@
 
 ## Deployment
 - Ubuntu 24.04 VPS: PM2, Nginx, Cloudflare (proxied), Certbot. Node 20 on the VPS (upgrade to 22 planned).
-- Deploy once, in Phase 7 (see docs/decisions.md #11). Before that, test locally; Jacob tests on his phone over home Wi-Fi (`npm run dev:phone`).
+- Deploy once, in Phase 7 (see docs/decisions.md #11). Before that, test locally; Jacob tests in Chrome phone view at http://localhost:3030 (decision #12). Real phones from Phase 7.
 - Keep the app compatible with Node 20 at all times, and end every phase with a production build check.
 - Port and PM2 name: see docs/DEPLOY.md (set in Phase 7).
 - Jacob runs deploys with the routine in docs/DEPLOY.md.
