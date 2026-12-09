@@ -1,6 +1,6 @@
 # Phase 0 report: Foundation
 
-Status: **steps 1 to 10 built and tested locally.** Two things remain before Phase 0 is closed and pushed: your check in Chrome, and the Supabase project (`.env.local` exists with empty values for you to fill in).
+Status: **complete.** Steps 1 to 10 are built and tested locally, and the Supabase project is connected. Pushed after your OK on 2026-12-09.
 
 ## What changed
 
@@ -48,11 +48,11 @@ None in this phase.
 - **Production server:** `/` redirects to `/am`, both languages return 200, unknown pages return a real 404 in the right language, the dev page is hidden, and search engines are told not to index.
 - **Screenshots at 360, 390 and 1280 px:** no sideways overflow. One overflow on the dev page was found and fixed: the tab row in a grid.
 - **Wi-Fi address:** the dev server answers at `http://192.168.1.2:3030` from this computer.
-
+- **Supabase connection (2026-12-09):** `.env.local` holds the project URL and the publishable key (the secret key is empty for now). Supabase Auth answers HTTP 200 with that key, email confirmation is on, the dev server reloaded the settings, and pages still load when a login cookie is present (the session-refresh path runs).
 ## What was NOT tested
 
 - **On a real phone.** Real phones are tested from Phase 7, on the live site (decision 12).
-- **Supabase:** there is no project or `.env.local` yet, so the connection and the session refresh are untested. That happens in Phase 1.
+- **Logging in.** There are no tables, users or login pages yet, so a real login and session refresh come in Phase 1.
 - **A build on Node 20.** The build ran on Node 24 here. Node 20 compatibility is declared but only proven on the VPS in Phase 7.
 - **iPhone Safari and Firefox.** Only Edge (Chromium) was used for screenshots.
 
