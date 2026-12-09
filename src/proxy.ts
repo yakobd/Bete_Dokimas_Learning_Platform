@@ -18,9 +18,22 @@ import { getSupabaseAnonKey, getSupabaseUrl, hasSupabaseEnv } from "@/lib/supaba
 //    Supabase.
 const handleI18nRouting = createIntlMiddleware(routing);
 
+// Header that tells /auth/ pages which language to use (read in src/i18n/request.ts).
+const AUTH_LOCALE_HEADER = "x-bd-auth-locale";
+
+/** /auth/ pages take their language from ?lang=, then the last language used. */
+function authResponse(request: NextRequest) {
+  const lang = request.nextUrl.searchParams.get("lang");
+  const remembered = request.cookies.get("NEXT_LOCALE")?.value;
+  const locale = lang === "am" || lang === "en" ? lang : remembered === "en" ? "en" : "am";
+  const headers = new Headers(request.headers);
+  headers.set(AUTH_LOCALE_HEADER, locale);
+  return NextResponse.next({ request: { headers } });
+}
+
 export default async function proxy(request: NextRequest) {
   const response = request.nextUrl.pathname.startsWith("/auth/")
-    ? NextResponse.next({ request })
+    ? authResponse(request)
     : handleI18nRouting(request);
 
   const hasAuthCookie = request.cookies

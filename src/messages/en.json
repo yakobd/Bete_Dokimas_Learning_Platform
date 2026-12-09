@@ -31,7 +31,16 @@
     "published": "Published",
     "draft": "Draft",
     "role": "Role",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "or": "or",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "change": "Change",
+    "pleaseWait": "Please wait…",
+    "errGeneric": "Something went wrong. Please try again.",
+    "errRateLimit": "Too many attempts. Please wait a few minutes and try again.",
+    "errOffline": "Could not reach the server. Check your connection and try again."
   },
   "nav": {
     "home": "Home",
@@ -139,7 +148,46 @@
     "loginTitle": "Log in",
     "forgot": "Forgot password?",
     "noAccount": "No account yet?",
-    "loginErr": "The email or password is incorrect."
+    "loginErr": "The email or password is incorrect.",
+    "haveAccount": "Already have an account?",
+    "passwordHint": "At least 8 characters.",
+    "errName": "Please enter your full name.",
+    "errEmail": "Please enter a valid email address.",
+    "errPhone": "Please enter a valid phone number.",
+    "errPassword": "The password must have at least 8 characters.",
+    "errCode": "The code has 8 letters and numbers, like ABCD-EFGH.",
+    "errMismatch": "The passwords do not match.",
+    "errSamePassword": "Choose a password different from your old one.",
+    "errWeakPassword": "This password is too easy to guess. Choose another one.",
+    "notConfirmed": "Your email is not confirmed yet. Open the link we sent you.",
+    "checkTitle": "Check your email",
+    "checkBody": "We sent a confirmation link to {email}. Open it and press the button to finish registering.",
+    "checkSpam": "Not there? Look in your spam folder, or send the email again.",
+    "resend": "Send the email again",
+    "resent": "Sent. Check your inbox.",
+    "forgotTitle": "Reset your password",
+    "forgotSub": "Enter your email and we will send you a link to choose a new password.",
+    "forgotBtn": "Send the link",
+    "forgotSent": "If an account exists for {email}, a link is on its way. Check your inbox.",
+    "backToLogin": "Back to log in",
+    "confirmTitle": "Confirm your email",
+    "confirmD": "Press the button below to confirm your email address.",
+    "confirmBtn": "Confirm my email",
+    "confirmedTitle": "Your email is confirmed",
+    "confirmedD": "Your account is ready.",
+    "goToMyPage": "Go to my page",
+    "recoveryTitle": "Choose a new password",
+    "recoveryD": "Press the button below to continue.",
+    "inviteTitle": "Welcome",
+    "inviteD": "Press the button below to accept the invitation and set your password.",
+    "continueBtn": "Continue",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat the password",
+    "savePassword": "Save password",
+    "passwordSaved": "Your password is saved.",
+    "linkInvalidTitle": "This link no longer works",
+    "linkInvalidD": "It may have expired or already been used. You can ask for a new one.",
+    "newConfirmLink": "Ask for a new confirmation link"
   },
   "access": {
     "denyLogin": "Please log in",
@@ -237,7 +285,8 @@
     "currentLesson": "Current lesson",
     "assignments": "Assignments",
     "lastActive": "Last active",
-    "noStudents": "No approved students yet."
+    "noStudents": "No approved students yet.",
+    "areaSoon": "More tools will appear here as the platform is built."
   },
   "teacher": {
     "teacherTitle": "Teacher dashboard",
@@ -263,7 +312,12 @@
     "auditSub": "Every approval, role change and content change is recorded here.",
     "actor": "Actor",
     "detail": "Detail",
-    "noAudit": "Nothing yet."
+    "noAudit": "Nothing yet.",
+    "rolesCol": "Roles",
+    "noStaff": "No staff yet.",
+    "staffAddedExisting": "Role given to an existing account.",
+    "errNeedsKey": "Inviting someone new needs the Supabase secret key on the server. Until then, ask them to register first, then add them here.",
+    "errNotFound": "This account was not found."
   },
   "toast": {
     "toastApproved": "Approved. A notification email has been sent.",
@@ -287,5 +341,18 @@
     "teacher": "Teacher",
     "admin": "Admin",
     "super_admin": "Super Admin"
+  },
+  "couple": {
+    "getCode": "Create invite code",
+    "shareText": "Let's study together on the Bete Dokimas Learning Platform. Register with this code: {code}",
+    "joinTitle": "Have your partner's code?",
+    "joinBtn": "Link",
+    "errInvalid": "This code is not valid or has already been used.",
+    "errOwn": "This is your own code. Share it with your partner.",
+    "errLinked": "You are already linked with your partner.",
+    "errFull": "This couple already has two members.",
+    "setWedding": "Add the wedding date",
+    "weddingSaved": "Wedding date saved.",
+    "unlinkNote": "To unlink, contact Bete Dokimas."
   }
 }
