@@ -47,6 +47,13 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
 14. **Logo.** The file in `brand/` is the confirmed official logo. There is no separate emblem file, so Claude cut the emblem (the part above the name) out of it with `scripts/make-emblem.mjs`: not redrawn, recolored or stretched, and centred on the logo's own navy. The favicon and app icons use the emblem.
 15. **Google Play: organization account.** Bete Dokimas is a registered business. The account needs a D-U-N-S number (free, but it can take weeks, so start early). Organization accounts are not subject to the 12-tester closed-test rule for personal accounts.
 
+16. **Accounts details (Phase 1, refining decisions 1 to 3).**
+    - A partner code typed at sign-up is used when the email is confirmed, not at sign-up. Otherwise anyone holding a code could use it up with an unconfirmed (fake) sign-up. For the couple nothing changes: they cannot log in before confirming anyway.
+    - A bad sign-up code never blocks registration. It is written to the audit log, and the person can enter a code later on their dashboard.
+    - Invite codes look like `ABCD-EFGH` (8 characters, no I, O, 0 or 1: about 10^12 possibilities) and accept any case or spacing.
+    - `is_admin()` is true for admins and super admins.
+    - People can change only their own name, phone and language. The couple link and email change only through the database functions.
+
 ## Open
 
 - Video hosting (unlisted YouTube or a private host): before Phase 2.
