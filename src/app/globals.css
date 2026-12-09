@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Brand tokens. Navy and gold scales match the couples platform; the rest
+   come from the approved prototype. Use them as Tailwind classes, e.g.
+   bg-navy, text-gold-deep, border-line, bg-cream. */
+@theme {
+  --color-navy: #20283b;
+  --color-navy-50: #f4f4f5;
+  --color-navy-100: #e9eaeb;
+  --color-navy-200: #c7c9ce;
+  --color-navy-300: #a6a9b1;
+  --color-navy-400: #636976;
+  --color-navy-500: #20283b;
+  --color-navy-600: #1b2232;
+  --color-navy-700: #161c29;
+  --color-navy-800: #121620;
+  --color-navy-900: #0d1018;
+  --color-navy-soft: #2c3652;
+
+  --color-gold: #c3b59b;
+  --color-gold-50: #fcfbfa;
+  --color-gold-100: #f9f8f5;
+  --color-gold-200: #f0ede6;
+  --color-gold-300: #e7e1d7;
+  --color-gold-400: #d5cbb9;
+  --color-gold-500: #c3b59b;
+  --color-gold-600: #a69a84;
+  --color-gold-700: #897f6d;
+  --color-gold-deep: #9c8a62;
+  --color-gold-tint: #f3eee3;
+
+  --color-ivory: #fbf8f2;
+  --color-cream: #fff8f3;
+  --color-charcoal: #4a3b35;
+  --color-blush: #f7e7e4;
+  --color-lavender: #ece8f6;
+  --color-line: #e8e0d1;
+  --color-muted: #77706a;
+
+  --color-ok: #2f7d5b;
+  --color-ok-tint: #e2f1ea;
+  --color-warn: #a5691a;
+  --color-warn-tint: #fbf0dc;
+  --color-bad: #b23b3b;
+  --color-bad-tint: #f8e3e3;
+
+  --radius-card: 16px;
+  --shadow-card: 0 10px 30px rgb(32 40 59 / 0.08);
+  --shadow-lift: 0 4px 14px rgb(32 40 59 / 0.18);
+}
+
+/* Fonts come from next/font as CSS variables set on <html>. Latin text uses
+   Poppins first; Amharic pages put Noto Sans Ethiopic first. */
+@theme inline {
+  --font-sans: var(--font-poppins), var(--font-noto-ethiopic), system-ui, sans-serif;
+  --font-ethiopic: var(--font-noto-ethiopic), var(--font-poppins), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="am"] body {
+    font-family: var(--font-ethiopic);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(195 181 155 / 0.6);
+    outline-offset: 2px;
+  }
+}
+
+/* The kaba band: navy strip with gold crosses and diamonds between two gold
+   rules, as in the prototype. */
+@utility kaba-band {
+  height: 14px;
+  background-color: var(--color-navy);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M7 3.2v7.6M3.2 7h7.6' stroke='%23C3B59B' stroke-width='1.6'/%3E%3Cpath d='M21 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='none' stroke='%23C3B59B' stroke-width='1.2'/%3E%3C/svg%3E");
+  border-top: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+@utility hero-glow {
+  background: radial-gradient(1200px 500px at 85% 10%, #2f3a5a 0, var(--color-navy) 60%);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
