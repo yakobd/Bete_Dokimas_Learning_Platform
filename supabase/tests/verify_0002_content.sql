@@ -634,7 +634,6 @@ end $$;
 do $$
 declare
   v_type uuid; v_ins uuid; v_course uuid; v_phase uuid; v_lesson uuid; v_lesson_course uuid; v_ex uuid;
-  v_run text := current_setting('t.run', true);
   v_slug text := 'verify-new-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8);
 begin
   perform set_config('request.jwt.claims', pg_temp.claims(current_setting('t.a1')), true);
