@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ቤተ ዶኪማስ</title>
+</head>
+<body style="margin:0;padding:0;background:#FBF8F2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F2;padding:24px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #ece4d6;border-radius:14px;overflow:hidden;font-family:'Noto Sans Ethiopic','Nyala','Ebrima',Arial,sans-serif;color:#4a3b35;">
+  <tr><td style="background:#20283B;padding:22px 24px;text-align:center;">
+    <div style="color:#C3B59B;font-size:24px;font-weight:bold;letter-spacing:1px;">ቤተ ዶኪማስ</div>
+    <div style="color:#e9e3d6;font-size:13px;margin-top:4px;">የትምህርት መድረክ · Learning Platform</div>
+  </td></tr>
+  <tr><td style="height:6px;background:#C3B59B;line-height:6px;font-size:0;">&nbsp;</td></tr>
+
+  <tr><td style="padding:26px 24px 8px;">
+    <p style="margin:0 0 6px;font-size:18px;font-weight:bold;color:#20283B;">ኢሜይልዎን ያረጋግጡ</p>
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.8;">በቤተ ዶኪማስ የትምህርት መድረክ ላይ ስለተመዘገቡ እናመሰግናለን። ምዝገባዎን ለማጠናቀቅ ከታች ያለውን ቁልፍ ይጫኑ።</p>
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#20283B;">
+      <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;lang=am" style="display:inline-block;padding:12px 22px;color:#ffffff;text-decoration:none;font-size:15px;font-weight:bold;">ኢሜይሌን አረጋግጥ</a>
+    </td></tr></table>
+  </td></tr>
+
+  <tr><td style="padding:22px 24px 8px;">
+    <div style="border-top:1px solid #ece4d6;padding-top:20px;font-family:Poppins,Arial,sans-serif;">
+      <p style="margin:0 0 6px;font-size:17px;font-weight:bold;color:#20283B;">Confirm your email</p>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.7;">Thank you for registering on the Bete Dokimas Learning Platform. Press the button below to finish your registration.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#C3B59B;">
+        <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;lang=en" style="display:inline-block;padding:12px 22px;color:#20283B;text-decoration:none;font-size:14px;font-weight:bold;">Confirm my email</a>
+      </td></tr></table>
+    </div>
+  </td></tr>
+
+  <tr><td style="padding:22px 24px 24px;font-size:12px;line-height:1.7;color:#8a7d72;">
+    ይህን ኢሜይል ያልጠበቁት ከሆነ ችላ ይበሉት።<br>
+    If you did not expect this email, you can ignore it.
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

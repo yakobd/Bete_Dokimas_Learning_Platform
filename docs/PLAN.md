@@ -138,7 +138,7 @@ Full list in CLAUDE.md. The most important:
 **Goal:** people can create accounts safely, couples can link, and staff roles exist and are protected.
 
 **Claude's steps**
-1. **Migration `0001_accounts.sql`:**
+1. ✅ **Migration `0001_accounts.sql`:**
    - `profiles`: name, phone, preferred language.
    - `user_roles`: user, role, granted_by, granted_at. A user may hold several roles.
    - `couples`: invite code, wedding date (a `date`), nullable `clients_ref`. At most two members, enforced in the database.
@@ -147,7 +147,7 @@ Full list in CLAUDE.md. The most important:
    - A `handle_new_user` trigger. It creates the profile and links the couple when a valid partner code was given at sign-up; the code then stops working.
    - RPCs `create_invite_code()` and `join_couple(code)` for linking after sign-up.
    - RPC `set_role()`: super admin only, never your own role, and every change is logged in `audit_log`.
-2. **Verify script 1.** Covers:
+2. ✅ **Verify script 1.** Covers:
    - anon reads nothing private;
    - people see only their own profile and their partner's;
    - nobody can give themselves a role, including by editing `user_metadata`;
@@ -157,7 +157,7 @@ Full list in CLAUDE.md. The most important:
 3. **Auth pages in both languages.**
    - Register (name, email, phone, password, optional partner code), "check your email", confirmation callback, log in and log out.
    - Forgot and reset password, using the couples repo's scanner-safe pattern: the reset code is used only when a person presses the button.
-4. **Bilingual email templates** (Amharic first) for confirm and reset, ready for you to paste into Supabase.
+4. ✅ **Bilingual email templates** (Amharic first) for confirm and reset, ready for you to paste into Supabase.
 5. **Role areas and guards.**
    - `/me` for students, `/teacher`, `/admin` and `/super`, each checked on the server.
    - Navigation for each role, as in the prototype.
@@ -165,7 +165,7 @@ Full list in CLAUDE.md. The most important:
 7. **Basic staff management on `/super/staff`.**
    - Invite a staff member by email (server-side), and set or remove roles.
    - Phase 5 completes this page.
-8. **Bootstrap script** that makes your own account the first super admin.
+8. ✅ **Bootstrap script** that makes your own account the first super admin.
 
 **Your tasks**
 - In Supabase Auth:
@@ -429,7 +429,7 @@ Full list in CLAUDE.md. The most important:
 |---|---|---|---|
 | 1 | ~~Supabase plan~~ | | **Settled:** a new free organization. |
 | 2 | ~~One project or two~~ | | **Settled:** one project until launch. |
-| 3 | **Google Play account type:** personal or organization? There is no Play account yet. | Start early; needed by Phase 9 | Organization if Bete Dokimas is a registered business and can get a D-U-N-S number (no 12-tester rule, and the business name appears as the publisher). Otherwise personal, and start recruiting testers early. |
+| 3 | ~~Google Play account type~~ | | **Settled:** organization account; Bete Dokimas is a registered business (decision 15). |
 | 4 | ~~Git~~ | | **Settled:** commit on `main`, push at the end of each phase after your OK. |
 | 5 | **Video hosting:** unlisted YouTube, or a private host with signed links? Approved students can always copy an unlisted YouTube link and share it. | Before Phase 2 | Unlisted YouTube for launch; we can move later because only the video ID column would change. |
 | 6 | Can admins also review assignments and answer questions? (The prototype allows it.) | Phase 5 | Yes |
