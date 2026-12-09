@@ -203,10 +203,10 @@ Full list in CLAUDE.md. The most important:
    - Teachers read only their own courses and cannot edit them.
    - Only admins write.
    - Nobody but staff reads `exercise_keys`.
-4. **Content studio** (`/admin/content`):
+4. ✅ **Content studio** (`/admin/content`):
    - The tree course type → instructor's course → phase → lesson, with bilingual forms, reordering and publish toggles.
    - YouTube link check, with the duration read automatically from the player.
-5. **Editors** for exercises (multiple choice), assignment prompts, attachments, and instructor profiles with photos.
+5. ✅ **Editors** for exercises (multiple choice), assignment prompts, attachments, and instructor profiles with photos.
 6. **Public pages, as in the prototype:** course types, instructor cards, and course preview with outline titles only (locked icons).
 7. **Development seed:** sample content, clearly marked and easy to delete.
 

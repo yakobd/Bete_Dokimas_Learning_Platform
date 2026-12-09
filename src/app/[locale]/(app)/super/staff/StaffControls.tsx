@@ -55,6 +55,63 @@ export function RoleToggles({ userId, roles }: { userId: string; roles: StaffRol
   );
 }
 
+/**
+ * Which courses a teacher teaches. Only a super admin can change this (the
+ * database checks), and only for accounts with the teacher role.
+ */
+export function TeachesToggles({
+  userId,
+  courses,
+  teaching,
+}: {
+  userId: string;
+  courses: { id: string; title: string }[];
+  teaching: string[];
+}) {
+  const t = useTranslations();
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, setPending] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  async function toggle(courseId: string, assign: boolean) {
+    setPending(courseId);
+    setFailed(false);
+    const supabase = createSupabaseBrowserClient();
+    const { error: writeError } = assign
+      ? await supabase.from("course_teachers").insert({ course_id: courseId, user_id: userId })
+      : await supabase.from("course_teachers").delete().eq("course_id", courseId).eq("user_id", userId);
+    setPending(null);
+    if (writeError) {
+      setFailed(true);
+      return;
+    }
+    toast(t("studio.toastSaved"));
+    router.refresh();
+  }
+
+  if (courses.length === 0) return <span className="text-muted">–</span>;
+  return (
+    <div>
+      <div className="flex flex-col gap-1">
+        {courses.map((course) => (
+          <label key={course.id} className="flex items-start gap-1.5 text-[0.85rem]">
+            <input
+              type="checkbox"
+              checked={teaching.includes(course.id)}
+              disabled={pending !== null}
+              onChange={(event) => toggle(course.id, event.target.checked)}
+              className="mt-0.5 h-4 w-4 flex-none accent-navy"
+            />
+            <span className="break-words">{course.title}</span>
+          </label>
+        ))}
+      </div>
+      {failed ? <p className="mb-0 mt-1 text-[0.8rem] text-bad">{t("common.errGeneric")}</p> : null}
+    </div>
+  );
+}
+
 export function AddStaffForm() {
   const t = useTranslations();
   const locale = useLocale();

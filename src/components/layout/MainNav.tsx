@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
-  href: "/" | "/me" | "/teacher" | "/admin" | "/super/staff";
-  label: "nav.home" | "nav.myCourses" | "nav.teacherHome" | "nav.overview" | "nav.staff";
+  href: "/" | "/me" | "/teacher" | "/admin" | "/admin/content" | "/super/staff";
+  label: "nav.home" | "nav.myCourses" | "nav.teacherHome" | "nav.overview" | "nav.content" | "nav.staff";
 };
 
 // The pill navigation from the prototype. On phones it becomes its own
@@ -16,10 +16,17 @@ export function MainNav({ items }: { items: NavItem[] }) {
 
   if (items.length === 0) return null;
 
+  // The most specific matching link is the current one (/admin/content beats /admin).
+  const matches = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const current = items
+    .map((item) => item.href)
+    .filter(matches)
+    .sort((a, b) => b.length - a.length)[0];
+
   return (
     <nav className="order-3 flex w-full gap-1 overflow-x-auto [scrollbar-width:none] md:order-none md:w-auto">
       {items.map((item) => {
-        const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const active = item.href === current;
         return (
           <Link
             key={item.href}

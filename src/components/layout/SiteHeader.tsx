@@ -17,7 +17,9 @@ export async function SiteHeader() {
 
   const items: NavItem[] = [];
   if (user) {
-    if (isAdminRole(user.roles)) items.push({ href: "/admin", label: "nav.overview" });
+    if (isAdminRole(user.roles)) {
+      items.push({ href: "/admin", label: "nav.overview" }, { href: "/admin/content", label: "nav.content" });
+    }
     if (user.roles.includes("teacher")) items.push({ href: "/teacher", label: "nav.teacherHome" });
     if (user.roles.includes("super_admin")) items.push({ href: "/super/staff", label: "nav.staff" });
     if (user.roles.length === 0) items.push({ href: "/me", label: "nav.myCourses" });

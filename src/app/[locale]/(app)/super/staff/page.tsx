@@ -9,7 +9,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { getCurrentUser } from "@/lib/auth/session";
 import { homePath, isStaffRole, primaryRole, type StaffRole } from "@/lib/auth/roles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { AddStaffForm, RoleToggles } from "./StaffControls";
+import { localized } from "@/lib/content/text";
+import { AddStaffForm, RoleToggles, TeachesToggles } from "./StaffControls";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -19,8 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 type StaffRow = { id: string; name: string; email: string; roles: StaffRole[] };
 
-// Staff and roles (super admin only). Phase 5 adds which courses each
-// teacher teaches.
+// Staff and roles, and which courses each teacher teaches (super admin only).
 export default async function StaffPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -42,6 +42,19 @@ export default async function StaffPage({ params }: { params: Promise<{ locale: 
     ? await supabase.from("profiles").select("id, full_name, email").in("id", ids)
     : { data: [] };
 
+  const [{ data: courseRows }, { data: teachingRows }] = await Promise.all([
+    supabase.from("courses").select("id, title_am, title_en").order("position").order("created_at"),
+    supabase.from("course_teachers").select("course_id, user_id"),
+  ]);
+  const courses = ((courseRows ?? []) as { id: string; title_am: string; title_en: string }[]).map((c) => ({
+    id: c.id,
+    title: localized(locale, c.title_am, c.title_en),
+  }));
+  const teaching = new Map<string, string[]>();
+  for (const row of (teachingRows ?? []) as { course_id: string; user_id: string }[]) {
+    teaching.set(row.user_id, [...(teaching.get(row.user_id) ?? []), row.course_id]);
+  }
+
   const staff: StaffRow[] = ((profileRows ?? []) as { id: string; full_name: string; email: string | null }[])
     .map((p) => ({ id: p.id, name: p.full_name || p.email || "", email: p.email ?? "", roles: byUser.get(p.id) ?? [] }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -58,11 +71,12 @@ export default async function StaffPage({ params }: { params: Promise<{ locale: 
           <EmptyState>{t("super.noStaff")}</EmptyState>
         ) : (
           <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
-            <table className="w-full min-w-[560px] border-collapse text-[0.88rem]">
+            <table className="w-full min-w-[720px] border-collapse text-[0.88rem]">
               <thead>
                 <tr className="bg-[#fcfaf6] text-left text-[0.74rem] tracking-[0.04em] text-muted uppercase">
                   <th className="border-b border-line px-3.5 py-[11px] font-semibold">{t("common.name")}</th>
                   <th className="border-b border-line px-3.5 py-[11px] font-semibold">{t("super.rolesCol")}</th>
+                  <th className="border-b border-line px-3.5 py-[11px] font-semibold">{t("super.teachesCol")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,6 +105,13 @@ export default async function StaffPage({ params }: { params: Promise<{ locale: 
                         </div>
                       ) : (
                         <RoleToggles userId={person.id} roles={person.roles} />
+                      )}
+                    </td>
+                    <td className="px-3.5 py-[11px] align-middle">
+                      {person.roles.includes("teacher") ? (
+                        <TeachesToggles userId={person.id} courses={courses} teaching={teaching.get(person.id) ?? []} />
+                      ) : (
+                        <span className="text-muted">–</span>
                       )}
                     </td>
                   </tr>
