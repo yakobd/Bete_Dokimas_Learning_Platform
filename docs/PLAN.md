@@ -183,21 +183,21 @@ Full list in CLAUDE.md. The most important:
 
 **Goal:** admins can build complete courses, and visitors can browse what exists.
 
-**Decision before this phase:** video hosting (unlisted YouTube or a private host). See open question 5.
+**Decision before this phase:** settled, unlisted YouTube (decision 17).
 
 **Claude's steps**
-1. **Migration `0002_content.sql`:**
+1. ✅ **Migration `0002_content.sql`:**
    - Public outline tables: `course_types`, `instructors` (nullable user link), `courses` (slug, sequential flag, published, cover image), `phases` and `lessons`.
    - Gated tables: `lesson_content` (video ID, bilingual notes), `lesson_files`, `exercises`, `exercise_keys` (staff only) and `assignments`.
    - `course_teachers`.
    - Position columns for ordering, and publish flags.
    - Audit rows for publishing and content changes.
    - `teaches(course_id)` and a first version of `has_access()` that allows staff only, until Phase 3.
-2. **Storage buckets:**
+2. ✅ **Storage buckets:**
    - `public-media`: covers and instructor photos.
    - `lesson-files`: private.
    - Each with size and file-type limits and its own policies.
-3. **Verify script 2.**
+3. ✅ **Verify script 2.**
    - Anon sees only published outlines.
    - Nobody outside staff reads `lesson_content`.
    - Teachers read only their own courses and cannot edit them.
@@ -431,7 +431,7 @@ Full list in CLAUDE.md. The most important:
 | 2 | ~~One project or two~~ | | **Settled:** one project until launch. |
 | 3 | ~~Google Play account type~~ | | **Settled:** organization account; Bete Dokimas is a registered business (decision 15). |
 | 4 | ~~Git~~ | | **Settled:** commit on `main`, push at the end of each phase after your OK. |
-| 5 | **Video hosting:** unlisted YouTube, or a private host with signed links? Approved students can always copy an unlisted YouTube link and share it. | Before Phase 2 | Unlisted YouTube for launch; we can move later because only the video ID column would change. |
+| 5 | ~~Video hosting~~ | | **Settled:** unlisted YouTube (decision 17). |
 | 6 | Can admins also review assignments and answer questions? (The prototype allows it.) | Phase 5 | Yes |
 | 7 | After "Check answers", should students see the correct options? | Phase 4 | Yes, after they submit an attempt. Answers come from the server only after the attempt is recorded. |
 | 8 | Android package name, for example `com.betedokimas.learn`. | Phase 9 | `com.betedokimas.learn`. It cannot be changed after publishing. |

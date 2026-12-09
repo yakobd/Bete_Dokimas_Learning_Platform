@@ -54,9 +54,10 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
     - `is_admin()` is true for admins and super admins.
     - People can change only their own name, phone and language. The couple link and email change only through the database functions.
 
+17. **Video hosting: unlisted YouTube** (2026-12-09, before Phase 2). Free, fast on Ethiopian networks, works on every phone, and progress is read from the YouTube player. The video ID is stored only in the gated `lesson_content` table. Known weakness: an approved student can copy and share the link. Switching to a private host later changes only that column and the player.
+
 ## Open
 
-- Video hosting (unlisted YouTube or a private host): before Phase 2.
 - Can admins review assignments and answer questions: Phase 5.
 - Do students see the correct options after "Check answers": Phase 4.
 - Android package name: Phase 9.
