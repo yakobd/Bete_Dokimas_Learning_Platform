@@ -154,15 +154,15 @@ Full list in CLAUDE.md. The most important:
    - admins cannot change roles;
    - a used invite code fails;
    - a third person cannot join a couple.
-3. **Auth pages in both languages.**
+3. ✅ **Auth pages in both languages.**
    - Register (name, email, phone, password, optional partner code), "check your email", confirmation callback, log in and log out.
    - Forgot and reset password, using the couples repo's scanner-safe pattern: the reset code is used only when a person presses the button.
 4. ✅ **Bilingual email templates** (Amharic first) for confirm and reset, ready for you to paste into Supabase.
-5. **Role areas and guards.**
+5. ✅ **Role areas and guards.**
    - `/me` for students, `/teacher`, `/admin` and `/super`, each checked on the server.
    - Navigation for each role, as in the prototype.
-6. **Couple card on `/me`.** Show and share the invite code, join with a code, and show the partner.
-7. **Basic staff management on `/super/staff`.**
+6. ✅ **Couple card on `/me`.** Show and share the invite code, join with a code, and show the partner.
+7. ✅ **Basic staff management on `/super/staff`.**
    - Invite a staff member by email (server-side), and set or remove roles.
    - Phase 5 completes this page.
 8. ✅ **Bootstrap script** that makes your own account the first super admin.
