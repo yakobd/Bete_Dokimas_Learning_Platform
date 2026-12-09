@@ -31,10 +31,10 @@ Secrets (Supabase service-role key, Resend API key, database password, Android s
 
 1. **Start:** Claude posts the guide for your tasks in this phase, and you do the ones needed first.
 2. **Build:** Claude works through the steps, committing locally after each one.
-3. **Check:** Claude runs the build, lint, unit tests and phone-width screenshots. You run the SQL and its verify script, and paste the PASS/FAIL list.
-4. **Phone test:** Claude starts the dev server so it is reachable on your home network. You open the address Claude gives (for example `http://192.168.1.20:3000`) on your phone, on the same Wi-Fi.
-5. **Report:** Claude writes `docs/stage-reports/phase-N.md`: what changed, what was tested, what was not tested, and what to check on your phone.
-6. **Your OK:** Claude pushes to GitHub (`main`).
+3. ✅ **Check:** Claude runs the build, lint, unit tests and phone-width screenshots. You run the SQL and its verify script, and paste the PASS/FAIL list.
+4. ✅ **Phone test:** Claude starts the dev server so it is reachable on your home network. You open the address Claude gives (for example `http://192.168.1.20:3000`) on your phone, on the same Wi-Fi.
+5. ✅ **Report:** Claude writes `docs/stage-reports/phase-N.md`: what changed, what was tested, what was not tested, and what to check on your phone.
+6. ✅ **Your OK:** Claude pushes to GitHub (`main`).
 
 ### Git
 
@@ -98,29 +98,29 @@ Full list in CLAUDE.md. The most important:
 **Claude's steps**
 1. ✅ **Project docs:** `CLAUDE.md`, `docs/decisions.md`, the prototype moved to `docs/prototype/`, and the brief updated.
 2. ✅ **Git:** repository, `.gitignore`, `.gitattributes`, the GitHub remote, and the first commit.
-3. **Scaffold.**
+3. ✅ **Scaffold.**
    - Next.js at the current stable version that also runs on Node 20 (the VPS), with TypeScript strict, Tailwind, ESLint, a `src/` folder and the `@/*` import alias.
    - Exact versions pinned in package.json, plus `engines` for Node 20.
-4. **Languages.**
+4. ✅ **Languages.**
    - next-intl with locales `am` (default) and `en`, `localePrefix: "always"` as in your other repos.
    - Message files started from the prototype's I18N table, plus a language switcher.
    - Auth callback and reset-password routes sit outside the locale prefix, a lesson from the couples repo.
-5. **Design system.**
+5. ✅ **Design system.**
    - Brand colour tokens (navy and gold scales from the couples repo, plus ivory, cream, charcoal, blush and lavender).
    - Poppins and Noto Sans Ethiopic through `next/font`.
    - Base components: Button, Card, Badge, Input, Tabs, Kaba band, Vine ornament, Header, Footer, empty state and toast.
-6. **Utilities, each with unit tests.**
+6. ✅ **Utilities, each with unit tests.**
    - Ethiopian calendar: the prototype's `toEth`, cross-checked against the couples repo's converter and known dates (New Year 11 or 12 September, Pagume 6, year boundaries), converted in Africa/Addis_Ababa time.
    - Bilingual date formatting.
    - YouTube link-to-ID parsing.
-7. **Supabase wiring.**
+7. ✅ **Supabase wiring.**
    - Browser, server and middleware clients in the couples-repo style: `getUser()`, `detectSessionInUrl: false`, clear errors when environment variables are missing.
    - A server-only service-role module and `.env.example`.
-8. **Logo and icons.** Favicon, Apple icon and a basic manifest, made only from the logo files you have confirmed.
-9. **Tooling.**
+8. ✅ **Logo and icons.** Favicon, Apple icon and a basic manifest, made only from the logo files you have confirmed.
+9. ✅ **Tooling.**
    - Vitest, plus a Playwright script that screenshots pages at 360, 390 and 1280 px.
    - npm scripts: `test`, `typecheck`, `lint`, `shots`, and `dev:phone`, which makes the dev server reachable from your phone on the same Wi-Fi.
-10. **Placeholder landing page.** The prototype's hero with "coming soon" in both languages, set to noindex.
+10. ✅ **Placeholder landing page.** The prototype's hero with "coming soon" in both languages, set to noindex.
 
 **Your tasks** (the full guide was given on 3 December)
 - A. Create the Supabase project (new free organization), and put the URL and keys into `.env.local`.
@@ -154,18 +154,18 @@ Full list in CLAUDE.md. The most important:
    - admins cannot change roles;
    - a used invite code fails;
    - a third person cannot join a couple.
-3. **Auth pages in both languages.**
+3. ✅ **Auth pages in both languages.**
    - Register (name, email, phone, password, optional partner code), "check your email", confirmation callback, log in and log out.
    - Forgot and reset password, using the couples repo's scanner-safe pattern: the reset code is used only when a person presses the button.
-4. **Bilingual email templates** (Amharic first) for confirm and reset, ready for you to paste into Supabase.
-5. **Role areas and guards.**
+4. ✅ **Bilingual email templates** (Amharic first) for confirm and reset, ready for you to paste into Supabase.
+5. ✅ **Role areas and guards.**
    - `/me` for students, `/teacher`, `/admin` and `/super`, each checked on the server.
    - Navigation for each role, as in the prototype.
-6. **Couple card on `/me`.** Show and share the invite code, join with a code, and show the partner.
-7. **Basic staff management on `/super/staff`.**
+6. ✅ **Couple card on `/me`.** Show and share the invite code, join with a code, and show the partner.
+7. ✅ **Basic staff management on `/super/staff`.**
    - Invite a staff member by email (server-side), and set or remove roles.
    - Phase 5 completes this page.
-8. **Bootstrap script** that makes your own account the first super admin.
+8. ✅ **Bootstrap script** that makes your own account the first super admin.
 
 **Your tasks**
 - In Supabase Auth:
@@ -197,18 +197,18 @@ Full list in CLAUDE.md. The most important:
    - `public-media`: covers and instructor photos.
    - `lesson-files`: private.
    - Each with size and file-type limits and its own policies.
-3. **Verify script 2.**
+3. ✅ **Verify script 2.**
    - Anon sees only published outlines.
    - Nobody outside staff reads `lesson_content`.
    - Teachers read only their own courses and cannot edit them.
    - Only admins write.
    - Nobody but staff reads `exercise_keys`.
-4. **Content studio** (`/admin/content`):
+4. ✅ **Content studio** (`/admin/content`):
    - The tree course type → instructor's course → phase → lesson, with bilingual forms, reordering and publish toggles.
    - YouTube link check, with the duration read automatically from the player.
-5. **Editors** for exercises (multiple choice), assignment prompts, attachments, and instructor profiles with photos.
-6. **Public pages, as in the prototype:** course types, instructor cards, and course preview with outline titles only (locked icons).
-7. **Development seed:** sample content, clearly marked and easy to delete.
+5. ✅ **Editors** for exercises (multiple choice), assignment prompts, attachments, and instructor profiles with photos.
+6. ✅ **Public pages, as in the prototype:** course types, instructor cards, and course preview with outline titles only (locked icons).
+7. ✅ **Development seed:** sample content, clearly marked and easy to delete.
 
 **Your tasks**
 - Run `0002` and its verify script.
@@ -231,12 +231,12 @@ Full list in CLAUDE.md. The most important:
    - Revoking takes effect immediately.
    - Audit rows for every decision.
 2. **The course request** is added to the register form and the preview page, with the prototype's CTA states: guest, not requested, pending, approved, rejected, revoked.
-3. **Student dashboard:** the pending timeline, and the list of other courses that can be requested.
-4. **Admin queue** (`/admin/requests`):
+3. ✅ **Student dashboard:** the pending timeline, and the list of other courses that can be requested.
+4. ✅ **Admin queue** (`/admin/requests`):
    - Requests grouped by couple, with approve both, approve one partner, and reject.
    - A history of decisions, with revoke and re-approve.
-5. **Approval email** in both languages through the Resend API, sent from the server.
-6. **Verify script 3.** Students cannot approve themselves, cannot read gated content while pending, rejected, revoked or expired, and can read it once approved.
+5. ✅ **Approval email** in both languages through the Resend API, sent from the server.
+6. ✅ **Verify script 3.** Students cannot approve themselves, cannot read gated content while pending, rejected, revoked or expired, and can read it once approved.
 
 **Your tasks**
 - Create a Resend API key and add it to `.env.local` (guide provided; it goes on the VPS in Phase 7).
@@ -260,17 +260,17 @@ Full list in CLAUDE.md. The most important:
    - `complete_lesson()`, which checks the requirements on the server.
    - Sequential lessons are locked in the database: a lesson's content can be read only after the previous lesson is complete.
 2. **Dashboard:** approved courses with progress rings, the next lesson, and the couple's progress side by side.
-3. **Course outline page**, with done, current and locked states.
-4. **Lesson page.**
+3. ✅ **Course outline page**, with done, current and locked states.
+4. ✅ **Lesson page.**
    - YouTube IFrame API player. Progress is reported every 10 seconds and on pause, end and tab switch.
    - The requirements bar; tabs for Notes, Exercises, Assignment, Questions and My notes; and the outline sidebar.
-5. **Lesson tabs.**
+5. ✅ **Lesson tabs.**
    - Exercises, graded on the server.
    - Assignment submit and resubmit, with an optional file.
    - Questions, visible to the student, their partner, the teacher and admins.
    - My notes, saved automatically and private.
-6. **Completion:** a "Complete lesson" button, the next lesson, and a celebration when the course is finished.
-7. **Verify script 4.** Covers:
+6. ✅ **Completion:** a "Complete lesson" button, the next lesson, and a celebration when the course is finished.
+7. ✅ **Verify script 4.** Covers:
    - progress cannot go backwards or jump ahead;
    - answer keys are never readable;
    - a locked lesson's content is denied;
@@ -293,11 +293,11 @@ Full list in CLAUDE.md. The most important:
 **Claude's steps**
 1. **Teacher dashboard:** a scope banner, a progress table, an assignment review queue (accept or ask for revision, with feedback), and questions with replies.
 2. **Feedback email** to the student when an assignment is reviewed.
-3. **Admin pages:** the overview tiles, and student progress with a course filter. Admin review and reply rights depend on open question 6.
-4. **Super admin pages, completed.**
+3. ✅ **Admin pages:** the overview tiles, and student progress with a course filter. Admin review and reply rights depend on open question 6.
+4. ✅ **Super admin pages, completed.**
    - Staff and roles: invite, assign teachers to courses, deactivate.
    - The audit log, with filters.
-5. **Verify script 5.**
+5. ✅ **Verify script 5.**
    - Teacher A cannot see teacher B's students, submissions or questions.
    - Admins cannot change roles.
    - Nobody changes their own role.
@@ -320,11 +320,11 @@ Full list in CLAUDE.md. The most important:
 2. **SEO:**
    - Metadata and hreflang for both languages, a sitemap and robots.txt. The noindex is removed only when we go live in Phase 7.
    - Share images for each course, with Amharic text rendered correctly.
-3. **Privacy policy and terms pages.** Play Store needs these because we store emails and phone numbers.
-4. **Quality pass:**
+3. ✅ **Privacy policy and terms pages.** Play Store needs these because we store emails and phone numbers.
+4. ✅ **Quality pass:**
    - Accessibility checks, and a Lighthouse mobile run on the production build.
    - Amharic typography review, plus loading, empty and error states, and the 404 page.
-5. **`docs/REGRESSION_TEST_PLAN.md`:** a click-through checklist for every role, in the same style as the couples repo.
+5. ✅ **`docs/REGRESSION_TEST_PLAN.md`:** a click-through checklist for every role, in the same style as the couples repo.
 
 **Your tasks** Review the texts, ideally with the teachers, and approve the privacy policy content.
 
@@ -341,11 +341,11 @@ Full list in CLAUDE.md. The most important:
 2. **Deploy kit:**
    - `docs/DEPLOY.md`, a PM2 ecosystem file and an Nginx server block.
    - A `deploy.sh` that pulls, runs `npm ci`, builds and restarts PM2.
-3. **Production settings checklist.**
+3. ✅ **Production settings checklist.**
    - Supabase Auth Site URL and redirect URLs switch to learn.betedokimas.com.
    - Email links, share-image URLs and the sitemap use the live domain.
    - The noindex comes off.
-4. **Smoke test after the deploy:** every role's main path, emails, uploads and video, on a phone over mobile data.
+4. ✅ **Smoke test after the deploy:** every role's main path, emails, uploads and video, on a phone over mobile data.
 
 **Your tasks** (exact commands provided)
 - In Cloudflare, add an `A` record for `learn` pointing to the VPS, proxied.
@@ -368,10 +368,10 @@ Full list in CLAUDE.md. The most important:
 2. **Service worker:**
    - Caches the app shell and an offline page.
    - Never caches private lesson data or video IDs.
-3. **Install experience:**
+3. ✅ **Install experience:**
    - An install prompt on Android.
    - An illustrated "Add to Home Screen" guide for iPhone, in both languages.
-4. **Installability checks** on the live site, and a test that an installed app still logs in and plays video.
+4. ✅ **Installability checks** on the live site, and a test that an installed app still logs in and plays video.
 
 **Your tasks** Deploy (with `deploy.sh`), then install the app on an Android phone and an iPhone and report what you see.
 
@@ -386,8 +386,8 @@ Full list in CLAUDE.md. The most important:
 **Claude's steps**
 1. **Generate the Android project with Bubblewrap:** package name, for example `com.betedokimas.learn` (to confirm), plus the icons and splash screen.
 2. **Digital Asset Links:** `/.well-known/assetlinks.json` with the Play signing certificate fingerprint, so the app opens without a browser bar.
-3. **Store assets:** phone screenshots in both languages (made with Playwright), a feature graphic, the 512 px icon, and the short and long descriptions in Amharic and English.
-4. **Guides for the Play Console forms:** data safety, content rating, target audience and app access. Reviewers need a test account, which Claude prepares.
+3. ✅ **Store assets:** phone screenshots in both languages (made with Playwright), a feature graphic, the 512 px icon, and the short and long descriptions in Amharic and English.
+4. ✅ **Guides for the Play Console forms:** data safety, content rating, target audience and app access. Reviewers need a test account, which Claude prepares.
 
 **Your tasks**
 - Play Console account ($25 one-time) and identity verification. Start this early, ideally during Phases 1 to 3.
@@ -411,8 +411,8 @@ Full list in CLAUDE.md. The most important:
    - Resend sending limits.
    - PM2 restart-on-boot, log rotation, and an uptime check.
    - Timing for the Node 22 upgrade.
-3. **Runbook** (`docs/RUNBOOK.md`): deploy, roll back, add a course, approve students, add a teacher, restore from backup.
-4. **Support during content loading** with the teachers. Fix anything found.
+3. ✅ **Runbook** (`docs/RUNBOOK.md`): deploy, roll back, add a course, approve students, add a teacher, restore from backup.
+4. ✅ **Support during content loading** with the teachers. Fix anything found.
 
 **Your tasks**
 - Create real staff accounts and load the first real course with the team.
