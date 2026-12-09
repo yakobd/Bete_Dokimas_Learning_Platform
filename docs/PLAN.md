@@ -207,8 +207,8 @@ Full list in CLAUDE.md. The most important:
    - The tree course type → instructor's course → phase → lesson, with bilingual forms, reordering and publish toggles.
    - YouTube link check, with the duration read automatically from the player.
 5. ✅ **Editors** for exercises (multiple choice), assignment prompts, attachments, and instructor profiles with photos.
-6. **Public pages, as in the prototype:** course types, instructor cards, and course preview with outline titles only (locked icons).
-7. **Development seed:** sample content, clearly marked and easy to delete.
+6. ✅ **Public pages, as in the prototype:** course types, instructor cards, and course preview with outline titles only (locked icons).
+7. ✅ **Development seed:** sample content, clearly marked and easy to delete.
 
 **Your tasks**
 - Run `0002` and its verify script.

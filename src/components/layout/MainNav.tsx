@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
-  href: "/" | "/me" | "/teacher" | "/admin" | "/admin/content" | "/super/staff";
-  label: "nav.home" | "nav.myCourses" | "nav.teacherHome" | "nav.overview" | "nav.content" | "nav.staff";
+  href: "/" | "/courses" | "/me" | "/teacher" | "/admin" | "/admin/content" | "/super/staff";
+  label: "nav.home" | "nav.courses" | "nav.myCourses" | "nav.teacherHome" | "nav.overview" | "nav.content" | "nav.staff";
 };
 
 // The pill navigation from the prototype. On phones it becomes its own

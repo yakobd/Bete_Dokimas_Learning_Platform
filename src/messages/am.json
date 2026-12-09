@@ -123,7 +123,14 @@
     "viewCourse": "ኮርሱን ይመልከቱ",
     "staffPreview": "የሠራተኛ ቅድመ እይታ",
     "requested": "የተጠየቀው",
-    "doneOf": "ከ{total} ትምህርቶች {done} ተጠናቀዋል"
+    "doneOf": "ከ{total} ትምህርቶች {done} ተጠናቀዋል",
+    "durHM": "{h} ሰዓት {m} ደቂቃ",
+    "durM": "{m} ደቂቃ",
+    "draftBanner": "ረቂቅ፦ ይህን ገጽ የሚያዩት ሠራተኞች ብቻ ናቸው።",
+    "requestSoon": "የፈቃድ ጥያቄ በቅርቡ ይጀምራል።",
+    "noTypes": "ኮርሶች በቅርቡ እዚህ ይታያሉ።",
+    "noCourses": "እዚህ ገና ኮርስ የለም።",
+    "lockedNote": "ቪዲዮዎቹ፣ ማስታወሻዎቹ እና መልመጃዎቹ የሚከፈቱት ፈቃድዎ ሲፀድቅ ብቻ ነው።"
   },
   "status": {
     "st_pending": "ፈቃድ በመጠባበቅ ላይ",

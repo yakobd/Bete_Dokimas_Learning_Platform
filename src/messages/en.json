@@ -123,7 +123,14 @@
     "viewCourse": "View course",
     "staffPreview": "Staff preview",
     "requested": "Requested",
-    "doneOf": "{done} of {total} lessons done"
+    "doneOf": "{done} of {total} lessons done",
+    "durHM": "{h} h {m} min",
+    "durM": "{m} min",
+    "draftBanner": "Draft: only staff can see this page.",
+    "requestSoon": "Access requests open soon.",
+    "noTypes": "Courses will appear here soon.",
+    "noCourses": "No courses here yet.",
+    "lockedNote": "Videos, notes and exercises open only once your access is approved."
   },
   "status": {
     "st_pending": "Awaiting approval",

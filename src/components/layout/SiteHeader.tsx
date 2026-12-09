@@ -23,6 +23,10 @@ export async function SiteHeader() {
     if (user.roles.includes("teacher")) items.push({ href: "/teacher", label: "nav.teacherHome" });
     if (user.roles.includes("super_admin")) items.push({ href: "/super/staff", label: "nav.staff" });
     if (user.roles.length === 0) items.push({ href: "/me", label: "nav.myCourses" });
+    // As in the prototype: students and teachers also get the catalogue.
+    if (!isAdminRole(user.roles)) items.push({ href: "/courses", label: "nav.courses" });
+  } else {
+    items.push({ href: "/", label: "nav.home" }, { href: "/courses", label: "nav.courses" });
   }
 
   const role = user ? primaryRole(user.roles) : "student";
