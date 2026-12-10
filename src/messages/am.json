@@ -257,7 +257,19 @@
     "qVis": "ጥያቄዎ የሚታየው ለእርስዎ፣ ለእጮኛዎ እና ለመምህሩ ብቻ ነው።",
     "noQ": "እስካሁን ጥያቄ የለም።",
     "myNotesPh": "ለራስዎ ማስታወሻ ይያዙ…",
-    "myNotesHint": "በራሱ ይቀመጣል። ከእርስዎ በቀር ማንም አያየውም።"
+    "myNotesHint": "በራሱ ይቀመጣል። ከእርስዎ በቀር ማንም አያየውም።",
+    "speedNote": "እድገትዎ እንዲቆጠር ቪዲዮው በመደበኛ ፍጥነት ይጫወታል።",
+    "videoProblem": "ቪዲዮው አሁን ሊጫወት አልቻለም። ቆይተው ይሞክሩ ወይም ቤተ ዶኪማስን ያነጋግሩ።",
+    "noVideo": "ይህ ትምህርት ቪዲዮ የለውም።",
+    "courseDoneTitle": "እንኳን ደስ አለዎት!",
+    "courseDoneD": "የዚህን ኮርስ ትምህርቶች በሙሉ አጠናቀዋል።",
+    "saving": "በማስቀመጥ ላይ…",
+    "saved": "ተቀምጧል",
+    "correctAnswer": "ትክክለኛው መልስ",
+    "errFileType": "PDF፣ JPG፣ PNG፣ WebP ወይም Word (.docx) ፋይል ይጠቀሙ።",
+    "errFileSize": "ፋይሉ ከ10 MB በላይ ነው።",
+    "removeFile": "ፋይሉን አስወግድ",
+    "watchedPct": "{pct}% ታይቷል"
   },
   "admin": {
     "adminTitle": "የአስተዳዳሪ ገጽ",

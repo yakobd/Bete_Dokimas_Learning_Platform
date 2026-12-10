@@ -7,7 +7,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
+import { ProgressRing } from "@/components/learning/Progress";
 import { getMyAccess, getPublishedCourses, type PublishedCourse } from "@/lib/access/access";
+import type { DashboardCourse } from "@/lib/learning/data";
 import type { MyAccess } from "@/lib/access/status";
 import { localized } from "@/lib/content/text";
 import { formatDate, type AppLocale } from "@/lib/formatDate";
@@ -22,11 +24,14 @@ export async function MyCourses({
   userId,
   hasPartner,
   canRequest,
+  learning,
   locale,
 }: {
   userId: string;
   hasPartner: boolean;
   canRequest: boolean;
+  /** Approved courses with progress (from the page). */
+  learning: DashboardCourse[];
   locale: string;
 }) {
   const [t, access, courses] = await Promise.all([getTranslations(), getMyAccess(userId), getPublishedCourses()]);
@@ -36,7 +41,6 @@ export async function MyCourses({
       const row = access.get(course.id);
       return row && status.includes(row.status) ? [{ course, row }] : [];
     });
-  const approved = withStatus(["approved"]);
   const pending = withStatus(["pending"]);
   const closed = withStatus(["rejected", "revoked"]);
   const rest = courses.filter((course) => !access.has(course.id));
@@ -47,17 +51,38 @@ export async function MyCourses({
   return (
     <>
       <h2>{t("nav.myCourses")}</h2>
-      {approved.length > 0 ? (
-        approved.map(({ course }) => (
-          <Card key={course.id} className="mb-3.5">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="m-0 min-w-0 break-words">{localized(locale, course.title_am, course.title_en)}</h3>
-              <StatusBadge status="approved" />
+      {learning.length > 0 ? (
+        learning.map((item) => (
+          <Card key={item.course.id} className="mb-3.5">
+            <div className="flex items-center gap-4">
+              <ProgressRing percent={item.percent} size={72} />
+              <div className="min-w-0">
+                <h3 className="m-0 break-words">{localized(locale, item.course.title_am, item.course.title_en)}</h3>
+                <div className="text-[0.85rem] text-muted">
+                  {item.course.instructor
+                    ? `${localized(locale, item.course.instructor.name_am, item.course.instructor.name_en)} · `
+                    : ""}
+                  {t("course.doneOf", { done: item.done, total: item.total })}
+                </div>
+                {item.next ? (
+                  <div className="mt-1.5 break-words text-[0.88rem]">
+                    <b>{t("dashboard.nextUp")}:</b> {localized(locale, item.next.title_am, item.next.title_en)}
+                  </div>
+                ) : item.total > 0 ? (
+                  <Badge tone="ok" className="mt-1.5">
+                    {t("dashboard.allDone")}
+                  </Badge>
+                ) : null}
+              </div>
             </div>
-            <div className="text-[0.88rem] text-muted">{subtitle(course)}</div>
-            <div className="mt-3">
-              <ButtonLink href={`/courses/${course.slug}`} variant="gold" size="sm">
-                {t("course.viewCourse")}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {item.next ? (
+                <ButtonLink href={`/lessons/${item.next.id}`} variant="gold" size="sm">
+                  {t(item.started ? "course.continue" : "course.start")}
+                </ButtonLink>
+              ) : null}
+              <ButtonLink href={`/learn/${item.course.slug}`} variant="ghost" size="sm">
+                {t("course.outline")}
               </ButtonLink>
             </div>
           </Card>

@@ -4,6 +4,10 @@ import type { Locale } from "@/i18n/routing";
 import { AccessDenied } from "@/components/layout/AccessDenied";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ProgressBar } from "@/components/learning/Progress";
+import { getMyAccess } from "@/lib/access/access";
+import { localized } from "@/lib/content/text";
+import { getDashboardCourses } from "@/lib/learning/data";
 import { CoupleCard } from "./CoupleCard";
 import { MyCourses } from "./MyCourses";
 
@@ -27,15 +31,23 @@ export default async function MyPage({ params }: { params: Promise<{ locale: str
   type CoupleRow = { id: string; invite_code: string | null; wedding_date: string | null };
   let couple: CoupleRow | null = null;
   let partnerName: string | null = null;
+  let partnerId: string | null = null;
   if (user.coupleId) {
     const supabase = await createSupabaseServerClient();
     const [coupleResult, partnerResult] = await Promise.all([
       supabase.from("couples").select("id, invite_code, wedding_date").eq("id", user.coupleId).maybeSingle(),
-      supabase.from("profiles").select("full_name").eq("couple_id", user.coupleId).neq("id", user.id).maybeSingle(),
+      supabase.from("profiles").select("id, full_name").eq("couple_id", user.coupleId).neq("id", user.id).maybeSingle(),
     ]);
     couple = coupleResult.data as CoupleRow | null;
-    partnerName = (partnerResult.data as { full_name: string } | null)?.full_name || null;
+    const partner = partnerResult.data as { id: string; full_name: string } | null;
+    partnerName = partner?.full_name || null;
+    partnerId = partner?.id ?? null;
   }
+
+  // Approved courses with this person's progress, and the partner's beside it.
+  const access = await getMyAccess(user.id);
+  const approvedIds = [...access.values()].filter((a) => a.status === "approved").map((a) => a.courseId);
+  const learning = await getDashboardCourses(approvedIds, user.id, partnerId);
 
   const firstName = user.fullName.split(" ")[0] || user.email;
 
@@ -52,7 +64,13 @@ export default async function MyPage({ params }: { params: Promise<{ locale: str
       <section className="py-[26px]">
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-[26px] px-[18px] lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            <MyCourses userId={user.id} hasPartner={Boolean(user.coupleId)} canRequest={user.roles.length === 0} locale={locale} />
+            <MyCourses
+              userId={user.id}
+              hasPartner={Boolean(user.coupleId)}
+              canRequest={user.roles.length === 0}
+              learning={learning}
+              locale={locale}
+            />
           </div>
           <aside>
             <CoupleCard
@@ -61,7 +79,30 @@ export default async function MyPage({ params }: { params: Promise<{ locale: str
               coupleId={couple?.id ?? null}
               inviteCode={couple?.invite_code ?? null}
               weddingDate={couple?.wedding_date ?? null}
-            />
+            >
+              {partnerName && learning.length > 0 ? (
+                <div className="mb-3">
+                  <h4 className="mt-1 mb-1 text-[0.88rem]">{t("dashboard.partnerProgress")}</h4>
+                  {learning.map((item) => (
+                    <div key={item.course.id} className="mt-2.5">
+                      <div className="break-words text-[0.85rem] text-muted">
+                        {localized(locale, item.course.title_am, item.course.title_en)}
+                      </div>
+                      {[
+                        { who: t("common.you"), percent: item.percent },
+                        { who: partnerName.split(" ")[0], percent: item.partnerPercent ?? 0 },
+                      ].map((line) => (
+                        <div key={line.who} className="mt-1 flex items-center gap-2 text-[0.82rem]">
+                          <span className="w-[72px] flex-none truncate">{line.who}</span>
+                          <ProgressBar percent={line.percent} />
+                          <span className="w-[36px] flex-none text-right">{line.percent}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </CoupleCard>
           </aside>
         </div>
       </section>

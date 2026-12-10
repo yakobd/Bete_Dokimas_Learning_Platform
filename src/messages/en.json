@@ -257,7 +257,19 @@
     "qVis": "Your question is visible only to you, your partner and the teacher.",
     "noQ": "No questions yet.",
     "myNotesPh": "Keep your own notes…",
-    "myNotesHint": "Saved automatically. Only you can see it."
+    "myNotesHint": "Saved automatically. Only you can see it.",
+    "speedNote": "The video plays at normal speed so that your progress counts.",
+    "videoProblem": "The video cannot play right now. Please try again later or contact Bete Dokimas.",
+    "noVideo": "This lesson has no video.",
+    "courseDoneTitle": "Congratulations!",
+    "courseDoneD": "You have completed every lesson of this course.",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "correctAnswer": "Correct answer",
+    "errFileType": "Use a PDF, JPG, PNG, WebP or Word (.docx) file.",
+    "errFileSize": "The file is larger than 10 MB.",
+    "removeFile": "Remove file",
+    "watchedPct": "{pct}% watched"
   },
   "admin": {
     "adminTitle": "Admin overview",

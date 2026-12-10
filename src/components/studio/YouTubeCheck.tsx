@@ -2,52 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-
-// The parts of the YouTube IFrame Player API used here.
-type YTPlayer = { getDuration(): number; destroy(): void };
-type YTEvent = { target: YTPlayer; data?: number };
-type YTNamespace = {
-  Player: new (
-    element: HTMLElement,
-    options: {
-      videoId: string;
-      host?: string;
-      playerVars?: Record<string, number | string>;
-      events?: { onReady?: (event: YTEvent) => void; onError?: (event: YTEvent) => void };
-    },
-  ) => YTPlayer;
-};
-
-declare global {
-  interface Window {
-    YT?: YTNamespace;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-let apiPromise: Promise<YTNamespace> | null = null;
-
-function loadYouTubeApi(): Promise<YTNamespace> {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (!apiPromise) {
-    apiPromise = new Promise((resolve, reject) => {
-      const previous = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        previous?.();
-        if (window.YT) resolve(window.YT);
-      };
-      const script = document.createElement("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      script.async = true;
-      script.onerror = () => {
-        apiPromise = null;
-        reject(new Error("youtube_api"));
-      };
-      document.head.appendChild(script);
-    });
-  }
-  return apiPromise;
-}
+import { loadYouTubeApi, youTubeProblem, type YTPlayer } from "@/lib/youtubeApi";
 
 export type YouTubeProblem = "notFound" | "notEmbeddable" | "offline";
 
@@ -103,7 +58,7 @@ export function YouTubeCheck({
             },
             onError: (event) => {
               if (cancelled) return;
-              setProblem(event.data === 101 || event.data === 150 ? "notEmbeddable" : "notFound");
+              setProblem(youTubeProblem(event.data));
             },
           },
         });

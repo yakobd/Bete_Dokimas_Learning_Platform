@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
@@ -20,12 +20,14 @@ export type CoupleCardProps = {
   coupleId: string | null;
   inviteCode: string | null;
   weddingDate: string | null;
+  /** Both partners' progress, rendered on the server (only when linked). */
+  children?: ReactNode;
 };
 
 // The couple card from the prototype. Linking happens only through the
 // database functions create_invite_code() and join_couple(), which enforce
 // the rules (two members at most, single-use codes).
-export function CoupleCard({ myName, partnerName, coupleId, inviteCode, weddingDate }: CoupleCardProps) {
+export function CoupleCard({ myName, partnerName, coupleId, inviteCode, weddingDate, children }: CoupleCardProps) {
   const t = useTranslations();
   const locale = useLocale() === "en" ? "en" : "am";
   const router = useRouter();
@@ -185,6 +187,8 @@ export function CoupleCard({ myName, partnerName, coupleId, inviteCode, weddingD
           )}
         </div>
       ) : null}
+
+      {partnerName ? children : null}
 
       {partnerName ? (
         <p className="mb-0 text-[0.8rem] text-muted">{t("couple.unlinkNote")}</p>

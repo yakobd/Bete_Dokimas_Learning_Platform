@@ -148,8 +148,11 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
               ) : isStaff ? (
                 <>
                   <p className="text-[0.93rem]">{t("course.ctaStaff")}</p>
+                  <ButtonLink href={`/learn/${course.slug}`} variant="gold" block className="mb-2">
+                    {t("course.openLessons")}
+                  </ButtonLink>
                   {isAdminRole(user.roles) ? (
-                    <ButtonLink href={`/admin/content/courses/${course.id}`} block>
+                    <ButtonLink href={`/admin/content/courses/${course.id}`} variant="ghost" block>
                       <Icon name="edit" /> {t("studio.edit")}
                     </ButtonLink>
                   ) : null}
@@ -178,7 +181,10 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
               ) : access.status === "approved" ? (
                 <>
                   <StatusBadge status="approved" />
-                  <p className="mt-2.5 mb-0 text-[0.93rem]">{t("course.ctaApprovedD")}</p>
+                  <p className="mt-2.5 text-[0.93rem]">{t("course.ctaApprovedD")}</p>
+                  <ButtonLink href={`/learn/${course.slug}`} variant="gold" block>
+                    {t("course.openLessons")}
+                  </ButtonLink>
                 </>
               ) : (
                 <>
