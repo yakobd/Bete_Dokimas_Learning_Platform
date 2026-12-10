@@ -59,8 +59,8 @@ Status: **built and tested on the real project.** The verify script passes 59 of
 1. `supabase/migrations/0002_content.sql`: Success.
 2. `supabase/tests/verify_0002_content.sql`: **59 of 59 PASS** on the real project.
 3. `supabase/scripts/dev_seed.sql`: 2 course types, 3 instructors, 3 courses, 7 lessons.
-4. `supabase/migrations/0003_instructor_columns.sql`: _to run._
-5. `supabase/tests/verify_0003_instructor_columns.sql`: _to run, expect 11 PASS._
+4. `supabase/migrations/0003_instructor_columns.sql`: Success.
+5. `supabase/tests/verify_0003_instructor_columns.sql`: **11 of 11 PASS** on the real project.
 
 ## Commands
 
@@ -104,7 +104,8 @@ Status: **built and tested on the real project.** The verify script passes 59 of
 
 - **Migration `0003_instructor_columns.sql`:** visitors can no longer read `instructors.user_id`, the teacher account a card is linked to. Every other column, and which cards they see, is unchanged. Signed-in users still can: column rights are per database role, not per person, and the ID gives no access to anything.
 - **Verify script `verify_0003_instructor_columns.sql`:** 11 checks.
-  - Locally: 11/11. Without the migration, exactly the two visitor checks fail.
+  - 11/11 on the real project and locally. Without the migration, exactly the two visitor checks fail.
+  - Afterwards, signed out, the public pages still show the sample instructor cards. Teacher C stays hidden: their only course is a draft.
 
 ## What to check in Chrome
 
