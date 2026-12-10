@@ -9,11 +9,15 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FormAlert } from "@/components/ui/FormAlert";
 import { Icon } from "@/components/ui/Icon";
+import { RequestButton } from "@/components/access/RequestButton";
+import { StatusBadge } from "@/components/access/StatusBadge";
+import { getMyAccess } from "@/lib/access/access";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isAdminRole } from "@/lib/auth/roles";
 import { getCoursePreview } from "@/lib/content/catalogue";
 import { localized } from "@/lib/content/text";
 import { formatDuration, isValidSlug } from "@/lib/content/validation";
+import { formatDate, type AppLocale } from "@/lib/formatDate";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -45,6 +49,8 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
     locale === "en" ? [course.outcomes_en, course.outcomes_am] : [course.outcomes_am, course.outcomes_en];
   const outcomes = ownOutcomes.length > 0 ? ownOutcomes : otherOutcomes;
   const isStaff = Boolean(user && user.roles.length > 0);
+  // The student's own request for this course, if any.
+  const access = user && !isStaff ? ((await getMyAccess(user.id)).get(course.id) ?? null) : null;
   const about = localized(locale, course.about_am, course.about_en) || localized(locale, course.summary_am, course.summary_en);
 
   return (
@@ -131,7 +137,7 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
                 <>
                   <h3>{t("course.ctaGuestT")}</h3>
                   <p className="text-[0.93rem]">{t("course.ctaGuestD")}</p>
-                  <ButtonLink href="/register" variant="gold" block>
+                  <ButtonLink href={{ pathname: "/register", query: { course: course.slug } }} variant="gold" block>
                     {t("course.regRequest")}
                   </ButtonLink>
                   <p className="mt-2.5 mb-0 text-center text-[0.88rem]">
@@ -148,11 +154,36 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
                     </ButtonLink>
                   ) : null}
                 </>
-              ) : (
+              ) : !access ? (
                 <>
                   <h3>{t("course.ctaGuestT")}</h3>
                   <p className="text-[0.93rem]">{t("course.ctaNoneD")}</p>
-                  <p className="m-0 rounded-xl bg-gold-tint px-3 py-2 text-[0.88rem] text-navy">{t("course.requestSoon")}</p>
+                  {course.published ? (
+                    <>
+                      <RequestButton courseId={course.id} hasPartner={Boolean(user.coupleId)} block />
+                      {user.coupleId ? (
+                        <p className="mt-2.5 mb-0 text-center text-[0.85rem] text-muted">{t("course.requestBothNote")}</p>
+                      ) : null}
+                    </>
+                  ) : null}
+                </>
+              ) : access.status === "pending" ? (
+                <>
+                  <StatusBadge status="pending" />
+                  <p className="mt-2.5 text-[0.93rem]">{t("course.ctaPendingD")}</p>
+                  <p className="m-0 text-[0.85rem] text-muted">
+                    {t("course.requested")}: {formatDate(access.requestedAt, locale as AppLocale)}
+                  </p>
+                </>
+              ) : access.status === "approved" ? (
+                <>
+                  <StatusBadge status="approved" />
+                  <p className="mt-2.5 mb-0 text-[0.93rem]">{t("course.ctaApprovedD")}</p>
+                </>
+              ) : (
+                <>
+                  <StatusBadge status={access.status} />
+                  <p className="mt-2.5 mb-0 text-[0.93rem]">{t("course.ctaRejectedD")}</p>
                 </>
               )}
             </Card>

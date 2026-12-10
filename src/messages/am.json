@@ -127,10 +127,10 @@
     "durHM": "{h} ሰዓት {m} ደቂቃ",
     "durM": "{m} ደቂቃ",
     "draftBanner": "ረቂቅ፦ ይህን ገጽ የሚያዩት ሠራተኞች ብቻ ናቸው።",
-    "requestSoon": "የፈቃድ ጥያቄ በቅርቡ ይጀምራል።",
     "noTypes": "ኮርሶች በቅርቡ እዚህ ይታያሉ።",
     "noCourses": "እዚህ ገና ኮርስ የለም።",
-    "lockedNote": "ቪዲዮዎቹ፣ ማስታወሻዎቹ እና መልመጃዎቹ የሚከፈቱት ፈቃድዎ ሲፀድቅ ብቻ ነው።"
+    "lockedNote": "ቪዲዮዎቹ፣ ማስታወሻዎቹ እና መልመጃዎቹ የሚከፈቱት ፈቃድዎ ሲፀድቅ ብቻ ነው።",
+    "requestBothNote": "ጥያቄው ለእጮኛዎም ይላካል።"
   },
   "status": {
     "st_pending": "ፈቃድ በመጠባበቅ ላይ",
@@ -204,7 +204,8 @@
     "denyLocked": "ይህ ትምህርት ተቆልፏል",
     "denyLockedD": "መጀመሪያ የቀደመውን ትምህርት ያጠናቅቁ።",
     "denyRole": "ይህ ገጽ ለእርስዎ ሚና አይገኝም",
-    "denyRoleD": "ይህን ገጽ የማየት ፈቃድ የለዎትም።"
+    "denyRoleD": "ይህን ገጽ የማየት ፈቃድ የለዎትም።",
+    "errCourseGone": "ይህ ኮርስ አሁን ለጥያቄ ክፍት አይደለም።"
   },
   "dashboard": {
     "welcome": "እንኳን ደህና መጡ",
@@ -341,7 +342,8 @@
     "toastReviewed": "ግምገማው ተቀምጧል።",
     "toastRole": "ሚናው ተቀይሯል።",
     "toastLessonAdded": "ትምህርቱ ታክሏል።",
-    "toastStaffAdded": "ሠራተኛ ታክሏል። የግብዣ ኢሜይል ተልኳል።"
+    "toastStaffAdded": "ሠራተኛ ታክሏል። የግብዣ ኢሜይል ተልኳል።",
+    "toastRequestedBoth": "ጥያቄው ለእርስዎና ለእጮኛዎ ተልኳል።"
   },
   "roles": {
     "student": "ተማሪ (ጥንዶች)",

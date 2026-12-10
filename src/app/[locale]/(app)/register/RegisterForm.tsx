@@ -5,9 +5,11 @@ import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { FormAlert } from "@/components/ui/FormAlert";
-import { TextField } from "@/components/ui/TextField";
+import { TextField, fieldClasses } from "@/components/ui/TextField";
 import { ResendConfirmation } from "@/components/auth/ResendConfirmation";
+import type { PublishedCourse } from "@/lib/access/access";
 import { authErrorKey, type ErrorMessageKey } from "@/lib/auth/errors";
+import { localized } from "@/lib/content/text";
 import {
   MIN_PASSWORD_LENGTH,
   isValidEmail,
@@ -21,10 +23,19 @@ type Field = "name" | "email" | "phone" | "password" | "code";
 type FieldError = "auth.errName" | "auth.errEmail" | "auth.errPhone" | "auth.errPassword" | "auth.errCode";
 
 // Each partner creates their own account. The name, phone, language and
-// optional partner code go to Supabase as sign-up details; the database
-// creates the profile and, once the email is confirmed, links the couple.
-// Nothing here decides a role.
-export function RegisterForm({ initialCode }: { initialCode: string }) {
+// optional partner code and course go to Supabase as sign-up details; the
+// database creates the profile and, once the email is confirmed, links the
+// couple and turns the course into a pending request. Nothing here decides a
+// role or grants access.
+export function RegisterForm({
+  initialCode,
+  courses,
+  initialCourse,
+}: {
+  initialCode: string;
+  courses: PublishedCourse[];
+  initialCourse: string;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const [errors, setErrors] = useState<Partial<Record<Field, FieldError>>>({});
@@ -41,6 +52,8 @@ export function RegisterForm({ initialCode }: { initialCode: string }) {
     const password = String(data.get("password") ?? "");
     const rawCode = String(data.get("code") ?? "").trim();
     const code = rawCode ? normalizeInviteCode(rawCode) : "";
+    const courseId = String(data.get("course") ?? "");
+    const courseRequest = courses.some((course) => course.id === courseId) ? courseId : null;
 
     const next: Partial<Record<Field, FieldError>> = {};
     if (!isValidName(name)) next.name = "auth.errName";
@@ -58,7 +71,7 @@ export function RegisterForm({ initialCode }: { initialCode: string }) {
       email,
       password,
       options: {
-        data: { full_name: name, phone, locale, partner_code: code || null },
+        data: { full_name: name, phone, locale, partner_code: code || null, course_request: courseRequest },
       },
     });
     setSubmitting(false);
@@ -130,6 +143,20 @@ export function RegisterForm({ initialCode }: { initialCode: string }) {
         hint={t("auth.passwordHint")}
         error={errors.password ? t(errors.password) : undefined}
       />
+      {courses.length > 0 ? (
+        <label className="mb-3.5 block text-[0.88rem] font-semibold text-navy">
+          {t("auth.courseReq")}
+          <select name="course" defaultValue={initialCourse} className={fieldClasses}>
+            <option value="">{t("auth.chooseLater")}</option>
+            {courses.map((course) => (
+              <option key={course.id} value={course.id}>
+                {localized(locale, course.title_am, course.title_en)}
+                {course.instructor ? ` · ${localized(locale, course.instructor.name_am, course.instructor.name_en)}` : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <TextField
         label={t("auth.partnerCode")}
         name="code"

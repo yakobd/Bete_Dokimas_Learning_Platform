@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { AccessDenied } from "@/components/layout/AccessDenied";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { CoupleCard } from "./CoupleCard";
+import { MyCourses } from "./MyCourses";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -14,8 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("nav.myCourses") };
 }
 
-// The couple's dashboard. In Phase 1 it shows the couple card; approved
-// courses and pending requests arrive in Phases 3 and 4.
+// The couple's dashboard: their courses and requests, and the couple card.
+// Staff have no requests (they open courses through their role), so they get
+// no Request buttons; the database refuses staff requests anyway.
 export default async function MyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -52,11 +52,7 @@ export default async function MyPage({ params }: { params: Promise<{ locale: str
       <section className="py-[26px]">
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-[26px] px-[18px] lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            <h2>{t("nav.myCourses")}</h2>
-            <EmptyState>
-              <Icon name="hour" className="mx-auto block h-6 w-6" />
-              <p className="mb-0 mt-1.5">{t("dashboard.noApproved")}</p>
-            </EmptyState>
+            <MyCourses userId={user.id} hasPartner={Boolean(user.coupleId)} canRequest={user.roles.length === 0} locale={locale} />
           </div>
           <aside>
             <CoupleCard

@@ -36,7 +36,7 @@ try {
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
-      const name = `${p.replace(/^\//, "").replace(/\//g, "_") || "root"}-${width}.png`;
+      const name = `${p.replace(/^\//, "").replace(/[/?=&]/g, "_") || "root"}-${width}.png`;
       await page.screenshot({ path: `screenshots/${name}`, fullPage: true });
       const warn = overflow > 0 ? `  HORIZONTAL OVERFLOW ${overflow}px` : "";
       console.log(`${response?.status()} ${p} @${width}px -> screenshots/${name}${warn}`);

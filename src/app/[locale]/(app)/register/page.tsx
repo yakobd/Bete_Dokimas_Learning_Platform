@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { AuthCard } from "@/components/layout/AuthCard";
+import { getPublishedCourses } from "@/lib/access/access";
 import { getCurrentUser } from "@/lib/auth/session";
 import { homePath } from "@/lib/auth/roles";
 import { normalizeInviteCode } from "@/lib/auth/validation";
@@ -19,7 +20,7 @@ export default async function RegisterPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ code?: string | string[] }>;
+  searchParams: Promise<{ code?: string | string[]; course?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -30,9 +31,14 @@ export default async function RegisterPage({
   // A shared link can carry the partner's code: /am/register?code=ABCD-EFGH
   const code = typeof query.code === "string" ? (normalizeInviteCode(query.code) ?? "") : "";
 
+  // A course page links here with ?course=<slug>: that course is preselected.
+  const courses = await getPublishedCourses();
+  const courseSlug = typeof query.course === "string" ? query.course : "";
+  const initialCourse = courses.find((course) => course.slug === courseSlug)?.id ?? "";
+
   return (
     <AuthCard title={t("auth.regTitle")} subtitle={t("auth.regSub")}>
-      <RegisterForm initialCode={code} />
+      <RegisterForm initialCode={code} courses={courses} initialCourse={initialCourse} />
     </AuthCard>
   );
 }

@@ -127,10 +127,10 @@
     "durHM": "{h} h {m} min",
     "durM": "{m} min",
     "draftBanner": "Draft: only staff can see this page.",
-    "requestSoon": "Access requests open soon.",
     "noTypes": "Courses will appear here soon.",
     "noCourses": "No courses here yet.",
-    "lockedNote": "Videos, notes and exercises open only once your access is approved."
+    "lockedNote": "Videos, notes and exercises open only once your access is approved.",
+    "requestBothNote": "The request also goes to your partner."
   },
   "status": {
     "st_pending": "Awaiting approval",
@@ -204,7 +204,8 @@
     "denyLocked": "This lesson is locked",
     "denyLockedD": "Complete the previous lesson first.",
     "denyRole": "This page is not available for your role",
-    "denyRoleD": "You do not have permission to view this page."
+    "denyRoleD": "You do not have permission to view this page.",
+    "errCourseGone": "This course is not open for requests right now."
   },
   "dashboard": {
     "welcome": "Welcome",
@@ -341,7 +342,8 @@
     "toastReviewed": "Review saved.",
     "toastRole": "Role updated.",
     "toastLessonAdded": "Lesson added.",
-    "toastStaffAdded": "Staff member added. An invite email has been sent."
+    "toastStaffAdded": "Staff member added. An invite email has been sent.",
+    "toastRequestedBoth": "Your request has been sent for you and your partner."
   },
   "roles": {
     "student": "Couple",
