@@ -60,6 +60,14 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
 
 18. **Instructor cards hide the linked account from visitors** (migration 0003). Signed-out visitors can read every instructor column except `user_id`. Signed-in users can still read it, because column rights are given per database role (all signed-in users share one), not per person. The ID gives no access to anything. Hiding it from students too would mean moving the link into a staff-only table; not worth it for now.
 
+19. **Course access requests (Phase 3).**
+    - **One request covers the couple.** When a linked student requests a course, a `pending` request is created for each partner (still one access row per person). If two people link after one of them requested or was approved, the partner who has no row for that course gets a `pending` request too. Partners with a staff role are skipped (staff already have access).
+    - The admin can approve both partners in one action, approve only one, or reject.
+    - **No expiry.** Access stays open until an admin revokes it. The brief's optional `expires_at` is left out.
+    - **No re-requests.** After a rejection or revocation the student sees "Please contact Bete Dokimas"; only an admin can re-approve, from the history.
+    - A course chosen on the register form becomes a request when the email is confirmed (same reason as the partner code in decision 16). A course that is not published is ignored and never blocks sign-up.
+    - Students never write `course_access` directly: requests go through `request_course()` and decisions through `decide_access()` (admins only). Every request and decision is in the audit log.
+
 ## Open
 
 - Can admins review assignments and answer questions: Phase 5.

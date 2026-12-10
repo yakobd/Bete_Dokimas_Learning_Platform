@@ -224,10 +224,10 @@ Full list in CLAUDE.md. The most important:
 **Goal:** the full path from "I want this course" to "you're in".
 
 **Claude's steps**
-1. **Migration `0003_access.sql`:**
-   - `course_access`: status (pending, approved, rejected or revoked), requested_at, decided_by, decided_at, optional expires_at and note.
-   - The real `has_access()`, which also respects expiry.
-   - Triggers: students may only create `pending` requests; only admins change status.
+1. **Migration `0004_access.sql`:**
+   - `course_access`: status (pending, approved, rejected or revoked), requested_at, decided_by, decided_at and note. No expiry (decision 19).
+   - The real `has_access()`: staff, or an approved request.
+   - Students only read the table. `request_course()` creates `pending` requests for the student and their partner; only admins change status, through `decide_access()`.
    - Revoking takes effect immediately.
    - Audit rows for every decision.
 2. **The course request** is added to the register form and the preview page, with the prototype's CTA states: guest, not requested, pending, approved, rejected, revoked.
@@ -236,7 +236,7 @@ Full list in CLAUDE.md. The most important:
    - Requests grouped by couple, with approve both, approve one partner, and reject.
    - A history of decisions, with revoke and re-approve.
 5. **Approval email** in both languages through the Resend API, sent from the server.
-6. **Verify script 3.** Students cannot approve themselves, cannot read gated content while pending, rejected, revoked or expired, and can read it once approved.
+6. **Verify script 3.** Students cannot approve themselves, cannot read gated content while pending, rejected or revoked, and can read it once approved.
 
 **Your tasks**
 - Create a Resend API key and add it to `.env.local` (guide provided; it goes on the VPS in Phase 7).
