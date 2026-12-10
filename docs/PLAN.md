@@ -291,21 +291,21 @@ Full list in CLAUDE.md. The most important:
 **Goal:** teachers and staff can follow and support every learner within their scope.
 
 **Claude's steps**
-1. **Teacher dashboard:** a scope banner, a progress table, an assignment review queue (accept or ask for revision, with feedback), and questions with replies.
-2. **Feedback email** to the student when an assignment is reviewed.
-3. **Admin pages:** the overview tiles, and student progress with a course filter. Admin review and reply rights depend on open question 6.
-4. **Super admin pages, completed.**
+1. ✅ **Teacher dashboard:** a scope banner, a progress table, an assignment review queue (accept or ask for revision, with feedback), and questions with replies.
+2. ✅ **Feedback email** to the student when an assignment is reviewed (and when a question gets a reply, decision 21).
+3. ✅ **Admin pages:** the overview tiles, and student progress with a course filter. Admins can review and reply too (decision 21).
+4. ✅ **Super admin pages, completed.**
    - Staff and roles: invite, assign teachers to courses, deactivate.
    - The audit log, with filters.
-5. **Verify script 5.**
+5. ✅ **Verify script 5.**
    - Teacher A cannot see teacher B's students, submissions or questions.
    - Admins cannot change roles.
    - Nobody changes their own role.
    - Deactivated staff lose access.
 
 **Your tasks**
-- Run `0006` (if needed) and its verify script.
-- Act as a teacher in a second browser window (incognito): review an assignment and reply to a question.
+- ✅ Run `0006` and its verify script (39 of 39 PASS on the real project).
+- ⏳ Act as a teacher in a second browser window (incognito): review an assignment and reply to a question. Postponed by Jacob to the end of the build; see the Phase 5 report.
 
 **Done when** the verify script is all PASS and the review → feedback → student sees it loop works.
 

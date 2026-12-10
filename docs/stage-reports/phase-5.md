@@ -1,6 +1,6 @@
 # Phase 5 report: Teaching and oversight
 
-Status: **built and tested locally; waiting for Jacob's run on the real project.** The verify script passes 39 of 39 checks on the local test database. It has not been run on Supabase yet, and nothing in this phase has been used in a browser while signed in.
+Status: **built; the database rules are tested on the real project.** The verify script passes 39 of 39 checks on Supabase. The Supabase secret key is in `.env.local`. **The browser test (sections C and D below) is postponed by Jacob to the end of the build**, so nothing in this phase has been used in a browser while signed in yet.
 
 ## What changed
 
@@ -36,10 +36,10 @@ Status: **built and tested locally; waiting for Jacob's run on the real project.
   - the student sees who gave the feedback ("Feedback from {name}");
   - a course's teacher sees who asked each question (before, it showed "Student").
 
-## SQL to run (in order)
+## SQL that was run (in order)
 
-1. `supabase/migrations/0006_teaching.sql`
-2. `supabase/tests/verify_0006_teaching.sql`: expect **39 rows, all PASS**.
+1. `supabase/migrations/0006_teaching.sql`: Success.
+2. `supabase/tests/verify_0006_teaching.sql`: **39 of 39 PASS** on the real project.
 
 ## Commands
 
@@ -65,15 +65,38 @@ Status: **built and tested locally; waiting for Jacob's run on the real project.
 
 ## What was NOT tested
 
-- The verify script on the real Supabase project.
 - All signed-in pages in a browser: the teacher dashboard, admin overview, students page, staff Deactivate and the audit log with its filters.
-- The emails actually arriving (they need the Supabase secret key in `.env.local`).
+- The emails actually arriving (the secret key is now set, so they should send).
 - Phone widths (360 and 390 px) for the new pages.
 - Opening a student's uploaded file from the review card.
 
 ## What to check in Chrome
 
-See the step-by-step in the chat. In short: run 0006 and its verify script, add the secret key, then as a teacher (incognito) review an assignment and reply to a question, and as the student see the feedback and the emails.
+Postponed to the end of the build. The steps:
+
+**C. Make a test teacher**
+1. Incognito window (Ctrl+Shift+N) → http://localhost:3030/am/register: register an account with a `+teacher` Gmail alias and confirm it from the email.
+2. Normal window, signed in as super admin: Staff → **Add staff member** (bottom card) → that email, role **Teacher** → Add.
+3. In the new row, under **Teaches**, tick the sample course.
+
+**D. Test the loop** (the Phase 4 test student already has a submitted assignment and a question)
+1. Incognito, as the teacher, http://localhost:3030/am/teacher:
+   - the banner names the course, and Progress shows the test student;
+   - Review: write feedback → **Ask for revision**, and a toast appears;
+   - Questions: write a reply → send.
+2. Normal window, as the test student, on that lesson:
+   - "Feedback from (teacher)" and the resubmit form;
+   - the reply under the question;
+   - two emails in the inbox.
+
+   Then resubmit.
+3. Incognito, as the teacher: Review → **Accept**. A third email should arrive.
+4. Normal window, as super admin:
+   - Overview tiles and recent activity;
+   - Students: the course filter, and email and phone shown;
+   - Audit log: filter by "Reviews and replies".
+5. Staff → **Deactivate** the test teacher. In incognito, reload /am/teacher: access is gone.
+6. Phone view at 360 and 390 px: the teacher page and the Students page.
 
 ## Production build
 
