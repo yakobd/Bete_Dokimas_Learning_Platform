@@ -316,17 +316,22 @@ Full list in CLAUDE.md. The most important:
 **Goal:** a finished, trustworthy public face, and a platform that is pleasant on cheap phones.
 
 **Claude's steps**
-1. **Final landing page** from the prototype: hero, how it works, course types, what you get, the verse, FAQ and contact. Links to betedokimas.com.
-2. **SEO:**
+1. ✅ **Final landing page** from the prototype: hero, how it works, course types, what you get, the verse, FAQ and contact. Links to betedokimas.com.
+2. ✅ **SEO:**
    - Metadata and hreflang for both languages, a sitemap and robots.txt. The noindex is removed only when we go live in Phase 7.
    - Share images for each course, with Amharic text rendered correctly.
-3. **Privacy policy and terms pages.** Play Store needs these because we store emails and phone numbers.
-4. **Quality pass:**
+3. ✅ **Privacy policy and terms pages.** Play Store needs these because we store emails and phone numbers.
+4. ✅ **Quality pass:**
    - Accessibility checks, and a Lighthouse mobile run on the production build.
    - Amharic typography review, plus loading, empty and error states, and the 404 page.
-5. **`docs/REGRESSION_TEST_PLAN.md`:** a click-through checklist for every role, in the same style as the couples repo.
+5. ✅ **`docs/REGRESSION_TEST_PLAN.md`:** a click-through checklist for every role, in the same style as the couples repo.
 
-**Your tasks** Review the texts, ideally with the teachers, and approve the privacy policy content.
+6. ✅ **Self-service account deletion** (decision 22): migration `0007`, its verify script and the `/delete-account` page.
+
+**Your tasks**
+- ⏳ Run `0007` and its verify script.
+- ⏳ Review the texts, ideally with the teachers, and approve the privacy policy content.
+- ⏳ Check the landing, footer, legal pages and account deletion in Chrome phone view (see the Phase 6 report).
 
 **Done when** the landing page is approved, Lighthouse mobile results are acceptable, and the privacy and terms pages are ready.
 
