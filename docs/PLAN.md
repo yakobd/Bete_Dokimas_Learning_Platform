@@ -252,25 +252,25 @@ Full list in CLAUDE.md. The most important:
 **Goal:** the heart of the product. Approved couples study lessons, and progress is recorded honestly.
 
 **Claude's steps**
-1. **Migration `0005_learning.sql`:**
+1. ✅ **Migration `0005_learning.sql`:**
    - `lesson_progress`, and the `record_progress()` RPC: progress only increases, is capped at the video's duration, and cannot grow faster than real time passes.
    - `exercise_attempts`, and the `submit_exercise()` RPC, which grades on the server.
    - `assignment_submissions`, plus a private `submissions` bucket using `{course}/{user}/{assignment}/` paths and signed links.
    - `lesson_questions` and `question_replies`; `student_notes`.
    - `complete_lesson()`, which checks the requirements on the server.
    - Sequential lessons are locked in the database: a lesson's content can be read only after the previous lesson is complete.
-2. **Dashboard:** approved courses with progress rings, the next lesson, and the couple's progress side by side.
-3. **Course outline page**, with done, current and locked states.
-4. **Lesson page.**
+2. ✅ **Dashboard:** approved courses with progress rings, the next lesson, and the couple's progress side by side.
+3. ✅ **Course outline page**, with done, current and locked states.
+4. ✅ **Lesson page.**
    - YouTube IFrame API player. Progress is reported every 10 seconds and on pause, end and tab switch.
    - The requirements bar; tabs for Notes, Exercises, Assignment, Questions and My notes; and the outline sidebar.
-5. **Lesson tabs.**
+5. ✅ **Lesson tabs.**
    - Exercises, graded on the server.
    - Assignment submit and resubmit, with an optional file.
    - Questions, visible to the student, their partner, the teacher and admins.
    - My notes, saved automatically and private.
-6. **Completion:** a "Complete lesson" button, the next lesson, and a celebration when the course is finished.
-7. **Verify script 4.** Covers:
+6. ✅ **Completion:** a "Complete lesson" button, the next lesson, and a celebration when the course is finished.
+7. ✅ **Verify script 4.** Covers:
    - progress cannot go backwards or jump ahead;
    - answer keys are never readable;
    - a locked lesson's content is denied;
@@ -279,7 +279,7 @@ Full list in CLAUDE.md. The most important:
 
 **Your tasks**
 - Upload one real unlisted test video.
-- Run `0004` and its verify script.
+- Run `0005` and its verify script.
 - Study a lesson end to end in Chrome phone view.
 
 **Done when** the verify script is all PASS and a full lesson can be completed in Chrome phone view, with skipping ahead not counting as watched.
@@ -304,7 +304,7 @@ Full list in CLAUDE.md. The most important:
    - Deactivated staff lose access.
 
 **Your tasks**
-- Run `0005` (if needed) and its verify script.
+- Run `0006` (if needed) and its verify script.
 - Act as a teacher in a second browser window (incognito): review an assignment and reply to a question.
 
 **Done when** the verify script is all PASS and the review → feedback → student sees it loop works.
