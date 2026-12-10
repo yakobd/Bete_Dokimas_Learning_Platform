@@ -22,11 +22,14 @@ export async function SiteHeader() {
       items.push(
         { href: "/admin", label: "nav.overview" },
         { href: "/admin/requests", label: "nav.requests", count: await countPendingRequests() },
+        { href: "/admin/students", label: "nav.students" },
         { href: "/admin/content", label: "nav.content" },
       );
     }
     if (user.roles.includes("teacher")) items.push({ href: "/teacher", label: "nav.teacherHome" });
-    if (user.roles.includes("super_admin")) items.push({ href: "/super/staff", label: "nav.staff" });
+    if (user.roles.includes("super_admin")) {
+      items.push({ href: "/super/staff", label: "nav.staff" }, { href: "/super/audit", label: "nav.audit" });
+    }
     if (user.roles.length === 0) items.push({ href: "/me", label: "nav.myCourses" });
     // As in the prototype: students and teachers also get the catalogue.
     if (!isAdminRole(user.roles)) items.push({ href: "/courses", label: "nav.courses" });

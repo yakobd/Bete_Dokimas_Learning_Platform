@@ -27,6 +27,7 @@ export type Submission = {
   file_name: string | null;
   status: "submitted" | "accepted" | "needs_revision";
   feedback: string | null;
+  reviewer_name: string | null;
   submitted_at: string;
 };
 
@@ -71,7 +72,7 @@ export async function getLessonPage(lessonId: string, userId: string): Promise<L
     supabase.from("assignments").select("prompt_am, prompt_en").eq("lesson_id", lessonId).maybeSingle(),
     supabase
       .from("assignment_submissions")
-      .select("id, body, file_path, file_name, status, feedback, submitted_at")
+      .select("id, body, file_path, file_name, status, feedback, reviewer_name, submitted_at")
       .eq("lesson_id", lessonId)
       .eq("user_id", userId)
       .maybeSingle(),
@@ -88,7 +89,8 @@ export async function getLessonPage(lessonId: string, userId: string): Promise<L
   }
 
   // Names of the people who asked: the student and their partner can read
-  // each other's profiles; admins read all. Others show as "student".
+  // each other's profiles; admins read all. The course teacher gets names
+  // (only) from course_people(). Anyone else shows as "student".
   type QuestionRow = Omit<Question, "author" | "replies"> & { question_replies: Question["replies"] };
   const questionRows = (questions.data ?? []) as QuestionRow[];
   const askerIds = [...new Set(questionRows.map((q) => q.user_id))];
@@ -96,6 +98,13 @@ export async function getLessonPage(lessonId: string, userId: string): Promise<L
   if (askerIds.length > 0) {
     const { data: profiles } = await supabase.from("profiles").select("id, full_name").in("id", askerIds);
     for (const p of profiles ?? []) names.set(p.id, p.full_name);
+    if (askerIds.some((id) => !names.has(id))) {
+      // Refused (an error) for students; that is fine, they keep "student".
+      const { data: people } = await supabase.rpc("course_people", { p_course: lesson.course_id });
+      for (const p of (people ?? []) as { user_id: string; full_name: string }[]) {
+        if (!names.has(p.user_id)) names.set(p.user_id, p.full_name);
+      }
+    }
   }
 
   type Ordered = { position: number; created_at: string; id: string };

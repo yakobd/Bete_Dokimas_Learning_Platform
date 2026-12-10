@@ -145,7 +145,10 @@ export function AssignmentPane({
           ) : null}
           {submission.feedback ? (
             <div className="mt-3 rounded-xl bg-lavender/40 px-3.5 py-2.5">
-              <b className="text-[0.85rem] text-navy">{t("lesson.feedbackFrom")}</b>
+              <b className="text-[0.85rem] text-navy">
+                {t("lesson.feedbackFrom")}
+                {submission.reviewer_name ? ` ${submission.reviewer_name}` : ""}
+              </b>
               <p className="m-0 mt-1 whitespace-pre-line">{submission.feedback}</p>
             </div>
           ) : null}

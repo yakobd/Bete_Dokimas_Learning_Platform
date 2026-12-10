@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { homePath, isStaffRole, primaryRole, type StaffRole } from "@/lib/auth/roles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { localized } from "@/lib/content/text";
-import { AddStaffForm, RoleToggles, TeachesToggles } from "./StaffControls";
+import { AddStaffForm, DeactivateButton, RoleToggles, TeachesToggles } from "./StaffControls";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -104,7 +104,10 @@ export default async function StaffPage({ params }: { params: Promise<{ locale: 
                           <small className="mt-1 block text-muted">{t("super.selfRole")}</small>
                         </div>
                       ) : (
-                        <RoleToggles userId={person.id} roles={person.roles} />
+                        <>
+                          <RoleToggles userId={person.id} roles={person.roles} />
+                          <DeactivateButton userId={person.id} name={person.name} />
+                        </>
                       )}
                     </td>
                     <td className="px-3.5 py-[11px] align-middle">

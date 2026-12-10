@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
+import { ConfirmStep } from "@/components/ui/ConfirmStep";
 import { FormAlert } from "@/components/ui/FormAlert";
 import { TextField, fieldClasses } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
@@ -163,5 +164,52 @@ export function AddStaffForm() {
         {isPending ? t("common.pleaseWait") : t("common.add")}
       </Button>
     </form>
+  );
+}
+
+/**
+ * Removes every staff role and course assignment in one step, after a
+ * confirmation. deactivate_staff() checks that the caller is the super admin
+ * and not acting on themselves, and logs it. The account itself stays.
+ */
+export function DeactivateButton({ userId, name }: { userId: string; name: string }) {
+  const t = useTranslations();
+  const router = useRouter();
+  const toast = useToast();
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ErrorMessageKey | null>(null);
+
+  async function deactivate() {
+    setBusy(true);
+    setError(null);
+    const { error: rpcError } = await createSupabaseBrowserClient().rpc("deactivate_staff", { p_user: userId });
+    setBusy(false);
+    if (rpcError) {
+      setError(rpcErrorKey(rpcError));
+      return;
+    }
+    setAsking(false);
+    toast(t("toast.toastDeactivated"));
+    router.refresh();
+  }
+
+  return (
+    <div className="mt-2">
+      {asking ? (
+        <ConfirmStep
+          question={t("super.confirmDeactivate", { name })}
+          yes={t("super.yesDeactivate")}
+          busy={busy}
+          onYes={deactivate}
+          onCancel={() => setAsking(false)}
+        />
+      ) : (
+        <Button variant="danger" size="sm" onClick={() => setAsking(true)}>
+          {t("super.deactivate")}
+        </Button>
+      )}
+      {error ? <p className="mb-0 mt-1 text-[0.8rem] text-bad">{t(error)}</p> : null}
+    </div>
   );
 }

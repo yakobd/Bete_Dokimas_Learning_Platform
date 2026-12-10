@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/Toast";
+import { ConfirmStep } from "@/components/ui/ConfirmStep";
 import { decideAccess, type DecideErrorKey } from "@/lib/access/actions";
 
 type Decision = "approved" | "rejected" | "revoked";
@@ -51,36 +52,6 @@ function ErrorLine({ error }: { error: DecideErrorKey | null }) {
     <small role="alert" className="mt-2 block font-medium text-bad">
       {t(error)}
     </small>
-  );
-}
-
-/** A dangerous decision asks once more before it is made. */
-function ConfirmStep({
-  question,
-  yes,
-  busy,
-  onYes,
-  onCancel,
-}: {
-  question: string;
-  yes: string;
-  busy: boolean;
-  onYes: () => void;
-  onCancel: () => void;
-}) {
-  const t = useTranslations();
-  return (
-    <div role="alertdialog" aria-label={question} className="mt-2 rounded-xl border border-[#e9c9c9] bg-bad-tint p-3 text-[0.88rem] text-bad">
-      <p className="m-0 mb-2 font-semibold">{question}</p>
-      <div className="flex flex-wrap gap-2">
-        <Button variant="danger" size="sm" disabled={busy} onClick={onYes}>
-          {busy ? t("common.pleaseWait") : yes}
-        </Button>
-        <Button variant="ghost" size="sm" disabled={busy} onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-      </div>
-    </div>
   );
 }
 

@@ -312,7 +312,8 @@
     "confirmRevoke": "ፈቃዱን ያነሳሉ? ትምህርቶቹ ወዲያውኑ ይዘጋሉ።",
     "yesReject": "አዎ፣ አትፍቀድ",
     "yesRevoke": "አዎ፣ ፈቃድ አንሳ",
-    "historyNote": "የቅርብ {n} ውሳኔዎች ይታያሉ።"
+    "historyNote": "የቅርብ {n} ውሳኔዎች ይታያሉ።",
+    "recentNote": "የእንቅስቃሴ መዝገቡን የሚያየው ዋና አስተዳዳሪ ብቻ ነው።"
   },
   "teacher": {
     "teacherTitle": "የመምህር ገጽ",
@@ -326,7 +327,15 @@
     "nothingReview": "የሚገመገም የቤት ሥራ የለም።",
     "replyPh": "መልስዎን ይጻፉ…",
     "reply": "መልስ ስጥ",
-    "noTeachCourses": "ገና ኮርስ አልተመደበልዎትም።"
+    "noTeachCourses": "ገና ኮርስ አልተመደበልዎትም።",
+    "errReviewed": "ይህ የቤት ሥራ ቀደም ብሎ ተገምግሟል።",
+    "errFeedback": "ማስተካከያ ከመጠየቅዎ በፊት አስተያየት ይጻፉ።",
+    "emailNotSent": "ለተማሪው ኢሜይሉ አልተላከም።",
+    "accepted": "ተቀባይነት ያገኙ",
+    "waiting": "ግምገማ የሚጠብቁ",
+    "noQuestions": "እስካሁን ጥያቄ የለም።",
+    "courseDone": "አጠናቀዋል",
+    "namesOnly": "የተማሪዎች አድራሻ የሚታየው ለአስተዳዳሪዎች ብቻ ነው።"
   },
   "super": {
     "staffTitle": "ሠራተኞች እና ሚናዎች",
@@ -343,7 +352,20 @@
     "noStaff": "እስካሁን ሠራተኛ የለም።",
     "staffAddedExisting": "ሚናው ለነባር አካውንት ተሰጥቷል።",
     "errNeedsKey": "አዲስ ሰው ለመጋበዝ ሰርቨሩ የSupabase ሚስጥራዊ ቁልፍ ያስፈልገዋል። እስከዚያው መጀመሪያ እንዲመዘገቡ ይንገሯቸው፣ ከዚያ እዚህ ይጨምሯቸው።",
-    "errNotFound": "ይህ አካውንት አልተገኘም።"
+    "errNotFound": "ይህ አካውንት አልተገኘም።",
+    "deactivate": "ከሠራተኝነት አስወግድ",
+    "confirmDeactivate": "ከ{name} ሁሉንም የሠራተኛ ሚናዎችና የኮርስ ምደባዎች ያስወግዳሉ? አካውንታቸው እንደ መደበኛ ተጠቃሚ ይቀጥላል።",
+    "yesDeactivate": "አዎ፣ አስወግድ",
+    "auditAll": "ሁሉም እንቅስቃሴ",
+    "audit_access": "የኮርስ ፈቃድ",
+    "audit_staff": "ሠራተኞችና ሚናዎች",
+    "audit_content": "ይዘት",
+    "audit_teaching": "ግምገማና መልሶች",
+    "audit_accounts": "አካውንቶችና ጥንዶች",
+    "anyone": "ማንኛውም ሰው",
+    "system": "ሲስተም",
+    "auditLimit": "የቅርብ {n} መዝገቦች ይታያሉ።",
+    "filter": "አጣራ"
   },
   "toast": {
     "toastApproved": "ተፈቅዷል። የማሳወቂያ ኢሜይል ተልኳል።",
@@ -362,7 +384,8 @@
     "toastLessonAdded": "ትምህርቱ ታክሏል።",
     "toastStaffAdded": "ሠራተኛ ታክሏል። የግብዣ ኢሜይል ተልኳል።",
     "toastRequestedBoth": "ጥያቄው ለእርስዎና ለእጮኛዎ ተልኳል።",
-    "toastApprovedNoEmail": "ተፈቅዷል። ኢሜይሉ አልተላከም፤ እባክዎ በስልክ ያሳውቋቸው።"
+    "toastApprovedNoEmail": "ተፈቅዷል። ኢሜይሉ አልተላከም፤ እባክዎ በስልክ ያሳውቋቸው።",
+    "toastDeactivated": "የሠራተኛ ፈቃዱ ተነስቷል።"
   },
   "roles": {
     "student": "ተማሪ (ጥንዶች)",

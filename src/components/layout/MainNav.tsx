@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
-  href: "/" | "/courses" | "/me" | "/teacher" | "/admin" | "/admin/requests" | "/admin/content" | "/super/staff";
+  href: "/" | "/courses" | "/me" | "/teacher" | "/admin" | "/admin/requests" | "/admin/students" | "/admin/content" | "/super/staff" | "/super/audit";
   label:
     | "nav.home"
     | "nav.courses"
@@ -13,7 +13,9 @@ export type NavItem = {
     | "nav.overview"
     | "nav.requests"
     | "nav.content"
-    | "nav.staff";
+    | "nav.students"
+    | "nav.staff"
+    | "nav.audit";
   /** A small number after the label, such as pending requests. */
   count?: number;
 };

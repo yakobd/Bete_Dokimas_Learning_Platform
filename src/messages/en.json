@@ -312,7 +312,8 @@
     "confirmRevoke": "Remove access? The lessons close immediately.",
     "yesReject": "Yes, reject",
     "yesRevoke": "Yes, revoke",
-    "historyNote": "The latest {n} decisions are shown."
+    "historyNote": "The latest {n} decisions are shown.",
+    "recentNote": "Only the Super Admin sees the activity log."
   },
   "teacher": {
     "teacherTitle": "Teacher dashboard",
@@ -326,7 +327,15 @@
     "nothingReview": "Nothing to review.",
     "replyPh": "Write your reply…",
     "reply": "Reply",
-    "noTeachCourses": "No courses assigned yet."
+    "noTeachCourses": "No courses assigned yet.",
+    "errReviewed": "This assignment was already reviewed.",
+    "errFeedback": "Write feedback before asking for a revision.",
+    "emailNotSent": "The email to the student was not sent.",
+    "accepted": "accepted",
+    "waiting": "waiting for review",
+    "noQuestions": "No questions yet.",
+    "courseDone": "Finished",
+    "namesOnly": "Students' contact details are visible to admins only."
   },
   "super": {
     "staffTitle": "Staff and roles",
@@ -343,7 +352,20 @@
     "noStaff": "No staff yet.",
     "staffAddedExisting": "Role given to an existing account.",
     "errNeedsKey": "Inviting someone new needs the Supabase secret key on the server. Until then, ask them to register first, then add them here.",
-    "errNotFound": "This account was not found."
+    "errNotFound": "This account was not found.",
+    "deactivate": "Deactivate",
+    "confirmDeactivate": "Remove all staff roles and course assignments from {name}? They keep their account as a regular user.",
+    "yesDeactivate": "Yes, deactivate",
+    "auditAll": "All activity",
+    "audit_access": "Course access",
+    "audit_staff": "Staff and roles",
+    "audit_content": "Content",
+    "audit_teaching": "Reviews and replies",
+    "audit_accounts": "Accounts and couples",
+    "anyone": "Anyone",
+    "system": "System",
+    "auditLimit": "The latest {n} entries are shown.",
+    "filter": "Filter"
   },
   "toast": {
     "toastApproved": "Approved. A notification email has been sent.",
@@ -362,7 +384,8 @@
     "toastLessonAdded": "Lesson added.",
     "toastStaffAdded": "Staff member added. An invite email has been sent.",
     "toastRequestedBoth": "Your request has been sent for you and your partner.",
-    "toastApprovedNoEmail": "Approved. The email was not sent; please let them know by phone."
+    "toastApprovedNoEmail": "Approved. The email was not sent; please let them know by phone.",
+    "toastDeactivated": "Staff access removed."
   },
   "roles": {
     "student": "Couple",
