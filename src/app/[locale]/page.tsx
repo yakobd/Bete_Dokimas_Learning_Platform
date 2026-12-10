@@ -10,7 +10,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { homePath } from "@/lib/auth/roles";
 import { getCurrentUser } from "@/lib/auth/session";
 import { PHONE, PHONE_HREF, SOCIAL_LINKS, WEBSITE, WEBSITE_HREF, WHATSAPP_HREF } from "@/lib/contact";
@@ -106,15 +105,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Vine />
             </div>
             <ol className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
-              {([1, 2, 3, 4] as const).map((n, i) => (
-                <li key={n}>
-                  <Reveal delay={i * 0.06} className="h-full rounded-card border border-line bg-white p-5">
-                    <span className="mb-2.5 grid h-[34px] w-[34px] place-items-center rounded-full bg-navy font-bold text-gold">
-                      {n}
-                    </span>
-                    <h3 className="mb-1 text-[1.08rem]">{t(`landing.how${n}`)}</h3>
-                    <p className="text-[0.93rem] text-muted">{t(`landing.how${n}d`)}</p>
-                  </Reveal>
+              {([1, 2, 3, 4] as const).map((n) => (
+                <li key={n} className="rounded-card border border-line bg-white p-5">
+                  <span className="mb-2.5 grid h-[34px] w-[34px] place-items-center rounded-full bg-navy font-bold text-gold">
+                    {n}
+                  </span>
+                  <h3 className="mb-1 text-[1.08rem]">{t(`landing.how${n}`)}</h3>
+                  <p className="text-[0.93rem] text-muted">{t(`landing.how${n}d`)}</p>
                 </li>
               ))}
             </ol>
@@ -143,12 +140,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Vine />
             </div>
             <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
-              {FEATURES.map((f, i) => (
-                <Reveal key={f.key} delay={i * 0.06} className="rounded-card border border-line bg-white p-5">
+              {FEATURES.map((f) => (
+                <div key={f.key} className="rounded-card border border-line bg-white p-5">
                   <Icon name={f.icon} className="mb-2 h-[30px] w-[30px] text-gold-deep" />
                   <h3 className="mb-1 text-[1.05rem]">{t(`landing.${f.key}`)}</h3>
                   <p className="text-[0.93rem] text-muted">{t(`landing.${f.key}d`)}</p>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>

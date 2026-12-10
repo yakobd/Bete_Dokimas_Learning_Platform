@@ -170,6 +170,20 @@ export function RegisterForm({
         hint={t("auth.partnerCodeHint")}
         error={errors.code ? t(errors.code) : undefined}
       />
+      <p className="mt-0 mb-3 text-[0.84rem] text-muted">
+        {t.rich("legal.agree", {
+          terms: (chunks) => (
+            <Link href="/terms" target="_blank">
+              {chunks}
+            </Link>
+          ),
+          privacy: (chunks) => (
+            <Link href="/privacy" target="_blank">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
       <Button type="submit" variant="gold" block disabled={submitting}>
         {submitting ? t("common.pleaseWait") : t("auth.regBtn")}
       </Button>

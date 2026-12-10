@@ -542,6 +542,98 @@
   "legal": {
     "privacy": "Privacy policy",
     "terms": "Terms of use",
-    "updated": "Last updated: {date}"
+    "updated": "Last updated: {date}",
+    "privacyDoc": {
+      "intro": "This policy explains what the Bete Dokimas Learning Platform stores about you, why, who can see it, and how to delete it. It is written to be read by everyone, not only lawyers.",
+      "sections": {
+        "who": {
+          "title": "Who we are",
+          "body": "The platform is run by Bete Dokimas EOTC Wedding Planners, Addis Ababa, Ethiopia. For any question about your data, call us on +251961008600."
+        },
+        "collect": {
+          "title": "What we store",
+          "body": "- Your account: full name, email address, phone number, preferred language and password. The password is stored only in scrambled (hashed) form; nobody can read it.\n- Your couple link: who your partner is, and your wedding date if you enter it.\n- Your learning: course requests and their approval, how much of each video you watched, your exercise answers and scores, your assignments and the files you upload, your questions, and your personal notes.\n- Sign-in cookies, which keep you logged in. We use no advertising or tracking cookies and no analytics.\n- Our service providers keep short technical logs (such as IP address and browser type) to keep the service secure."
+        },
+        "use": {
+          "title": "Why we use it",
+          "body": "Only to run the courses: to create your account, approve your course access, show you and your partner your progress, let teachers review your work and answer your questions, and send you emails about your account (confirmation, password reset, course approval, assignment reviews and replies to your questions). We never sell your data and never send advertising."
+        },
+        "see": {
+          "title": "Who can see it",
+          "body": "- Your partner, once you link with an invite code: your name, contact details, progress and your questions about the lessons.\n- The teachers of your courses: your name, progress, exercise results, assignments and questions. Teachers do not see your email or phone number.\n- Bete Dokimas administrators: your account and learning data, to approve access and to help you.\n- Your notes are private: only you can read them."
+        },
+        "providers": {
+          "title": "Services we rely on",
+          "body": "- Supabase: our database, sign-in and file storage.\n- Resend: sends our emails.\n- YouTube (Google): plays the lesson videos, in its privacy-enhanced mode. When you play a video, YouTube may set its own cookies.\n- Cloudflare: protects and speeds up the website.\n- Our server provider, which runs the website.\n\nThese services may store data on servers outside Ethiopia. They handle it for us, under their own security and privacy terms."
+        },
+        "keep": {
+          "title": "How long we keep it",
+          "body": "As long as your account exists. When you delete your account, your data is deleted at once. Copies may remain for a short time in our providers' backups before they are overwritten. A record that an account was deleted is kept, without your name or any other personal detail."
+        },
+        "remove": {
+          "title": "Deleting your account",
+          "body": "You can delete your account yourself at any time: log in and open the “Delete your account” page (linked at the bottom of every page and on your dashboard). Your profile, course access, progress, exercise answers, assignments with their files, questions and notes are deleted. Your partner keeps their own account and progress."
+        },
+        "rights": {
+          "title": "Your choices",
+          "body": "You can see your data in the platform at any time. To correct something you cannot change yourself, or to ask what we hold about you, call +251961008600."
+        },
+        "changes": {
+          "title": "Changes to this policy",
+          "body": "If we change this policy, we update this page and its date. For important changes we will also tell you in the platform or by email."
+        }
+      }
+    },
+    "termsDoc": {
+      "intro": "These terms apply when you use the Bete Dokimas Learning Platform. By creating an account you agree to them.",
+      "sections": {
+        "service": {
+          "title": "The service",
+          "body": "The platform offers marriage-preparation courses of Bete Dokimas EOTC Wedding Planners, following the teaching of the Ethiopian Orthodox Tewahedo Church: video lessons, notes, exercises, assignments and questions to teachers."
+        },
+        "account": {
+          "title": "Your account",
+          "body": "- Give your real name and correct contact details.\n- One account per person. Partners each have their own account and link them with an invite code.\n- Keep your password to yourself. You are responsible for what is done with your account."
+        },
+        "access": {
+          "title": "Course access",
+          "body": "Each course is opened after Bete Dokimas approves your request. Bete Dokimas may approve or decline a request, and may close access later, for example when these terms are broken."
+        },
+        "content": {
+          "title": "The course material",
+          "body": "The lessons, videos, notes and files belong to Bete Dokimas and its teachers. They are for your own study with your partner. Do not copy, record, share links to, or publish them."
+        },
+        "yours": {
+          "title": "What you write",
+          "body": "Your assignments, questions and notes stay yours. By submitting assignments and questions you let the teachers and staff of Bete Dokimas read them and reply. Your partner can see your questions."
+        },
+        "conduct": {
+          "title": "Respect",
+          "body": "Be respectful to teachers, staff and other learners. Do not post anything offensive or unlawful, and do not try to get around the platform's security."
+        },
+        "faith": {
+          "title": "Guidance",
+          "body": "The courses support, and do not replace, the guidance of your parish priest and your father confessor."
+        },
+        "availability": {
+          "title": "Availability",
+          "body": "We work to keep the platform available and correct, but we cannot promise it will always be free of interruptions or errors. We may change, add or remove courses and features."
+        },
+        "ending": {
+          "title": "Ending",
+          "body": "You can delete your account at any time (see the privacy policy). Bete Dokimas may close an account that breaks these terms."
+        },
+        "law": {
+          "title": "Law and changes",
+          "body": "These terms are governed by the laws of the Federal Democratic Republic of Ethiopia. If we change them, we update this page and its date."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "Bete Dokimas EOTC Wedding Planners, Addis Ababa. Phone: +251961008600. Website: betedokimas.com."
+        }
+      }
+    },
+    "related": "See also",
+    "agree": "By creating an account you agree to the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>."
   }
 }
