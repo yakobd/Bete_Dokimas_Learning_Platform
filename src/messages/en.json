@@ -205,7 +205,8 @@
     "denyLockedD": "Complete the previous lesson first.",
     "denyRole": "This page is not available for your role",
     "denyRoleD": "You do not have permission to view this page.",
-    "errCourseGone": "This course is not open for requests right now."
+    "errCourseGone": "This course is not open for requests right now.",
+    "errChanged": "This request was already changed. The page has been refreshed."
   },
   "dashboard": {
     "welcome": "Welcome",
@@ -294,7 +295,12 @@
     "assignments": "Assignments",
     "lastActive": "Last active",
     "noStudents": "No approved students yet.",
-    "areaSoon": "More tools will appear here as the platform is built."
+    "areaSoon": "More tools will appear here as the platform is built.",
+    "confirmReject": "Reject this request?",
+    "confirmRevoke": "Remove access? The lessons close immediately.",
+    "yesReject": "Yes, reject",
+    "yesRevoke": "Yes, revoke",
+    "historyNote": "The latest {n} decisions are shown."
   },
   "teacher": {
     "teacherTitle": "Teacher dashboard",
@@ -343,7 +349,8 @@
     "toastRole": "Role updated.",
     "toastLessonAdded": "Lesson added.",
     "toastStaffAdded": "Staff member added. An invite email has been sent.",
-    "toastRequestedBoth": "Your request has been sent for you and your partner."
+    "toastRequestedBoth": "Your request has been sent for you and your partner.",
+    "toastApprovedNoEmail": "Approved. The email was not sent; please let them know by phone."
   },
   "roles": {
     "student": "Couple",

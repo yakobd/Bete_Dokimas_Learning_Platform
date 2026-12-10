@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/Logo";
 import { KabaBand } from "@/components/brand/KabaBand";
 import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import { countPendingRequests } from "@/lib/access/queue";
 import { getCurrentUser } from "@/lib/auth/session";
 import { homePath, isAdminRole, primaryRole } from "@/lib/auth/roles";
 import { signOut } from "@/lib/auth/actions";
@@ -18,7 +19,11 @@ export async function SiteHeader() {
   const items: NavItem[] = [];
   if (user) {
     if (isAdminRole(user.roles)) {
-      items.push({ href: "/admin", label: "nav.overview" }, { href: "/admin/content", label: "nav.content" });
+      items.push(
+        { href: "/admin", label: "nav.overview" },
+        { href: "/admin/requests", label: "nav.requests", count: await countPendingRequests() },
+        { href: "/admin/content", label: "nav.content" },
+      );
     }
     if (user.roles.includes("teacher")) items.push({ href: "/teacher", label: "nav.teacherHome" });
     if (user.roles.includes("super_admin")) items.push({ href: "/super/staff", label: "nav.staff" });

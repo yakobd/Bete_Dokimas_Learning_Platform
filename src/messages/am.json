@@ -205,7 +205,8 @@
     "denyLockedD": "መጀመሪያ የቀደመውን ትምህርት ያጠናቅቁ።",
     "denyRole": "ይህ ገጽ ለእርስዎ ሚና አይገኝም",
     "denyRoleD": "ይህን ገጽ የማየት ፈቃድ የለዎትም።",
-    "errCourseGone": "ይህ ኮርስ አሁን ለጥያቄ ክፍት አይደለም።"
+    "errCourseGone": "ይህ ኮርስ አሁን ለጥያቄ ክፍት አይደለም።",
+    "errChanged": "ይህ ጥያቄ አስቀድሞ ተቀይሯል። ገጹ ታድሷል።"
   },
   "dashboard": {
     "welcome": "እንኳን ደህና መጡ",
@@ -294,7 +295,12 @@
     "assignments": "የቤት ሥራዎች",
     "lastActive": "መጨረሻ የታዩት",
     "noStudents": "እስካሁን የተፈቀደለት ተማሪ የለም።",
-    "areaSoon": "መድረኩ እየተገነባ ሲሄድ ተጨማሪ መሣሪያዎች እዚህ ይታያሉ።"
+    "areaSoon": "መድረኩ እየተገነባ ሲሄድ ተጨማሪ መሣሪያዎች እዚህ ይታያሉ።",
+    "confirmReject": "ይህን ጥያቄ አይፈቀድም ይላሉ?",
+    "confirmRevoke": "ፈቃዱን ያነሳሉ? ትምህርቶቹ ወዲያውኑ ይዘጋሉ።",
+    "yesReject": "አዎ፣ አትፍቀድ",
+    "yesRevoke": "አዎ፣ ፈቃድ አንሳ",
+    "historyNote": "የቅርብ {n} ውሳኔዎች ይታያሉ።"
   },
   "teacher": {
     "teacherTitle": "የመምህር ገጽ",
@@ -343,7 +349,8 @@
     "toastRole": "ሚናው ተቀይሯል።",
     "toastLessonAdded": "ትምህርቱ ታክሏል።",
     "toastStaffAdded": "ሠራተኛ ታክሏል። የግብዣ ኢሜይል ተልኳል።",
-    "toastRequestedBoth": "ጥያቄው ለእርስዎና ለእጮኛዎ ተልኳል።"
+    "toastRequestedBoth": "ጥያቄው ለእርስዎና ለእጮኛዎ ተልኳል።",
+    "toastApprovedNoEmail": "ተፈቅዷል። ኢሜይሉ አልተላከም፤ እባክዎ በስልክ ያሳውቋቸው።"
   },
   "roles": {
     "student": "ተማሪ (ጥንዶች)",

@@ -4,8 +4,18 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
-  href: "/" | "/courses" | "/me" | "/teacher" | "/admin" | "/admin/content" | "/super/staff";
-  label: "nav.home" | "nav.courses" | "nav.myCourses" | "nav.teacherHome" | "nav.overview" | "nav.content" | "nav.staff";
+  href: "/" | "/courses" | "/me" | "/teacher" | "/admin" | "/admin/requests" | "/admin/content" | "/super/staff";
+  label:
+    | "nav.home"
+    | "nav.courses"
+    | "nav.myCourses"
+    | "nav.teacherHome"
+    | "nav.overview"
+    | "nav.requests"
+    | "nav.content"
+    | "nav.staff";
+  /** A small number after the label, such as pending requests. */
+  count?: number;
 };
 
 // The pill navigation from the prototype. On phones it becomes its own
@@ -39,6 +49,15 @@ export function MainNav({ items }: { items: NavItem[] }) {
             }`}
           >
             {t(item.label)}
+            {item.count ? (
+              <span
+                className={`ml-1.5 inline-block min-w-[1.35em] rounded-full px-1.5 text-center text-[0.75rem] font-bold ${
+                  active ? "bg-gold text-navy" : "bg-navy text-white"
+                }`}
+              >
+                {item.count > 99 ? "99+" : item.count}
+              </span>
+            ) : null}
           </Link>
         );
       })}
