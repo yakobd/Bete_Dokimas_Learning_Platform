@@ -17,7 +17,9 @@ export function MainNav({ items }: { items: NavItem[] }) {
   if (items.length === 0) return null;
 
   // The most specific matching link is the current one (/admin/content beats /admin).
-  const matches = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  // Course type pages (/types/...) belong to the catalogue.
+  const path = pathname.startsWith("/types/") ? "/courses/" : pathname;
+  const matches = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
   const current = items
     .map((item) => item.href)
     .filter(matches)

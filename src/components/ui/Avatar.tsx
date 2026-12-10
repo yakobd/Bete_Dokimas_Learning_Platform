@@ -12,7 +12,14 @@ const ROLE_COLORS: Record<DisplayRole, string> = {
 const TITLES = /^(መምህር|ቀሲስ|ዲያቆን|Memhir|Kesis|Deacon)\s+/;
 
 export function initials(name: string): string {
-  const parts = name.trim().replace(TITLES, "").split(/\s+/).filter(Boolean);
+  // Bracketed parts ("(Sample)") and punctuation are not part of the name.
+  const parts = name
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^\p{L}\p{M}\s]/gu, " ")
+    .trim()
+    .replace(TITLES, "")
+    .split(/\s+/)
+    .filter(Boolean);
   if (parts.length === 0) return "?";
   const first = Array.from(parts[0])[0] ?? "?";
   if (/[ሀ-፿]/.test(first)) return first;
