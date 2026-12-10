@@ -82,6 +82,15 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
     - **Deactivate staff** removes all of a person's roles and course assignments in one audited step. The account can still log in as an ordinary account. Giving roles back reverses it. Sign-in is not blocked.
     - **Emails to students** (both languages, reader's language first): when an assignment is reviewed (accepted, or revision asked, with the feedback), and when someone replies to their question. The server looks up the student's address with the Supabase secret key (server only), so the address never reaches the teacher's browser. Without the key, reviews and replies still work and the page says the email was not sent.
 
+22. **Public site, contact and accounts (Phase 6, 2026-12-10).**
+    - **Self-service account deletion:** a "Delete my account" button on the dashboard, behind a confirmation. Google Play requires it, in the app and through a web link (the privacy policy explains it and links to it).
+      - It deletes the account and everything that belongs to it: profile, course requests, progress, exercise answers, submissions with their uploaded files, questions (with their replies) and notes.
+      - The partner keeps their own account and progress; the couple link ends and they can invite again.
+      - Staff accounts cannot delete themselves; the super admin deactivates them first.
+      - The audit log keeps one "account deleted" entry, with no personal details.
+    - **Contact:** the phone +251961008600 (also WhatsApp), betedokimas.com, and the Telegram, Instagram and TikTok links of the main website. No email address is shown; privacy requests go by phone.
+    - **Age:** the terms and privacy policy state no minimum age.
+
 ## Open
 
 - Android package name: Phase 9.
