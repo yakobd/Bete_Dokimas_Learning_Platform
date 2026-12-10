@@ -40,7 +40,11 @@
     "pleaseWait": "Please wait…",
     "errGeneric": "Something went wrong. Please try again.",
     "errRateLimit": "Too many attempts. Please wait a few minutes and try again.",
-    "errOffline": "Could not reach the server. Check your connection and try again."
+    "errOffline": "Could not reach the server. Check your connection and try again.",
+    "loading": "Loading…",
+    "errTitle": "Something went wrong",
+    "errBody": "Please try again. If it keeps happening, call Bete Dokimas: +251961008600.",
+    "tryAgain": "Try again"
   },
   "nav": {
     "home": "Home",
