@@ -98,6 +98,7 @@ Status: **built and tested on the real project.** The verify script passes 37 of
   - revoke, re-approve;
   - request a second course, reject.
   - The server log matches: four decisions, no email errors.
+  - Both approval emails (approve and re-approve) arrived in the Gmail **Primary** inbox, not Spam or Promotions, with the sender name "Bete Dokimas", the same as the confirmation email. The test account's language was English, so the English text came first.
 - **Signed out:** the register page preselects the course from the link and does not list the draft course. Checked at 360 px in Amharic.
 
 ## What was NOT tested
