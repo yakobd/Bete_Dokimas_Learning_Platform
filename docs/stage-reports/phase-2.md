@@ -59,11 +59,13 @@ Status: **built and tested on the real project.** The verify script passes 59 of
 1. `supabase/migrations/0002_content.sql`: Success.
 2. `supabase/tests/verify_0002_content.sql`: **59 of 59 PASS** on the real project.
 3. `supabase/scripts/dev_seed.sql`: 2 course types, 3 instructors, 3 courses, 7 lessons.
+4. `supabase/migrations/0003_instructor_columns.sql`: _to run._
+5. `supabase/tests/verify_0003_instructor_columns.sql`: _to run, expect 11 PASS._
 
 ## Commands
 
 - `npm run test`: 97 unit tests. New ones cover web addresses, durations, exercise checks, upload limits and safe file names, error messages, and avatar initials.
-- `npm run test:sql`: both migrations run twice, then both verify scripts (47 + 59 PASS).
+- `npm run test:sql`: all three migrations run twice, then the three verify scripts (47 + 59 + 11 PASS).
 - `npm run typecheck`, `npm run lint`: clean.
 - `npm run build`: production build passes (Node 20 compatible). Checked with `npm run start`:
   - the public pages answer, and the draft course gives "not found";
@@ -98,9 +100,11 @@ Status: **built and tested on the real project.** The verify script passes 59 of
 - **Deleting** a course type, instructor, course, phase or lesson through the studio. The removal of their storage files was not checked either.
 - Real phones (Phase 7).
 
-## Possible tightening later (not done, needs your OK)
+## Tightening done at the end of the phase (decision 18)
 
-- Visitors can technically read the `user_id` column of an instructor card: the internal account ID of a linked teacher, which is not secret but not needed. The public pages do not request it. A later migration could hide the column from visitors with a column-level grant. This changes an access rule, so it waits for your OK.
+- **Migration `0003_instructor_columns.sql`:** visitors can no longer read `instructors.user_id`, the teacher account a card is linked to. Every other column, and which cards they see, is unchanged. Signed-in users still can: column rights are per database role, not per person, and the ID gives no access to anything.
+- **Verify script `verify_0003_instructor_columns.sql`:** 11 checks.
+  - Locally: 11/11. Without the migration, exactly the two visitor checks fail.
 
 ## What to check in Chrome
 

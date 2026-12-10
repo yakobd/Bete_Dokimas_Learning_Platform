@@ -56,6 +56,10 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
 
 17. **Video hosting: unlisted YouTube** (2026-12-09, before Phase 2). Free, fast on Ethiopian networks, works on every phone, and progress is read from the YouTube player. The video ID is stored only in the gated `lesson_content` table. Known weakness: an approved student can copy and share the link. Switching to a private host later changes only that column and the player.
 
+## 2026-12-10
+
+18. **Instructor cards hide the linked account from visitors** (migration 0003). Signed-out visitors can read every instructor column except `user_id`. Signed-in users can still read it, because column rights are given per database role (all signed-in users share one), not per person. The ID gives no access to anything. Hiding it from students too would mean moving the link into a staff-only table; not worth it for now.
+
 ## Open
 
 - Can admins review assignments and answer questions: Phase 5.
