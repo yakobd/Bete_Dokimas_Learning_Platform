@@ -252,7 +252,7 @@ Full list in CLAUDE.md. The most important:
 **Goal:** the heart of the product. Approved couples study lessons, and progress is recorded honestly.
 
 **Claude's steps**
-1. **Migration `0004_learning.sql`:**
+1. **Migration `0005_learning.sql`:**
    - `lesson_progress`, and the `record_progress()` RPC: progress only increases, is capped at the video's duration, and cannot grow faster than real time passes.
    - `exercise_attempts`, and the `submit_exercise()` RPC, which grades on the server.
    - `assignment_submissions`, plus a private `submissions` bucket using `{course}/{user}/{assignment}/` paths and signed links.

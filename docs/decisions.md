@@ -68,8 +68,15 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
     - A course chosen on the register form becomes a request when the email is confirmed (same reason as the partner code in decision 16). A course that is not published is ignored and never blocks sign-up.
     - Students never write `course_access` directly: requests go through `request_course()` and decisions through `decide_access()` (admins only). Every request and decision is in the audit log.
 
+20. **Lesson completion and exercises (Phase 4, 2026-12-10).**
+    - **Answers after checking:** once a student submits a lesson's exercises, they see their wrong choices and the correct options, with the score. The answers come from the server only after submitting; before that they never reach the browser.
+    - **Exercises:** answering every question once is enough to complete the lesson, whatever the score. Retries are unlimited.
+    - **Assignment:** submitting it is enough to move on. A teacher may later ask for a revision; resubmitting does not lock anything.
+    - **Video:** a lesson counts as watched at 90% of the video's length. Watched time grows only as fast as real time (skipping ahead does not count), so the player stays at normal speed.
+    - **Each partner separately:** progress, exercises, assignments and completion belong to the logged-in person. A couple watching on one phone counts for that account only; the dashboard shows both partners side by side.
+    - **Sequential courses:** a lesson opens once the previous published lesson is completed. Lessons already completed stay open.
+
 ## Open
 
 - Can admins review assignments and answer questions: Phase 5.
-- Do students see the correct options after "Check answers": Phase 4.
 - Android package name: Phase 9.
