@@ -80,7 +80,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
           <Card className="max-w-[640px]">
             <div className="mb-1 flex items-center justify-between gap-2">
               <h3 className="m-0">{t("admin.recent")}</h3>
-              <Link href="/super/audit" className="text-[0.86rem] font-semibold text-gold-deep">
+              <Link href="/super/audit" className="text-[0.86rem] font-semibold text-gold-text">
                 {t("common.viewAll")}
               </Link>
             </div>

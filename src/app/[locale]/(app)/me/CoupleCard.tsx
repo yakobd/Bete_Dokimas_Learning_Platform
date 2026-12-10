@@ -175,7 +175,7 @@ export function CoupleCard({ myName, partnerName, coupleId, inviteCode, weddingD
               <button
                 type="button"
                 onClick={() => setEditingDate(true)}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[0.85rem] font-semibold text-gold-deep underline"
+                className="cursor-pointer border-0 bg-transparent p-0 text-[0.85rem] font-semibold text-gold-text underline"
               >
                 {t("common.change")}
               </button>

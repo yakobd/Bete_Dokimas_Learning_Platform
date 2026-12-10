@@ -52,7 +52,7 @@ export function QuestionCard({ item, showCourse }: { item: QuestionItem; showCou
       </div>
       <p className="m-0 mb-1.5 text-[0.82rem] text-muted">
         {showCourse ? `${localized(locale, item.course.title_am, item.course.title_en)} · ` : ""}
-        <Link href={`/lessons/${item.lesson.id}`} className="text-gold-deep">
+        <Link href={`/lessons/${item.lesson.id}`} className="text-gold-text">
           {localized(locale, item.lesson.title_am, item.lesson.title_en)}
         </Link>
       </p>

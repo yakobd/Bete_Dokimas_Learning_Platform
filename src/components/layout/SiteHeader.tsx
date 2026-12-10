@@ -47,7 +47,7 @@ export async function SiteHeader() {
           <Logo size={42} priority className="rounded-[10px]" />
           <span>
             <b className="block text-base leading-tight text-navy">{t("common.brand")}</b>
-            <small className="block text-[0.74rem] font-semibold tracking-[0.02em] text-gold-deep">
+            <small className="block text-[0.74rem] font-semibold tracking-[0.02em] text-gold-text">
               {t("common.brandSub")}
             </small>
           </span>

@@ -88,6 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Logo
                 size={300}
                 priority
+                main
                 alt="ቤተ ዶኪማስ · Bete Dokimas"
                 className="h-auto w-full rounded-[28px] border border-gold/35 shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
               />

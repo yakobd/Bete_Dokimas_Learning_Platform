@@ -27,6 +27,9 @@
   --color-gold-600: #a69a84;
   --color-gold-700: #897f6d;
   --color-gold-deep: #9c8a62;
+  /* Gold for text: the same hue, dark enough for small text (4.5:1 or more on
+     white, ivory, cream and gold-tint). gold-deep stays for icons and lines. */
+  --color-gold-text: #76663f;
   --color-gold-tint: #f3eee3;
 
   --color-ivory: #fbf8f2;

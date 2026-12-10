@@ -95,7 +95,7 @@ function PhaseCard({
     <Card className="mb-3.5 p-4">
       <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
         <h3 className="m-0 mr-auto min-w-0 text-[1rem] break-words">
-          <span className="text-gold-deep">
+          <span className="text-gold-text">
             {t("course.phase")} {number}:
           </span>{" "}
           {phaseTitle}
@@ -250,7 +250,7 @@ function AddLesson({ phaseId, position }: { phaseId: string; position: number })
 
   if (!open) {
     return (
-      <button type="button" className="mt-1.5 cursor-pointer border-0 bg-transparent p-0 text-[0.88rem] font-semibold text-gold-deep" onClick={() => setOpen(true)}>
+      <button type="button" className="mt-1.5 cursor-pointer border-0 bg-transparent p-0 text-[0.88rem] font-semibold text-gold-text" onClick={() => setOpen(true)}>
         + {t("admin.addLesson")}
       </button>
     );

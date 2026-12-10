@@ -10,10 +10,10 @@ export default function RootNotFound() {
         <main className="px-[18px] py-[60px] text-center">
           <h1 className="mb-2 text-[1.5rem]">ገጹ አልተገኘም · Page not found</h1>
           <p className="flex justify-center gap-4">
-            <Link href="/am" className="font-semibold text-gold-deep underline">
+            <Link href="/am" className="font-semibold text-gold-text underline">
               ወደ ዋና ገጽ
             </Link>
-            <Link href="/en" className="font-semibold text-gold-deep underline">
+            <Link href="/en" className="font-semibold text-gold-text underline">
               Back to home
             </Link>
           </p>

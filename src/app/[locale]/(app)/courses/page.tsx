@@ -25,7 +25,7 @@ export default async function CoursesPage({ params }: { params: Promise<{ locale
       <section className="py-[38px]">
         <div className="mx-auto max-w-[1120px] px-[18px]">
           {types.length === 0 ? <EmptyState>{t("course.noTypes")}</EmptyState> : null}
-          <TypeCards types={types} locale={locale} />
+          <TypeCards types={types} locale={locale} heading="h2" />
         </div>
       </section>
     </>

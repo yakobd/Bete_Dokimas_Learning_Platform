@@ -6,11 +6,14 @@ import logo from "../../../public/brand/logo-full.png";
 export function Logo({
   size,
   priority = false,
+  main = false,
   className = "",
   alt = "",
 }: {
   size: number;
   priority?: boolean;
+  /** The page's main image (the landing hero): the browser fetches it first. */
+  main?: boolean;
   className?: string;
   alt?: string;
 }) {
@@ -21,6 +24,7 @@ export function Logo({
       width={size}
       height={size}
       priority={priority}
+      fetchPriority={main ? "high" : undefined}
       sizes={`${size}px`}
       className={`aspect-square object-contain ${className}`}
     />

@@ -18,11 +18,14 @@ export function LanguageSwitcher() {
     <button
       type="button"
       lang={next}
-      aria-label={t("languageLabel")}
       disabled={pending}
       onClick={() => startTransition(() => router.replace(pathname, { locale: next }))}
       className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-3 py-[5px] text-[0.85rem] font-semibold text-navy disabled:opacity-60"
     >
+      {/* Screen readers hear "Language: EN"; the visible text stays part of the name. */}
+      <span className="sr-only" lang={locale}>
+        {t("languageLabel")}:{" "}
+      </span>
       {next === "en" ? "EN" : "አማ"}
     </button>
   );

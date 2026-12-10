@@ -108,7 +108,7 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
             {phases.map((phase, index) => (
               <div key={phase.id} className="mb-3.5 rounded-[14px] border border-line bg-white">
                 <div className="flex flex-wrap items-baseline gap-x-2.5 border-b border-line px-4 py-3">
-                  <span className="text-[0.8rem] font-semibold tracking-[0.04em] text-gold-deep uppercase">
+                  <span className="text-[0.8rem] font-semibold tracking-[0.04em] text-gold-text uppercase">
                     {t("course.phase")} {index + 1}
                   </span>
                   <b className="break-words text-navy">{localized(locale, phase.title_am, phase.title_en)}</b>
