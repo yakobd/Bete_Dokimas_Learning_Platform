@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import { AccessDenied } from "@/components/layout/AccessDenied";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -103,6 +104,11 @@ export default async function MyPage({ params }: { params: Promise<{ locale: str
                 </div>
               ) : null}
             </CoupleCard>
+            <p className="mt-4 text-center text-[0.84rem]">
+              <Link href="/delete-account" className="text-muted">
+                {t("account.deleteButton")}
+              </Link>
+            </p>
           </aside>
         </div>
       </section>

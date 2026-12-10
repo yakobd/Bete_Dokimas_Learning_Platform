@@ -18,6 +18,7 @@ import { getCoursePreview } from "@/lib/content/catalogue";
 import { localized } from "@/lib/content/text";
 import { formatDuration, isValidSlug } from "@/lib/content/validation";
 import { formatDate, type AppLocale } from "@/lib/formatDate";
+import { pageMetadata } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -25,10 +26,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   const preview = isValidSlug(slug) ? await getCoursePreview(slug) : null;
   if (!preview) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/courses/${slug}`,
     title: localized(locale, preview.course.title_am, preview.course.title_en),
     description: localized(locale, preview.course.summary_am, preview.course.summary_en),
-  };
+  });
 }
 
 /**

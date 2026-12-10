@@ -95,8 +95,11 @@
     "faq4": "Can I use it on my phone?",
     "faq4a": "Yes. You can install the platform on your phone like an app.",
     "footerAbout": "Bete Dokimas EOTC Wedding Planners, Addis Ababa",
-    "comingSoonTitle": "Coming soon",
-    "comingSoonD": "The learning platform is being prepared and will open here soon."
+    "goToMine": "Go to my page",
+    "contactTitle": "Contact us",
+    "contactSub": "Questions about the courses or your access? We are happy to help.",
+    "call": "Call",
+    "website": "Wedding planning website"
   },
   "course": {
     "phasesN": "phases",
@@ -522,5 +525,23 @@
     "ytHint": "Paste the link of the unlisted YouTube video.",
     "ytNotEmbeddable": "This video may not be played on other sites. In YouTube Studio, turn on \"Allow embedding\".",
     "ytNotFound": "YouTube could not find this video. Check the link, and that the video is unlisted, not private."
+  },
+  "account": {
+    "deleteTitle": "Delete your account",
+    "deleteIntro": "Deleting your account removes it for good. It cannot be undone.",
+    "deleteWhat": "Removed with it: your profile, course requests and access, lesson progress, exercise answers, assignments with their uploaded files, your questions with their replies, and your notes.",
+    "deletePartner": "If you are linked with a partner, their account and progress stay. Only the link between you ends.",
+    "deleteHow": "Log in, open this page and press “Delete my account”.",
+    "deleteStaff": "Staff accounts cannot be deleted here. Please contact Bete Dokimas: +251961008600",
+    "deleteButton": "Delete my account",
+    "confirmDelete": "Delete your account and all your learning data for good?",
+    "yesDelete": "Yes, delete everything",
+    "deleted": "Your account has been deleted.",
+    "errStaff": "Staff accounts cannot delete themselves."
+  },
+  "legal": {
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "updated": "Last updated: {date}"
   }
 }

@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ToastProvider } from "@/components/ui/Toast";
+import { isIndexable, siteUrl } from "@/lib/seo";
 import { fontVariables } from "../fonts";
 
 export function generateStaticParams() {
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       template: `%s · ${t("common.brand")}`,
     },
     description: t("landing.heroSub"),
-    // Not public yet: search engines stay out until launch (Phase 7).
-    robots: { index: false, follow: false },
+    metadataBase: new URL(siteUrl()),
+    // Search engines stay out until launch (Phase 7 sets ALLOW_INDEXING=true).
+    robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

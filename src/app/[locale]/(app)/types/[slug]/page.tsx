@@ -11,6 +11,7 @@ import { FormAlert } from "@/components/ui/FormAlert";
 import { getCourseTypeBySlug } from "@/lib/content/catalogue";
 import { localized, publicMediaUrl } from "@/lib/content/text";
 import { isValidSlug } from "@/lib/content/validation";
+import { pageMetadata } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   const found = isValidSlug(slug) ? await getCourseTypeBySlug(slug) : null;
   if (!found) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/types/${slug}`,
     title: localized(locale, found.type.title_am, found.type.title_en),
     description: localized(locale, found.type.description_am, found.type.description_en),
-  };
+  });
 }
 
 /** One course type: a card per instructor's course, as in the prototype. */
