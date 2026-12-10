@@ -76,7 +76,12 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
     - **Each partner separately:** progress, exercises, assignments and completion belong to the logged-in person. A couple watching on one phone counts for that account only; the dashboard shows both partners side by side.
     - **Sequential courses:** a lesson opens once the previous published lesson is completed. Lessons already completed stay open.
 
+21. **Teaching and oversight (Phase 5, 2026-12-10).**
+    - **Admins too:** besides the course's teachers, admins and super admins can review assignments and reply to questions in every course. The student sees who reviewed or replied (the name is stored with the review or reply, because students cannot read staff profiles).
+    - **Teachers see names only:** a teacher sees the names, progress, submissions and questions of the students in their own courses, never their email or phone. Admins see contact details. Names reach teachers through a database function limited to their courses.
+    - **Deactivate staff** removes all of a person's roles and course assignments in one audited step. The account can still log in as an ordinary account. Giving roles back reverses it. Sign-in is not blocked.
+    - **Emails to students** (both languages, reader's language first): when an assignment is reviewed (accepted, or revision asked, with the feedback), and when someone replies to their question. The server looks up the student's address with the Supabase secret key (server only), so the address never reaches the teacher's browser. Without the key, reviews and replies still work and the page says the email was not sent.
+
 ## Open
 
-- Can admins review assignments and answer questions: Phase 5.
 - Android package name: Phase 9.
