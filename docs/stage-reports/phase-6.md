@@ -1,6 +1,6 @@
 # Phase 6 report: Public site, SEO and polish
 
-Status: **built and checked locally.** Migration `0007_account_deletion.sql` is **not yet run** on the real project (Jacob, step A below). The texts (landing, privacy policy, terms) wait for Jacob's review. The Phase 5 browser test (sections C and D of the Phase 5 report) is still postponed, and must be done before the Phase 7 deploy.
+Status: **built; the database rules are tested on the real project.** The verify script for `0007` passes 15 of 15 checks on Supabase (2026-12-11). **Postponed by Jacob to the end of the build:** the review of the texts (landing, privacy policy, terms) and the account deletion test in Chrome (step C3 below). The Phase 5 browser test (sections C and D of the Phase 5 report) is also still postponed. All of these must be done before the Phase 7 deploy.
 
 ## What changed
 
@@ -35,10 +35,10 @@ Status: **built and checked locally.** Migration `0007_account_deletion.sql` is 
   - the landing's scroll-in animation was removed: it hid the content until the page's scripts had loaded, which on slow phones meant a blank page for seconds.
 - **`docs/REGRESSION_TEST_PLAN.md`**: a click-through checklist for every role (visitor, student and couple, admin, teacher, super admin), account deletion, emails, language and phones, and the launch steps.
 
-## SQL to run (in order)
+## SQL that was run (in order)
 
-1. `supabase/migrations/0007_account_deletion.sql`
-2. `supabase/tests/verify_0007_account_deletion.sql`: expect **15 rows, all PASS**.
+1. `supabase/migrations/0007_account_deletion.sql`: Success.
+2. `supabase/tests/verify_0007_account_deletion.sql`: **15 of 15 PASS** on the real project.
 
 ## Commands
 
@@ -69,7 +69,7 @@ Status: **built and checked locally.** Migration `0007_account_deletion.sql` is 
 
 ## What was NOT tested
 
-- **Migration 0007 on the real project** (step A below), and **deleting an account in a browser**: the files removed from storage, the partner unaffected. Only the local database test covers it so far.
+- **Deleting an account in a browser** (postponed, step C3): the files removed from storage, the partner unaffected. The database side is covered by the verify script on the real project.
 - **Signed-in pages** in this phase: the loading spinner and error page inside the signed-in area, the delete button, and the couple card link. (The Phase 5 browser test is also still open.)
 - **Lighthouse on signed-in pages**, and on a real phone or the live server.
 - **A screen reader** (TalkBack, VoiceOver). Only Lighthouse's automatic accessibility checks were run.
@@ -83,11 +83,11 @@ Status: **built and checked locally.** Migration `0007_account_deletion.sql` is 
 
 ## Jacob's tasks
 
-**A. Run the migration** (Supabase → your project → **SQL Editor** in the left sidebar)
+**A. ✅ Run the migration** (done: 15 of 15 PASS) (Supabase → your project → **SQL Editor** in the left sidebar)
 1. **New query**. In VS Code, open `supabase/migrations/0007_account_deletion.sql`, press Ctrl+A, Ctrl+C, paste it into the editor, then press **Run**. Expect "Success. No rows returned".
 2. **New query** again. Do the same with `supabase/tests/verify_0007_account_deletion.sql`, then **Run**. Expect a table of **15 rows, all PASS**. Paste the table back.
 
-**B. Review the texts** (ideally with the teachers)
+**B. ⏳ Review the texts** (postponed to the end of the build) (ideally with the teachers)
 - The landing page: http://localhost:3030/am, then the **EN** button.
 - http://localhost:3030/am/privacy and http://localhost:3030/am/terms, and the English versions.
 - Send any changes as plain text (which section, old text, new text). Then confirm that the privacy policy is approved.

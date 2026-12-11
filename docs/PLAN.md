@@ -329,9 +329,9 @@ Full list in CLAUDE.md. The most important:
 6. ✅ **Self-service account deletion** (decision 22): migration `0007`, its verify script and the `/delete-account` page.
 
 **Your tasks**
-- ⏳ Run `0007` and its verify script.
-- ⏳ Review the texts, ideally with the teachers, and approve the privacy policy content.
-- ⏳ Check the landing, footer, legal pages and account deletion in Chrome phone view (see the Phase 6 report).
+- ✅ Run `0007` and its verify script (15 of 15 PASS on the real project).
+- ⏳ Review the texts, ideally with the teachers, and approve the privacy policy content. Postponed by Jacob to the end of the build.
+- ⏳ Check the landing, footer, legal pages and account deletion in Chrome phone view (see the Phase 6 report). The deletion test is postponed by Jacob to the end of the build.
 
 **Done when** the landing page is approved, Lighthouse mobile results are acceptable, and the privacy and terms pages are ready.
 
