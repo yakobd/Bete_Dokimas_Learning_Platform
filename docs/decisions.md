@@ -90,6 +90,12 @@ Settled decisions, newest last. These win over PROJECT_BRIEF.md where they diffe
       - The audit log keeps one "account deleted" entry, with no personal details.
     - **Contact:** the phone +251961008600 (also WhatsApp), betedokimas.com, and the Telegram, Instagram and TikTok links of the main website. No email address is shown; privacy requests go by phone.
     - **Age:** the terms and privacy policy state no minimum age.
+23. **Public intro videos (2026-12-11).**
+    - **Course pages:** each course can have an intro video from YouTube, shown at the top of its preview page under the title. One Amharic and one English video; the English page uses the Amharic one when no English one is set. Admins set them in the content studio.
+    - **Landing page:** one general Bete Dokimas video (Amharic and English), set by the super admin only.
+    - **Tap to play:** the page shows the video's thumbnail with a play button; the YouTube player loads only when tapped, so pages stay fast on cheap phones.
+    - **Public on purpose:** anyone can watch these. They live in their own tables (`course_intro_videos`, `site_settings`), never in the outline tables. A course's intro video is visible exactly when the course is.
+    - **Never a lesson video:** the database refuses an intro video that is also a lesson video, and the other way round, so a paid video cannot leak by mistake.
 
 ## Open
 

@@ -51,7 +51,8 @@
   - never set their own submission status;
   - write progress only through `record_progress()` (only increases, capped at duration, no faster than real time).
 - Exercise keys live in `exercise_keys` and never reach the browser; grading happens in `submit_exercise()`.
-- Video IDs live only in `lesson_content` (gated), never in outline tables or previews.
+- Lesson video IDs live only in `lesson_content` (gated), never in outline tables or previews.
+  Public intro videos (decision 23) live only in `course_intro_videos` and `site_settings`; the database refuses a video that is both.
 - Every migration gets a verify script in `supabase/tests/`:
   - `begin`, then impersonate each role with JWT claims, print a PASS/FAIL table, then `rollback`;
   - cover anon, student, partner, unrelated student, teacher (own course and another teacher's course), admin and super_admin.
