@@ -35,6 +35,7 @@ Use addresses you can open (Gmail "+" addresses work, for example `yourname+s1@g
 - [ ] `http://localhost:3030/` opens `/am`
 - [ ] Hero: logo whole (not cropped or stretched), title, Browse courses and Register buttons
 - [ ] "How it works" steps, course types (published types only), "What you get", the verse and the FAQ show in both languages
+- [ ] Intro video (when the super admin has set one): a thumbnail with a play button under the hero; tapping it plays the video; the English page shows the English video, or the Amharic one if none is set
 - [ ] FAQ items open and close on tap
 - [ ] Contact: the phone number calls +251961008600; WhatsApp opens a chat with that number; the website link opens betedokimas.com
 - [ ] Footer: privacy, terms and delete-account links work; Telegram, Instagram and TikTok icons open the Bete Dokimas pages
@@ -44,7 +45,8 @@ Use addresses you can open (Gmail "+" addresses work, for example `yourname+s1@g
 - [ ] `/am/courses` shows a card per published course type, and never a draft type
 - [ ] A type card opens `/am/types/<web address>` with one card per published course
 - [ ] A course card opens `/am/courses/<web address>`: description, instructor, phases with lesson titles and lock icons
-- [ ] The course page shows no video, notes, exercises or files
+- [ ] A course with an intro video shows it under the title (thumbnail first; it plays when tapped). A course without one shows no video block
+- [ ] The course page shows no lesson video, notes, exercises or files
 - [ ] "Register and request access" opens the register form with that course already chosen
 - [ ] The draft course's address gives "not found" (try it by typing the address)
 
@@ -210,6 +212,9 @@ Log in as **AD**.
 - [ ] Phases and lessons: add, rename, reorder, publish, delete
 - [ ] Lesson: titles, notes, YouTube link (the video shows and its length is read); a private video gives a clear message
 - [ ] Exercises with the correct answer marked; assignment prompt; file attachments
+- [ ] Course page → "Intro video (public)": paste an Amharic and an English YouTube link, save; both show on the public course page in their language. Clearing both links removes the video
+- [ ] Pasting a lesson's video as an intro video is refused with a clear message, and the other way round
+- [ ] **AD** does not see the "Home page video" card on the content page
 - [ ] Deleting a published course or lesson is refused until it is moved back to draft
 - [ ] A draft course is visible to staff with "Draft: only staff can see this page", and not found for visitors and students
 
@@ -228,8 +233,12 @@ Log in as **SA**.
 - [ ] "Teaches": ticking a course for **TA** gives **TA** that course at once; unticking removes it at once
 - [ ] Deactivate asks to confirm; afterwards the person has no staff roles or courses but can still log in as a regular user
 
-### 8.2 Audit log: `/am/super/audit`
-- [ ] Recent entries for requests, decisions, role changes, content changes, reviews, replies and account deletion
+### 8.2 Home page video: `/am/admin/content`
+- [ ] The "Home page video (public)" card is at the top; saving a link shows the video on the home page; clearing it removes the video
+
+### 8.3 Audit log: `/am/super/audit`
+- [ ] Recent entries for requests, decisions, role changes, content changes (including intro videos), reviews, replies and account deletion
+- [ ] "Accounts and couples" shows the "account.deleted" entries
 - [ ] The kind filter and the staff filter both narrow the list
 - [ ] The overview page (`/am/admin`) shows the six latest entries for **SA**
 

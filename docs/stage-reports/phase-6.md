@@ -111,3 +111,50 @@ Status: **built; the database rules are tested on the real project.** The verify
 - On the VPS, set `ALLOW_INDEXING=true` in the environment file **before** building.
 - Run Lighthouse again on the live site.
 - Run `docs/REGRESSION_TEST_PLAN.md` on real phones.
+
+## Added after the push: intro videos (decision 23, 2026-12-11)
+
+Jacob asked for a YouTube video on each course preview page, to catch attention.
+
+### What changed
+
+- **Decision 23:** each course can have a public intro video, Amharic and English (the English page uses the Amharic one if no English one is set), at the top of the course page under the title. The home page gets one general video, set by the super admin only. Videos load only when tapped.
+- **Migration `0008_intro_videos.sql`:**
+  - `course_intro_videos`: one row per course. Visible exactly when the course is visible (drafts only to admins and the course's teachers); only admins write it;
+  - `site_settings`: one row with the home page video. Everyone reads it; only the super admin changes it; nobody adds or removes the row;
+  - a video can never be both public and paid: the database refuses an intro video that is a lesson video, and a lesson video that is an intro video;
+  - every change writes an audit row ("content" in the audit log filters).
+  - The public course tables still hold no video at all (the existing Phase 2 safety check still passes).
+- **Verify script `verify_0008_intro_videos.sql`:** 29 checks, covering visitor, student, partner, unrelated student, the draft course's teacher, another teacher, admin and super admin, the rules and the audit log.
+- **Course page:** the video sits under the title and course facts. Only YouTube's thumbnail and a gold play button load; the player loads when tapped and starts at once.
+- **Home page:** a "Get to know us" section with the video, under the hero, only when one is set.
+- **Content studio:**
+  - each course's page has an "Intro video (public)" card: Amharic and English links, with the video shown so you can check it. Clearing both removes the video;
+  - the content page has a "Home page video (public)" card, for the super admin only.
+- **Fix:** the audit log's "Accounts and couples" filter now includes the "account deleted" entries from Phase 6. Before, they appeared only under "All".
+
+### SQL to run (in order)
+
+1. `supabase/migrations/0008_intro_videos.sql`
+2. `supabase/tests/verify_0008_intro_videos.sql`: expect **29 rows, all PASS**.
+
+### Tested
+
+- `npm run test:sql`: all eight migrations run twice; all eight verify scripts pass (0008: 29 of 29).
+- Mutation test of the 0008 verify script: 14 deliberate breaks (drafts' videos visible, students or admins allowed to write what they may not, the role read from `user_metadata`, no format check, a lesson video allowed as an intro and the other way round, no audit, RLS off, visitors allowed to write). All 14 caught.
+- Unit tests (127), type check and lint pass. The production build passes and the browser files hold no secrets.
+- Before the migration is run, the home page, course pages and studio still load (they show no video).
+- In Edge at 360 px (on the hidden design page, with a public sample video): the thumbnail, play button and Amharic label show; no request goes to YouTube before the tap; tapping loads the player with the right video.
+
+### Not tested
+
+- With 0008 run on the real project: saving videos in the studio, and the videos on the real course and home pages. This needs step 1 below first.
+- Playback on real phones (Phase 7).
+- The refusal messages in the studio (the database side is covered by the verify script).
+
+### Jacob's steps
+
+1. **Supabase → SQL Editor → New query:** paste `supabase/migrations/0008_intro_videos.sql` (in VS Code, Ctrl+A, Ctrl+C), then **Run**. Expect "Success. No rows returned".
+2. **New query:** the same with `supabase/tests/verify_0008_intro_videos.sql`, then **Run**. Expect **29 rows, all PASS**. Paste the table back.
+3. **Set a course video:** http://localhost:3030/am/admin/content → open a course → the "Intro video (public)" card on the right, under the cover image → paste a YouTube link (public or unlisted, **not** a lesson video) → **Save**. Open the course's public page (the "Public page" button): the video shows under the title; tap it to play. Check the English page too.
+4. **Set the home page video** (as super admin): http://localhost:3030/am/admin/content → the "Home page video (public)" card at the top → paste a link → **Save** → open http://localhost:3030/am.
