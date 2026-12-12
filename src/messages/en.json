@@ -103,7 +103,8 @@
     "contactTitle": "Contact us",
     "contactSub": "Questions about the courses or your access? We are happy to help.",
     "call": "Call",
-    "website": "Wedding planning website"
+    "website": "Wedding planning website",
+    "videoTitle": "Get to know us"
   },
   "course": {
     "phasesN": "phases",
@@ -137,7 +138,9 @@
     "noTypes": "Courses will appear here soon.",
     "noCourses": "No courses here yet.",
     "lockedNote": "Videos, notes and exercises open only once your access is approved.",
-    "requestBothNote": "The request also goes to your partner."
+    "requestBothNote": "The request also goes to your partner.",
+    "introPlay": "Play the introduction video",
+    "introLabel": "Introduction video"
   },
   "status": {
     "st_pending": "Awaiting approval",
@@ -528,7 +531,15 @@
     "yesDelete": "Yes, delete",
     "ytHint": "Paste the link of the unlisted YouTube video.",
     "ytNotEmbeddable": "This video may not be played on other sites. In YouTube Studio, turn on \"Allow embedding\".",
-    "ytNotFound": "YouTube could not find this video. Check the link, and that the video is unlisted, not private."
+    "ytNotFound": "YouTube could not find this video. Check the link, and that the video is unlisted, not private.",
+    "introVideo": "Intro video (public)",
+    "introVideoHint": "Shown at the top of the course page to everyone, visitors included. Never use a lesson video here. If the English video is empty, the English page shows the Amharic one.",
+    "siteVideo": "Home page video (public)",
+    "siteVideoHint": "Shown on the home page to everyone. Only the super admin can change it. Never use a lesson video here. If the English video is empty, the English page shows the Amharic one.",
+    "introAm": "Amharic video (YouTube link)",
+    "introEn": "English video (YouTube link)",
+    "errVideoIsLesson": "This video is used in a lesson. Lesson videos are only for approved students, so it cannot be public.",
+    "errVideoIsIntro": "This video is a public intro video. Use a different video for the lesson."
   },
   "account": {
     "deleteTitle": "Delete your account",

@@ -6,7 +6,8 @@ import type { CourseRow, CourseTypeRow, InstructorRow, LessonRow, PhaseRow } fro
 // Reads for the public catalogue, as the visitor (Row Level Security decides):
 // visitors and students get published content only, staff also see drafts.
 // Only outline tables are read here, never lesson_content, and instructors
-// without their linked account id.
+// without their linked account id. The course's public intro video comes from
+// course_intro_videos (decision 23).
 
 const INSTRUCTOR_COLUMNS = "id, name_am, name_en, role_am, role_en, bio_am, bio_en, photo_path";
 export type PublicInstructor = Omit<InstructorRow, "user_id">;
@@ -80,6 +81,8 @@ export type CoursePreview = {
   phases: PreviewPhase[];
   lessonCount: number;
   totalSeconds: number;
+  /** The public intro video IDs (decision 23), or null. */
+  intro: { video_am: string | null; video_en: string | null } | null;
 };
 
 export const getCoursePreview = cache(async (slug: string): Promise<CoursePreview | null> => {
@@ -101,7 +104,7 @@ export const getCoursePreview = cache(async (slug: string): Promise<CoursePrevie
     instructors: PublicInstructor | null;
   };
 
-  const [phasesResult, lessonsResult] = await Promise.all([
+  const [phasesResult, lessonsResult, introResult] = await Promise.all([
     supabase.from("phases").select("id, title_am, title_en").eq("course_id", course.id).order("position").order("created_at"),
     supabase
       .from("lessons")
@@ -109,6 +112,7 @@ export const getCoursePreview = cache(async (slug: string): Promise<CoursePrevie
       .eq("course_id", course.id)
       .order("position")
       .order("created_at"),
+    supabase.from("course_intro_videos").select("video_am, video_en").eq("course_id", course.id).maybeSingle(),
   ]);
   if (phasesResult.error) throw phasesResult.error;
   if (lessonsResult.error) throw lessonsResult.error;
@@ -126,5 +130,7 @@ export const getCoursePreview = cache(async (slug: string): Promise<CoursePrevie
     phases,
     lessonCount: lessons.length,
     totalSeconds: lessons.reduce((sum, lesson) => sum + lesson.duration_seconds, 0),
+    // A missing intro must not break the page, so its error is not thrown.
+    intro: (introResult.data as CoursePreview["intro"]) ?? null,
   };
 });

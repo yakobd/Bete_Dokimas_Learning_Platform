@@ -147,6 +147,14 @@ describe("content errors", () => {
     expect(contentErrorKey({ code: "23514", message: 'violates check constraint "lesson_content_video_id_format"' })).toBe(
       "studio.errVideo",
     );
+    expect(contentErrorKey({ code: "23514", message: 'violates check constraint "course_intro_videos_format"' })).toBe(
+      "studio.errVideo",
+    );
+    expect(contentErrorKey({ code: "23514", message: 'violates check constraint "site_settings_video_format"' })).toBe(
+      "studio.errVideo",
+    );
+    expect(contentErrorKey({ code: "23514", message: "video_is_lesson" })).toBe("studio.errVideoIsLesson");
+    expect(contentErrorKey({ code: "23514", message: "video_is_intro" })).toBe("studio.errVideoIsIntro");
     expect(contentErrorKey({ code: "P0001", message: "answer_out_of_range" })).toBe("studio.errAnswer");
     expect(contentErrorKey({ code: "42501", message: "new row violates row-level security policy" })).toBe(
       "studio.errForbidden",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { IntroVideoForm } from "@/components/studio/IntroVideoForm";
 import { StudioPage, requireAdmin } from "@/components/studio/StudioPage";
 import { MoveButtons, PublishToggle } from "@/components/studio/StudioControls";
 import { Badge } from "@/components/ui/Badge";
@@ -32,11 +33,12 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const gate = await requireAdmin("/admin/content");
-  if (gate.denied) return gate.denied;
+  if (!gate.user) return gate.denied;
 
   const t = await getTranslations();
   const supabase = await createSupabaseServerClient();
-  const [typesResult, coursesResult, instructorsResult] = await Promise.all([
+  const isSuperAdmin = gate.user.roles.includes("super_admin");
+  const [typesResult, coursesResult, instructorsResult, siteResult] = await Promise.all([
     supabase.from("course_types").select("*").order("position").order("created_at"),
     supabase
       .from("courses")
@@ -44,7 +46,10 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
       .order("position")
       .order("created_at"),
     supabase.from("instructors").select("id, name_am, name_en"),
+    // The home page video is the super admin's alone (decision 23).
+    isSuperAdmin ? supabase.from("site_settings").select("intro_video_am, intro_video_en").maybeSingle() : null,
   ]);
+  const site = siteResult?.data as { intro_video_am: string | null; intro_video_en: string | null } | null | undefined;
   const failed = typesResult.error || coursesResult.error || instructorsResult.error;
   const types = (typesResult.data ?? []) as CourseTypeRow[];
   const courses = (coursesResult.data ?? []) as CourseSummary[];
@@ -76,6 +81,9 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
       }
     >
       {failed ? <FormAlert tone="error">{t("common.errGeneric")}</FormAlert> : null}
+      {isSuperAdmin ? (
+        <IntroVideoForm target={{ kind: "site" }} initial={{ am: site?.intro_video_am ?? null, en: site?.intro_video_en ?? null }} />
+      ) : null}
       {types.length === 0 && !failed ? <EmptyState>{t("studio.noTypes")}</EmptyState> : null}
 
       {types.map((type, typeIndex) => {

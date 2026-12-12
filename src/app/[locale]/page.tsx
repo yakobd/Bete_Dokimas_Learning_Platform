@@ -8,12 +8,15 @@ import { Vine } from "@/components/brand/Vine";
 import { TypeCards } from "@/components/catalogue/TypeCards";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { IntroVideo } from "@/components/video/IntroVideo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { homePath } from "@/lib/auth/roles";
 import { getCurrentUser } from "@/lib/auth/session";
 import { PHONE, PHONE_HREF, SOCIAL_LINKS, WEBSITE, WEBSITE_HREF, WHATSAPP_HREF } from "@/lib/contact";
 import { getCourseTypes } from "@/lib/content/catalogue";
+import { localized } from "@/lib/content/text";
+import { getSiteVideo } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -37,14 +40,21 @@ const FEATURES: { key: "f_teach" | "f_media" | "f_ask" | "f_track"; icon: IconNa
 const sectionHead = "mb-[26px] text-center";
 const h2 = "text-[clamp(1.25rem,3vw,1.6rem)]";
 
-// The public landing page, as in the prototype: hero, how it works, course
-// types, what you get, the verse, questions and answers, and contact.
+// The public landing page, as in the prototype: hero, the intro video (when
+// the super admin has set one, decision 23), how it works, course types, what
+// you get, the verse, questions and answers, and contact.
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   // The [locale] layout has already rejected anything but "am" or "en".
   setRequestLocale(locale as Locale);
-  const [t, user, allTypes] = await Promise.all([getTranslations(), getCurrentUser(), getCourseTypes()]);
+  const [t, user, allTypes, siteVideo] = await Promise.all([
+    getTranslations(),
+    getCurrentUser(),
+    getCourseTypes(),
+    getSiteVideo(),
+  ]);
   const types = allTypes.filter((type) => type.published);
+  const introVideo = localized(locale, siteVideo.am, siteVideo.en);
 
   const contacts = [
     { key: "phone", label: `${t("landing.call")} · ${PHONE}`, href: PHONE_HREF, icon: <Icon name="phone" />, ltr: true },
@@ -96,6 +106,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
         <KabaBand />
+
+        {introVideo ? (
+          <section className="pt-[44px]">
+            <div className="mx-auto max-w-[820px] px-[18px]">
+              <h2 className={`${h2} mb-4 text-center`}>{t("landing.videoTitle")}</h2>
+              <IntroVideo videoId={introVideo} title={t("common.brand")} />
+            </div>
+          </section>
+        ) : null}
 
         {/* How it works */}
         <section className="py-[46px]">

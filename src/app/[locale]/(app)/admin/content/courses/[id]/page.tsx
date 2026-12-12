@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { ImageUpload } from "@/components/studio/ImageUpload";
+import { IntroVideoForm } from "@/components/studio/IntroVideoForm";
 import { StudioPage, requireAdmin } from "@/components/studio/StudioPage";
 import { PublishToggle } from "@/components/studio/StudioControls";
 import { ButtonLink } from "@/components/ui/Button";
@@ -87,7 +88,7 @@ export default async function CoursePage({
   }
 
   if (!UUID.test(id)) notFound();
-  const [courseResult, phasesResult, lessonsResult] = await Promise.all([
+  const [courseResult, phasesResult, lessonsResult, introResult] = await Promise.all([
     supabase.from("courses").select("*").eq("id", id).maybeSingle(),
     supabase.from("phases").select("*").eq("course_id", id).order("position").order("created_at"),
     supabase
@@ -96,8 +97,10 @@ export default async function CoursePage({
       .eq("course_id", id)
       .order("position")
       .order("created_at"),
+    supabase.from("course_intro_videos").select("video_am, video_en").eq("course_id", id).maybeSingle(),
   ]);
   if (!courseResult.data) notFound();
+  const intro = introResult.data as { video_am: string | null; video_en: string | null } | null;
   const course = courseResult.data as CourseRow;
   const lessons = (lessonsResult.data ?? []) as unknown as LessonWithExtras[];
 
@@ -155,6 +158,10 @@ export default async function CoursePage({
               label={t("studio.cover")}
             />
           </Card>
+          <IntroVideoForm
+            target={{ kind: "course", courseId: course.id }}
+            initial={{ am: intro?.video_am ?? null, en: intro?.video_en ?? null }}
+          />
           <CourseForm course={course} types={types} instructors={instructors} nextPosition={course.position} />
           <DeleteCourse course={course} lessonCount={lessons.length} />
         </div>

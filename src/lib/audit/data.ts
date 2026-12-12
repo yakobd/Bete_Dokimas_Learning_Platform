@@ -22,9 +22,11 @@ const PREFIXES: Record<AuditCategory, string[]> = {
     "exercises.",
     "exercise_keys.",
     "assignments.",
+    "course_intro_videos.",
+    "site_settings.",
   ],
   teaching: ["submission.", "question."],
-  accounts: ["couple."],
+  accounts: ["couple.", "account."],
 };
 
 export function isAuditCategory(value: unknown): value is AuditCategory {

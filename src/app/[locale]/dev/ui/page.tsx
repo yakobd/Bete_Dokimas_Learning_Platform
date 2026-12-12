@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Tabs } from "@/components/ui/Tabs";
 import { TextAreaField, TextField } from "@/components/ui/TextField";
+import { IntroVideo } from "@/components/video/IntroVideo";
 import { formatCalendarDate, formatDate, type AppLocale } from "@/lib/formatDate";
 import { ToastDemoButton } from "./ToastDemoButton";
 
@@ -125,6 +126,12 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
           <h2 className="text-[1.25rem]">Ornaments</h2>
           <KabaBand />
           <Vine />
+        </section>
+
+        <section className="max-w-[720px] space-y-3">
+          <h2 className="text-[1.25rem]">Intro video (tap to play)</h2>
+          {/* A public sample video (YouTube's first upload), only to show the block. */}
+          <IntroVideo videoId="jNQXAC9IVRw" title="Sample" />
         </section>
       </main>
       <SiteFooter />

@@ -11,6 +11,7 @@ import { FormAlert } from "@/components/ui/FormAlert";
 import { Icon } from "@/components/ui/Icon";
 import { RequestButton } from "@/components/access/RequestButton";
 import { StatusBadge } from "@/components/access/StatusBadge";
+import { IntroVideo } from "@/components/video/IntroVideo";
 import { getMyAccess } from "@/lib/access/access";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isAdminRole } from "@/lib/auth/roles";
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 /**
  * Course preview: about, outcomes, instructor and the outline with lesson
- * titles only. Videos and notes are not read here at all; they live in
- * lesson_content, which visitors cannot query.
+ * titles only. Lesson videos and notes are not read here at all; they live
+ * in lesson_content, which visitors cannot query. The only video is the
+ * course's public intro video (decision 23).
  */
 export default async function CoursePreviewPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
@@ -45,7 +47,10 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
   if (!isValidSlug(slug)) notFound();
   const [t, preview, user] = await Promise.all([getTranslations(), getCoursePreview(slug), getCurrentUser()]);
   if (!preview) notFound();
-  const { course, type, instructor, phases, lessonCount, totalSeconds } = preview;
+  const { course, type, instructor, phases, lessonCount, totalSeconds, intro } = preview;
+  const courseTitle = localized(locale, course.title_am, course.title_en);
+  // The page language's video, or the other one if that is empty.
+  const introVideo = localized(locale, intro?.video_am, intro?.video_en);
 
   // The page language's list, or the other language's if that one is empty.
   const [ownOutcomes, otherOutcomes] =
@@ -60,7 +65,7 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
     <>
       <PageHero
         back={type ? { href: `/types/${type.slug}`, label: localized(locale, type.title_am, type.title_en) } : undefined}
-        title={localized(locale, course.title_am, course.title_en)}
+        title={courseTitle}
         lead={localized(locale, course.summary_am, course.summary_en)}
       >
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.9rem]">
@@ -77,6 +82,7 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
             <Icon name="globe" className="text-gold" /> {t("course.langBoth")}
           </span>
         </div>
+        {introVideo ? <IntroVideo videoId={introVideo} title={courseTitle} className="mt-5 max-w-[720px]" /> : null}
       </PageHero>
 
       <section className="py-[38px]">
