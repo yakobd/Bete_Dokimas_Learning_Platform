@@ -213,6 +213,8 @@ Log in as **AD**.
 - [ ] Lesson: titles, notes, YouTube link (the video shows and its length is read); a private video gives a clear message
 - [ ] Exercises with the correct answer marked; assignment prompt; file attachments
 - [ ] Course page → "Intro video (public)": paste an Amharic and an English YouTube link, save; both show on the public course page in their language. Clearing both links removes the video
+- [ ] Each course row on the content page has an "Add intro video" button ("Introduction video" with a tick once set) and an Edit button; the first opens the course at the video card
+- [ ] A course page without an intro video shows admins an "Add intro video" button under the title; visitors, students and teachers see nothing there
 - [ ] Pasting a lesson's video as an intro video is refused with a clear message, and the other way round
 - [ ] **AD** does not see the "Home page video" card on the content page
 - [ ] Deleting a published course or lesson is refused until it is moved back to draft

@@ -158,10 +158,13 @@ export default async function CoursePage({
               label={t("studio.cover")}
             />
           </Card>
-          <IntroVideoForm
-            target={{ kind: "course", courseId: course.id }}
-            initial={{ am: intro?.video_am ?? null, en: intro?.video_en ?? null }}
-          />
+          {/* Linked from the content list and the course page; the margin clears the sticky header. */}
+          <div id="intro-video" className="scroll-mt-[150px] md:scroll-mt-[100px]">
+            <IntroVideoForm
+              target={{ kind: "course", courseId: course.id }}
+              initial={{ am: intro?.video_am ?? null, en: intro?.video_en ?? null }}
+            />
+          </div>
           <CourseForm course={course} types={types} instructors={instructors} nextPosition={course.position} />
           <DeleteCourse course={course} lessonCount={lessons.length} />
         </div>

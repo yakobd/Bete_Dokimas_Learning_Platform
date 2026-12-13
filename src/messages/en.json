@@ -539,7 +539,8 @@
     "introAm": "Amharic video (YouTube link)",
     "introEn": "English video (YouTube link)",
     "errVideoIsLesson": "This video is used in a lesson. Lesson videos are only for approved students, so it cannot be public.",
-    "errVideoIsIntro": "This video is a public intro video. Use a different video for the lesson."
+    "errVideoIsIntro": "This video is a public intro video. Use a different video for the lesson.",
+    "addIntro": "Add intro video"
   },
   "account": {
     "deleteTitle": "Delete your account",

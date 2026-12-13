@@ -82,7 +82,14 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
             <Icon name="globe" className="text-gold" /> {t("course.langBoth")}
           </span>
         </div>
-        {introVideo ? <IntroVideo videoId={introVideo} title={courseTitle} className="mt-5 max-w-[720px]" /> : null}
+        {introVideo ? (
+          <IntroVideo videoId={introVideo} title={courseTitle} className="mt-5 max-w-[720px]" />
+        ) : user && isAdminRole(user.roles) ? (
+          // Only admins see where the video goes; visitors see no empty space.
+          <ButtonLink href={`/admin/content/courses/${course.id}#intro-video`} variant="onDark" size="sm" className="mt-5">
+            <Icon name="play" /> {t("studio.addIntro")}
+          </ButtonLink>
+        ) : null}
       </PageHero>
 
       <section className="py-[38px]">

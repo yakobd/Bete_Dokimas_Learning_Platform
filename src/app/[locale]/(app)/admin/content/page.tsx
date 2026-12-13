@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 type CourseSummary = Pick<CourseRow, "id" | "type_id" | "instructor_id" | "title_am" | "title_en" | "published" | "position"> & {
   phases: { count: number }[];
   lessons: { count: number }[];
+  course_intro_videos: { course_id: string } | null;
 };
 
 // The content tree: course type -> instructor's course. Phases and lessons
@@ -42,7 +43,7 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
     supabase.from("course_types").select("*").order("position").order("created_at"),
     supabase
       .from("courses")
-      .select("id, type_id, instructor_id, title_am, title_en, published, position, phases(count), lessons(count)")
+      .select("id, type_id, instructor_id, title_am, title_en, published, position, phases(count), lessons(count), course_intro_videos(course_id)")
       .order("position")
       .order("created_at"),
     supabase.from("instructors").select("id, name_am, name_en"),
@@ -52,7 +53,7 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
   const site = siteResult?.data as { intro_video_am: string | null; intro_video_en: string | null } | null | undefined;
   const failed = typesResult.error || coursesResult.error || instructorsResult.error;
   const types = (typesResult.data ?? []) as CourseTypeRow[];
-  const courses = (coursesResult.data ?? []) as CourseSummary[];
+  const courses = (coursesResult.data ?? []) as unknown as CourseSummary[];
   const instructors = new Map(
     ((instructorsResult.data ?? []) as Pick<InstructorRow, "id" | "name_am" | "name_en">[]).map((i) => [i.id, i]),
   );
@@ -129,6 +130,13 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
                         {course.published ? t("common.published") : t("common.draft")}
                       </Badge>
                       <MoveButtons table="courses" ids={courseIds} positions={coursePositions} index={courseIndex} label={title} />
+                      <ButtonLink href={`/admin/content/courses/${course.id}#intro-video`} variant="ghost" size="sm">
+                        <Icon name={course.course_intro_videos ? "check" : "play"} />{" "}
+                        {t(course.course_intro_videos ? "course.introLabel" : "studio.addIntro")}
+                      </ButtonLink>
+                      <ButtonLink href={`/admin/content/courses/${course.id}`} variant="ghost" size="sm">
+                        <Icon name="edit" /> {t("studio.edit")}
+                      </ButtonLink>
                     </li>
                   );
                 })}

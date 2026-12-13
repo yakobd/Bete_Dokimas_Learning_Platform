@@ -131,6 +131,7 @@ Jacob asked for a YouTube video on each course preview page, to catch attention.
 - **Content studio:**
   - each course's page has an "Intro video (public)" card: Amharic and English links, with the video shown so you can check it. Clearing both removes the video;
   - the content page has a "Home page video (public)" card, for the super admin only.
+- **Easier to find (2026-12-13):** each course row in the content studio has an intro video button and an Edit button, and admins see "Add intro video" on a course page that has no video yet. The row layout was checked at 360, 390 and 1280 px with sample data; the signed-in pages themselves were not tested, and the production build was not run again after this change.
 - **Fix:** the audit log's "Accounts and couples" filter now includes the "account deleted" entries from Phase 6. Before, they appeared only under "All".
 
 ### SQL that was run (in order)
