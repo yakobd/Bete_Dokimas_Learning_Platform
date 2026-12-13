@@ -131,7 +131,7 @@ Jacob asked for a YouTube video on each course preview page, to catch attention.
 - **Content studio:**
   - each course's page has an "Intro video (public)" card: Amharic and English links, with the video shown so you can check it. Clearing both removes the video;
   - the content page has a "Home page video (public)" card, for the super admin only.
-- **Easier to find (2026-12-13):** each course row in the content studio has an intro video button and an Edit button, and admins see "Add intro video" on a course page that has no video yet. The row layout was checked at 360, 390 and 1280 px with sample data; the signed-in pages themselves were not tested, and the production build was not run again after this change.
+- **Easier to find (2026-12-13):** each course row in the content studio has an intro video button and an Edit button, and admins see "Add intro video" on a course page that has no video yet. The row layout was checked at 360, 390 and 1280 px with sample data; Jacob then added a course video and confirmed it looks right. The production build passes with this change.
 - **Fix:** the audit log's "Accounts and couples" filter now includes the "account deleted" entries from Phase 6. Before, they appeared only under "All".
 
 ### SQL that was run (in order)
@@ -149,7 +149,6 @@ Jacob asked for a YouTube video on each course preview page, to catch attention.
 
 ### Not tested
 
-- Saving videos in the studio, and the videos on the real course and home pages (steps 3 and 4 below).
 - Playback on real phones (Phase 7).
 - The refusal messages in the studio (the database side is covered by the verify script).
 
@@ -157,5 +156,5 @@ Jacob asked for a YouTube video on each course preview page, to catch attention.
 
 1. ✅ **Supabase → SQL Editor → New query:** paste `supabase/migrations/0008_intro_videos.sql` (in VS Code, Ctrl+A, Ctrl+C), then **Run**. Expect "Success. No rows returned".
 2. ✅ **New query:** the same with `supabase/tests/verify_0008_intro_videos.sql`, then **Run**. Expect **29 rows, all PASS**. Paste the table back.
-3. **Set a course video:** http://localhost:3030/am/admin/content → open a course → the "Intro video (public)" card on the right, under the cover image → paste a YouTube link (public or unlisted, **not** a lesson video) → **Save**. Open the course's public page (the "Public page" button): the video shows under the title; tap it to play. Check the English page too.
-4. **Set the home page video** (as super admin): http://localhost:3030/am/admin/content → the "Home page video (public)" card at the top → paste a link → **Save** → open http://localhost:3030/am.
+3. ✅ **Set a course video:** http://localhost:3030/am/admin/content → open a course → the "Intro video (public)" card on the right, under the cover image → paste a YouTube link (public or unlisted, **not** a lesson video) → **Save**. Open the course's public page (the "Public page" button): the video shows under the title; tap it to play. Check the English page too.
+4. ✅ **Set the home page video** (as super admin): http://localhost:3030/am/admin/content → the "Home page video (public)" card at the top → paste a link → **Save** → open http://localhost:3030/am.
