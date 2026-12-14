@@ -332,6 +332,7 @@ Full list in CLAUDE.md. The most important:
 - ✅ Run `0007` and its verify script (15 of 15 PASS on the real project).
 - ⏳ Review the texts, ideally with the teachers, and approve the privacy policy content. Postponed by Jacob to the end of the build.
 - ⏳ Check the landing, footer, legal pages and account deletion in Chrome phone view (see the Phase 6 report). The deletion test is postponed by Jacob to the end of the build.
+- ⏳ Do every test in `docs/PRE_DEPLOY_TESTS.md` before Phase 7. It collects, with steps, all tests postponed from Phases 1 to 6 and the intro videos.
 
 **Done when** the landing page is approved, Lighthouse mobile results are acceptable, and the privacy and terms pages are ready.
 
